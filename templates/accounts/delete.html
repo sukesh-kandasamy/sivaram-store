@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete my account" %} · {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container-app max-w-md pt-5 sm:pt-8">
+  {% url "accounts:home" as back_url %}{% translate "Delete my account" as page_title %}{% include "partials/page_header.html" with title=page_title back=back_url %}
+
+  <div class="mt-6 rounded-2xl bg-white p-5 ring-1 ring-line">
+    <span class="grid size-12 place-items-center rounded-2xl bg-red-50 text-red-600">{% include "partials/icon.html" with name="trash" cls="size-6" %}</span>
+    <h2 class="mt-4 text-lg font-extrabold tracking-tight text-ink">{% translate "This erases everything" %}</h2>
+    <p class="mt-1 text-sm text-stone-500">{% translate "Once deleted, it can't be brought back. You can always create a new account later." %}</p>
+    <ul class="mt-4 space-y-2 text-sm text-ink">
+      <li class="flex gap-2">{% include "partials/icon.html" with name="user" cls="size-5 shrink-0 text-stone-400" %}{% translate "Your login, name, mobile number and email" %}</li>
+      <li class="flex gap-2">{% include "partials/icon.html" with name="pin" cls="size-5 shrink-0 text-stone-400" %}{% blocktranslate trimmed count n=address_count %}{{ n }} saved address{% plural %}{{ n }} saved addresses{% endblocktranslate %}</li>
+      <li class="flex gap-2">{% include "partials/icon.html" with name="receipt" cls="size-5 shrink-0 text-stone-400" %}{% blocktranslate trimmed count n=order_count %}{{ n }} order and its bill{% plural %}{{ n }} orders and their bills{% endblocktranslate %}</li>
+    </ul>
+  </div>
+
+  {% if open_orders %}
+  <div class="mt-4 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200" role="status">
+    <p class="font-semibold">{% translate "You have an order in progress" %}</p>
+    <p class="mt-1">{% translate "You can delete your account once it's delivered, picked up or cancelled." %}</p>
+    <ul class="mt-2 space-y-1">{% for o in open_orders %}<li><a class="font-semibold text-brand-700 underline-offset-4 hover:underline" href="{% url 'orders:detail' o.number %}">#{{ o.number }}</a> · {{ o.get_status_display }}</li>{% endfor %}</ul>
+  </div>
+  {% else %}
+  <form method="post" class="mt-6 space-y-4" novalidate
+        data-confirm="{% translate "Delete your account?" %}"
+        data-confirm-text="{% translate "Your account, addresses and all your orders will be erased. This can't be undone." %}"
+        data-confirm-ok="{% translate "Yes, delete" %}" data-confirm-busy="{% translate "Deleting…" %}" data-confirm-icon="trash">
+    {% csrf_token %}
+    {% if form.password %}{% include "partials/field.html" with field=form.password %}{% endif %}
+    <button class="btn w-full bg-red-600 py-3.5 text-base text-white hover:bg-red-700">{% include "partials/icon.html" with name="trash" cls="size-5" %}{% translate "Delete my account" %}</button>
+  </form>
+  {% endif %}
+  <a href="{% url 'accounts:home' %}" class="btn-light mt-3 w-full py-3.5">{% translate "Keep my account" %}</a>
+</div>
+{% endblock %}

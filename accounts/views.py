@@ -1,11 +1,12 @@
 import logging
 
 from django.contrib import messages
-from django.contrib.auth import login, update_session_auth_hash
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.db import transaction
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -15,7 +16,7 @@ from django.views.decorators.http import require_POST
 
 from orders.models import StoreSettings
 
-from .forms import (AddressForm, GoogleFinishForm, ProfileForm, SigninForm, SignupForm, StyledPasswordChangeForm,
+from .forms import (AddressForm, DeleteAccountForm, GoogleFinishForm, ProfileForm, SigninForm, SignupForm, StyledPasswordChangeForm,
                     StyledSetPasswordForm)
 from .models import Address, Profile
 
@@ -169,6 +170,31 @@ def password_change(request):
         return redirect("accounts:home")
     return render(request, "accounts/form_page.html", {
         "form": form, "title": _("Change password"), "submit": _("Change password"), "back": "accounts:home"})
+
+
+# Orders that are finished; anything else is still being prepared, delivered or waiting for pickup.
+FINISHED_ORDER_STATUSES = ["delivered", "collected", "cancelled"]
+
+
+@login_required
+def account_delete(request):
+    """Customers can erase their account: login, profile, saved addresses and all their orders."""
+    user = request.user
+    if user.is_staff or user.is_superuser:
+        messages.error(request, _("Shop staff accounts can only be removed by the shop owner."))
+        return redirect("accounts:home")
+    open_orders = user.orders.exclude(status__in=FINISHED_ORDER_STATUSES)
+    form = DeleteAccountForm(request.POST if request.method == "POST" else None, user=user)  # may have no fields
+    if request.method == "POST" and not open_orders.exists() and form.is_valid():
+        with transaction.atomic():
+            user.orders.all().delete()  # their items and history go with them
+            user.delete()               # profile and saved addresses go with the account
+        logout(request)
+        messages.success(request, _("Your account and order history have been deleted. Thank you for shopping with us."))
+        return redirect("catalog:home")
+    return render(request, "accounts/delete.html", {
+        "form": form, "open_orders": open_orders, "order_count": user.orders.count(),
+        "address_count": user.addresses.count()})
 
 
 # ---- addresses ----

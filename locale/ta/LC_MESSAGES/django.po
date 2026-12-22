@@ -2237,3 +2237,72 @@ msgid ""
 msgstr ""
 "இந்த மொபைல் எண்ணில் ஏற்கனவே கணக்கு உள்ளது. உங்கள் மொபைல் எண் மற்றும் "
 "கடவுச்சொல் மூலம் உள்நுழையவும்."
+
+msgid "Delete my account"
+msgstr "என் கணக்கை நீக்கு"
+
+msgid "This erases everything"
+msgstr "இது அனைத்தையும் அழித்துவிடும்"
+
+msgid ""
+"Once deleted, it can't be brought back. You can always create a new account "
+"later."
+msgstr ""
+"நீக்கிய பின் திரும்பப் பெற முடியாது. பிறகு எப்போது வேண்டுமானாலும் புதிய "
+"கணக்கை உருவாக்கலாம்."
+
+msgid "Your login, name, mobile number and email"
+msgstr "உங்கள் உள்நுழைவு, பெயர், மொபைல் எண் மற்றும் மின்னஞ்சல்"
+
+msgid "You have an order in progress"
+msgstr "உங்கள் ஆர்டர் ஒன்று நடைபெற்று வருகிறது"
+
+msgid ""
+"You can delete your account once it's delivered, picked up or cancelled."
+msgstr ""
+"அது டெலிவரி ஆன பிறகு, எடுத்துச் சென்ற பிறகு அல்லது ரத்து செய்த பிறகு உங்கள் "
+"கணக்கை நீக்கலாம்."
+
+msgid "Delete your account?"
+msgstr "உங்கள் கணக்கை நீக்கவா?"
+
+msgid ""
+"Your account, addresses and all your orders will be erased. This can't be "
+"undone."
+msgstr ""
+"உங்கள் கணக்கு, முகவரிகள் மற்றும் அனைத்து ஆர்டர்களும் அழிக்கப்படும். இதைத் "
+"திரும்பப் பெற முடியாது."
+
+msgid "Yes, delete"
+msgstr "ஆம், நீக்கு"
+
+msgid "Deleting…"
+msgstr "நீக்குகிறது…"
+
+msgid "Keep my account"
+msgstr "என் கணக்கை வைத்திரு"
+
+msgid "Your password"
+msgstr "உங்கள் கடவுச்சொல்"
+
+msgid "Shop staff accounts can only be removed by the shop owner."
+msgstr "கடை ஊழியர் கணக்குகளைக் கடை உரிமையாளர் மட்டுமே நீக்க முடியும்."
+
+msgid ""
+"Your account and order history have been deleted. Thank you for shopping "
+"with us."
+msgstr ""
+"உங்கள் கணக்கும் ஆர்டர் வரலாறும் நீக்கப்பட்டன. எங்களிடம் பொருட்கள் "
+"வாங்கியதற்கு நன்றி."
+
+#, python-format
+msgid "%(n)s saved address"
+msgid_plural "%(n)s saved addresses"
+msgstr[0] "%(n)s சேமித்த முகவரி"
+msgstr[1] "%(n)s சேமித்த முகவரிகள்"
+
+#, python-format
+msgid "%(n)s order and its bill"
+msgid_plural "%(n)s orders and their bills"
+msgstr[0] "%(n)s ஆர்டர் மற்றும் அதன் பில்"
+msgstr[1] "%(n)s ஆர்டர்கள் மற்றும் அவற்றின் பில்கள்"

@@ -11,7 +11,7 @@ from .models import Category
 
 ACCOUNT_VIEWS = ["accounts:home", "accounts:profile", "accounts:password", "accounts:addresses",
                  "accounts:address_add", "accounts:address_edit", "accounts:login", "accounts:signup",
-                 "accounts:google_finish",
+                 "accounts:google_finish", "accounts:delete",
                  "orders:list", "orders:detail"]
 
 

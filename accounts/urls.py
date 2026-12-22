@@ -14,6 +14,7 @@ urlpatterns = [
     path("signout/", LogoutView.as_view(), name="logout"),
     path("profile/", views.profile_edit, name="profile"),
     path("password/", views.password_change, name="password"),
+    path("delete/", views.account_delete, name="delete"),
     path("addresses/", views.addresses, name="addresses"),
     path("addresses/new/", views.address_form, name="address_add"),
     path("addresses/<int:pk>/edit/", views.address_form, name="address_edit"),

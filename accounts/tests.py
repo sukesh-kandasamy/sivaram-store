@@ -267,3 +267,60 @@ class GoogleSigninTests(TestCase):
         res = self.client.post(reverse("accounts:password"), {"new_password1": "Kitchen-Mango-77", "new_password2": "Kitchen-Mango-77"})
         self.assertRedirects(res, reverse("accounts:home"), fetch_redirect_response=False)
         self.assertTrue(User.objects.get(email="new@gmail.com").check_password("Kitchen-Mango-77"))
+
+
+class DeleteAccountTests(TestCase):
+    def setUp(self):
+        StoreSettings.get()
+        self.user = make_customer()
+        Address.objects.create(user=self.user, full_name="Ravi", phone="9876543210", house="1", street="Main St",
+                               city="Salem", pincode="636001")
+        self.client.login(username="9876543210", password=PW)
+
+    def make_order(self, status):
+        from decimal import Decimal
+        from django.utils import timezone
+        from orders.models import Order
+        return Order.objects.create(user=self.user, status=status, fulfilment="pickup", customer_name="Ravi",
+                                    customer_phone="9876543210", payment_method="cod",
+                                    subtotal=Decimal("100"), total=Decimal("100"), scheduled_for=timezone.now())
+
+    def test_link_on_account_page(self):
+        self.assertContains(self.client.get(reverse("accounts:home")), reverse("accounts:delete"))
+
+    def test_wrong_password_keeps_account(self):
+        res = self.client.post(reverse("accounts:delete"), {"password": "nope"})
+        self.assertContains(res, "isn&#x27;t right")
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
+    def test_deletes_account_addresses_and_finished_orders(self):
+        from orders.models import Order
+        self.make_order("delivered"); self.make_order("cancelled")
+        res = self.client.post(reverse("accounts:delete"), {"password": PW})
+        self.assertRedirects(res, reverse("catalog:home"), fetch_redirect_response=False)
+        self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
+        self.assertFalse(Profile.objects.filter(phone="9876543210").exists())
+        self.assertFalse(Address.objects.exists())
+        self.assertFalse(Order.objects.exists())
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_blocked_while_an_order_is_in_progress(self):
+        order = self.make_order("out_for_delivery")
+        page = self.client.get(reverse("accounts:delete"))
+        self.assertContains(page, "order in progress")
+        self.assertContains(page, order.number)
+        self.client.post(reverse("accounts:delete"), {"password": PW})
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
+    def test_google_customer_needs_no_password(self):
+        self.user.set_unusable_password(); self.user.save()
+        self.client.force_login(self.user)
+        self.assertNotContains(self.client.get(reverse("accounts:delete")), 'name="password"')
+        self.client.post(reverse("accounts:delete"))
+        self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
+
+    def test_staff_cannot_delete_themselves(self):
+        staff = User.objects.create_user("boss", password=PW, is_staff=True)
+        self.client.force_login(staff)
+        self.client.post(reverse("accounts:delete"), {"password": PW})
+        self.assertTrue(User.objects.filter(pk=staff.pk).exists())

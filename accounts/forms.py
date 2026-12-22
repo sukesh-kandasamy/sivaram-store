@@ -179,6 +179,25 @@ class StyledSetPasswordForm(StyledFormMixin, SetPasswordForm):
         self.fields["new_password2"].label = gettext_lazy("New password confirmation")
 
 
+class DeleteAccountForm(StyledFormMixin, forms.Form):
+    """Asks for the password (when the account has one) before the account is erased."""
+
+    password = forms.CharField(label=gettext_lazy("Your password"), strip=False,
+                               widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}))
+
+    def __init__(self, *args, user=None, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+        if not user.has_usable_password():
+            del self.fields["password"]  # joined with Google: being signed in is the check
+
+    def clean_password(self):
+        pw = self.cleaned_data["password"]
+        if not self.user.check_password(pw):
+            raise forms.ValidationError(_("That password isn't right."))
+        return pw
+
+
 class GoogleFinishForm(StyledFormMixin, forms.Form):
     """After a first Google sign-in: the mobile number the shop needs for deliveries."""
 
