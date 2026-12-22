@@ -28,6 +28,11 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
+# On Render the site's own address (e.g. sivaram-store.onrender.com) is given here automatically
+RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")
 
 INSTALLED_APPS = [
     "unfold",  # modern admin theme; must come before django.contrib.admin
@@ -112,8 +117,12 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+# Product and category photos: on Cloudinary when CLOUDINARY_URL is set (live site, whose own
+# disk is wiped on every deploy), otherwise in the media/ folder on this PC.
+CLOUDINARY_URL = os.getenv("CLOUDINARY_URL", "").strip()
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": {"BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage"
+                if CLOUDINARY_URL else "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
         if DEBUG
@@ -131,6 +140,14 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
     SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "0"))
     SECURE_CONTENT_TYPE_NOSNIFF = True
+
+# Errors go to the console, so they show in the host's logs (Render: the Logs tab)
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "WARNING"},
+}
 
 # Store details shown on the website
 STORE_NAME = os.getenv("STORE_NAME", "Sivaram Store")
@@ -173,7 +190,7 @@ UNFOLD = {
     "LOGIN": {"image": lambda request: static("img/hero.jpg")},
     "SITE_FAVICONS": [{"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("img/favicon.svg")}],
     "COLORS": {
-        "primary": {  # terracotta, the same as the shop (static/src/input.css)
+        "primary": {  # terracotta, the same as the shop (tailwind/input.css)
             "50": "#fdf4ef", "100": "#fbe5d9", "200": "#f6c8b0", "300": "#eea37f", "400": "#e2784f", "500": "#d4623a",
             "600": "#c2532b", "700": "#a2421f", "800": "#83361d", "900": "#6b2e1b", "950": "#3a150b",
         },

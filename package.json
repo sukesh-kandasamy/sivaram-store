@@ -3,8 +3,8 @@
   "private": true,
   "description": "Builds static/css/store.css from Tailwind. Only needed when changing templates; the server does not need Node.",
   "scripts": {
-    "build:css": "tailwindcss -i ./static/src/input.css -o ./static/css/store.css --minify",
-    "watch:css": "tailwindcss -i ./static/src/input.css -o ./static/css/store.css --watch"
+    "build:css": "tailwindcss -i ./tailwind/input.css -o ./static/css/store.css --minify",
+    "watch:css": "tailwindcss -i ./tailwind/input.css -o ./static/css/store.css --watch"
   },
   "devDependencies": {
     "@fontsource-variable/noto-sans-tamil": "^5.3.1",

@@ -54,7 +54,7 @@ npm install            # first time only
 npm run build:css      # rebuilds static/css/store.css
 ```
 
-Brand colours and shared button styles live in `static/src/input.css`.
+Brand colours and shared button styles live in `tailwind/input.css`.
 
 ## Products: Sivaram Store's list
 
@@ -340,7 +340,7 @@ chandramouli_store/
   accounts/      Profile (phone), Address, sign in by phone or email, account pages, tests
   orders/        StoreSettings, Order, OrderItem, session cart, checkout, admin, tests
   templates/     storefront, accounts/ and orders/ pages (mobile first)
-  static/        css (built), src/input.css (Tailwind source), js, images (favicon, hero, placeholder)
+  static/        css (built), js, images (favicon, hero, placeholder)
   media/         uploaded photos (not in git)
 ```
 
@@ -353,6 +353,35 @@ chandramouli_store/
 | `ALLOWED_HOSTS` | e.g. `chandramoulistores.in,www.chandramoulistores.in` |
 | `CSRF_TRUSTED_ORIGINS` | e.g. `https://www.chandramoulistores.in` |
 | `STORE_NAME`, `STORE_PHONE`, `STORE_EMAIL`, `STORE_ADDRESS` | shown in the footer and product pages |
+
+## Going live for testing (free): Render + Neon + Cloudinary
+
+The site runs on Render, the database on Neon (PostgreSQL) and product photos on Cloudinary.
+`render.yaml` describes the Render service and `build.sh` runs on every deploy
+(install, collectstatic, migrate, and the first admin login).
+
+1. **Neon:** create a project in the Singapore region (AWS ap-southeast-1). From **Connect**, copy
+   the connection string (it ends with `?sslmode=require`).
+2. **Cloudinary:** sign up free. From **API Keys**, copy the `CLOUDINARY_URL`
+   (`cloudinary://API_KEY:API_SECRET@CLOUD_NAME`).
+3. **Copy your data up, from this PC** (PowerShell, in this folder). Paste the two values only into
+   this terminal, never into chats or files:
+   ```powershell
+   $env:DATABASE_URL = "<Neon connection string>"
+   $env:CLOUDINARY_URL = "<Cloudinary URL>"
+   .venv\Scripts\python manage.py migrate
+   .venv\Scripts\python manage.py loaddata <dump.json>     # products, categories, users, orders
+   .venv\Scripts\python manage.py upload_media             # product and category photos
+   ```
+   To make `dump.json` from the local database first (before setting `$env:DATABASE_URL`):
+   `.venv\Scripts\python -X utf8 manage.py dumpdata --natural-foreign --natural-primary -e contenttypes -e auth.permission -e sessions -o dump.json`
+   (it holds customer details: delete it afterwards and never commit it).
+4. **Render:** sign in with GitHub, then **New > Blueprint** and pick `sivaram-store`. Render reads
+   `render.yaml`; paste `DATABASE_URL` and `CLOUDINARY_URL` when asked, and fill or leave the rest.
+   `SECRET_KEY` is made for you. The site appears at `https://sivaram-store.onrender.com`
+   (or the name Render gives it).
+5. Every `git push` to `main` redeploys. The free site sleeps after 15 minutes idle and takes about a
+   minute to wake.
 
 ## Going live (Phase 4 preview — PythonAnywhere)
 
