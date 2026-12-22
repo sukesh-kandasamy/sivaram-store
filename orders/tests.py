@@ -668,3 +668,75 @@ class BillTests(TestCase):
         self.assertEqual(problems, [])
         item = order.items.get()
         self.assertEqual((item.gst_rate, item.hsn_code), (5, "1006"))
+
+
+@mock.patch("django.utils.timezone.now", return_value=NOW)
+class CustomerNotificationTests(TestCase):
+    def setUp(self):
+        clock = mock.patch("django.utils.timezone.now", return_value=NOW)
+        clock.start()
+        self.addCleanup(clock.stop)
+        self.user = make_customer()
+        self.client.force_login(self.user)
+        tomato = product(stock="10")
+        for _ in range(2):  # enough for the minimum order
+            self.client.post(reverse("orders:cart_update"), {"product": tomato.pk, "action": "add"})
+        self.client.post(reverse("orders:checkout"), {"fulfilment": "pickup", "date": "2026-12-15",
+                                                      "time": "12:00", "payment": "cod"})
+        self.order = Order.objects.get()
+
+    def feed(self):
+        return self.client.get(reverse("orders:notifications")).json()["items"]
+
+    def set_status(self, status):
+        self.order.status = status
+        self.order.save()
+
+    def test_bell_in_header_for_customers_only(self, _now):
+        self.assertContains(self.client.get(reverse("catalog:home")), "data-notify")
+        self.client.logout()
+        self.assertNotContains(self.client.get(reverse("catalog:home")), "data-notify")
+        staff = User.objects.create_user("boss", password="x", is_staff=True)
+        self.client.force_login(staff)
+        self.assertNotContains(self.client.get(reverse("catalog:home")), "data-notify")
+
+    def test_placing_the_order_is_not_a_notification(self, _now):
+        self.assertEqual(self.feed(), [])
+
+    def test_each_shop_step_is_a_notification_newest_first(self, _now):
+        for s in ("confirmed", "packed", "ready_for_pickup", "collected"):
+            self.set_status(s)
+        items = self.feed()
+        self.assertEqual([i["icon"] for i in items], ["bag", "store", "package", "thumb"])
+        self.assertEqual(items[-1]["text"], "The shop has confirmed your order.")
+        self.assertIn(self.order.number, items[0]["title"])
+        self.assertEqual(items[0]["url"], self.order.get_absolute_url())
+        self.assertTrue(items[0]["id"] > items[1]["id"])
+
+    def test_own_cancel_is_quiet_but_shop_cancel_is_told(self, _now):
+        self.client.post(reverse("orders:cancel", args=[self.order.number]))
+        self.assertEqual(self.feed(), [])
+        self.order.refresh_from_db()
+        self.order.status = "placed"; self.order.save()  # back to placed (by staff), then the shop cancels it
+        self.order.cancel()
+        items = self.feed()
+        self.assertTrue(items[0]["cancelled"])
+        self.assertIn("cancelled", items[0]["text"])
+
+    def test_only_your_own_orders(self, _now):
+        self.set_status("confirmed")
+        other = make_customer(phone="9123456780", email="other@example.test", name="Other Person")
+        self.client.force_login(other)
+        self.assertEqual(self.feed(), [])
+
+    def test_needs_sign_in(self, _now):
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse("orders:notifications")).status_code, 302)
+
+    def test_tamil_text(self, _now):
+        self.set_status("out_for_delivery")
+        from django.utils import translation
+        with translation.override("ta"):
+            from .models import OrderEvent
+            self.assertEqual(str(OrderEvent.objects.filter(status="out_for_delivery").get().notice),
+                             "உங்கள் ஆர்டர் உங்களை நோக்கி வந்துகொண்டிருக்கிறது.")

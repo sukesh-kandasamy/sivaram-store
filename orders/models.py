@@ -296,7 +296,8 @@ class Order(models.Model):
             Order.objects.filter(pk=self.pk).update(number=self.number)
         # Keep a small history so customers see when each step happened
         if is_new or getattr(self, "_saved_status", self.status) != self.status:
-            OrderEvent.objects.create(order=self, status=self.status)
+            OrderEvent.objects.create(order=self, status=self.status,
+                                      by_customer=is_new or getattr(self, "_by_customer", False))
         self._saved_status = self.status
         if self.bill_ready:
             Bill.issue(self)  # GST bills are numbered in the order they are confirmed
@@ -355,7 +356,7 @@ class Order(models.Model):
         return out
 
     @transaction.atomic
-    def cancel(self):
+    def cancel(self, by_customer=False):
         """Cancel and put the items back in stock. Safe to call twice."""
         from catalog.models import Product
         locked = Order.objects.select_for_update().get(pk=self.pk)
@@ -366,6 +367,7 @@ class Order(models.Model):
                 Product.objects.filter(pk=item.product_id).update(stock=F("stock") + item.quantity)
         locked.status = self.Status.CANCELLED
         locked.cancelled_at = timezone.now()
+        locked._by_customer = by_customer  # the customer isn't told about their own cancellation
         locked.save(update_fields=["status", "cancelled_at", "updated_at"])
         self.status, self.cancelled_at = locked.status, locked.cancelled_at
         return True
@@ -376,9 +378,27 @@ class OrderEvent(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="events")
     status = models.CharField(max_length=20, choices=Order.Status.choices)
     created_at = models.DateTimeField(default=timezone.now)
+    # True when the customer did this step themselves (placed or cancelled the order): no notification for it
+    by_customer = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["created_at", "pk"]
+
+    # What the customer's notification bell says for each step the shop makes
+    NOTICES = {
+        "confirmed": gettext_lazy("The shop has confirmed your order."),
+        "packed": gettext_lazy("Your order is packed and ready."),
+        "out_for_delivery": gettext_lazy("Your order is on its way to you."),
+        "ready_for_pickup": gettext_lazy("Your order is ready. Come and collect it."),
+        "delivered": gettext_lazy("Your order has been delivered. Enjoy!"),
+        "collected": gettext_lazy("You've collected your order. Thank you!"),
+        "cancelled": gettext_lazy("The shop has cancelled your order. Please call us if you have questions."),
+        "placed": gettext_lazy("We've received your order."),
+    }
+
+    @property
+    def notice(self):
+        return self.NOTICES.get(self.status, self.get_status_display())
 
     def __str__(self):
         return f"{self.order.number}: {self.get_status_display()}"

@@ -557,3 +557,136 @@ window.addEventListener("pageshow", () => {
     delete btn.dataset.busyOn;
   });
 });
+
+// ---------- Order updates: the customer's bell ----------
+// Asks the shop for the latest steps on this customer's orders every 30 seconds while the page is open.
+// New ones pop up as a toast (and as a phone/desktop alert if the customer turned that on).
+// What's been read is kept in this browser; on a first visit, older updates count as already read.
+(() => {
+  const root = document.querySelector("[data-notify]");
+  if (!root) return;
+  const btn = root.querySelector("[data-notify-btn]");
+  const panel = root.querySelector("[data-notify-panel]");
+  const list = root.querySelector("[data-notify-list]");
+  const count = root.querySelector("[data-notify-count]");
+  const bell = root.querySelector("[data-notify-bell]");
+  const alertsBox = root.querySelector("[data-notify-alerts]");
+  const KEY = `sv-notify-${root.dataset.user}`;
+  const POLL_MS = 30000;
+  let items = [];
+  let state = (() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ } };
+  const lang = document.documentElement.lang || "en";
+  const rtf = "RelativeTimeFormat" in Intl ? new Intl.RelativeTimeFormat(lang, { numeric: "auto" }) : null;
+
+  function ago(iso) {
+    const s = Math.round((new Date(iso) - Date.now()) / 1000);
+    if (!rtf) return new Date(iso).toLocaleString(lang);
+    for (const [unit, size] of [["day", 86400], ["hour", 3600], ["minute", 60]]) {
+      if (Math.abs(s) >= size) return rtf.format(Math.round(s / size), unit);
+    }
+    return rtf.format(0, "second");
+  }
+
+  function render() {
+    const unread = items.filter((n) => n.id > state.read).length;
+    count.textContent = unread > 9 ? "9+" : String(unread);
+    count.classList.toggle("hidden", !unread);
+    count.classList.toggle("grid", !!unread);
+    btn.setAttribute("aria-label", unread ? root.dataset.labelUnread.replace("{n}", unread) : root.dataset.label);
+    list.replaceChildren();
+    if (!items.length) {
+      const li = document.createElement("li");
+      li.className = "px-4 py-8 text-center text-sm text-stone-500";
+      li.textContent = root.dataset.empty;
+      list.appendChild(li);
+      return;
+    }
+    for (const n of items) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = n.url;
+      a.className = "flex gap-3 px-4 py-3 transition hover:bg-stone-50" + (n.id > state.read ? " bg-brand-50/60" : "");
+      const ic = document.createElement("span");
+      ic.className = "grid size-9 shrink-0 place-items-center rounded-xl " + (n.cancelled ? "bg-red-50 text-red-600" : "bg-brand-50 text-brand-700");
+      const tpl = root.querySelector(`template[data-ni="${n.icon}"]`) || root.querySelector('template[data-ni="receipt"]');
+      ic.appendChild(tpl.content.cloneNode(true));
+      const body = document.createElement("span");
+      body.className = "min-w-0 flex-1";
+      const t = document.createElement("span");
+      t.className = "block text-sm font-semibold text-ink";
+      t.textContent = n.title;
+      const p = document.createElement("span");
+      p.className = "block text-xs text-stone-600";
+      p.textContent = n.text;
+      const time = document.createElement("span");
+      time.className = "mt-0.5 block text-[11px] text-stone-400";
+      time.textContent = ago(n.at);
+      body.append(t, p, time);
+      a.append(ic, body);
+      if (n.id > state.read) {
+        const dot = document.createElement("span");
+        dot.className = "mt-1.5 size-2 shrink-0 rounded-full bg-brand-600";
+        a.appendChild(dot);
+      }
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+  }
+
+  function announce(n) {
+    showToast(`${n.title}: ${n.text}`);
+    bell.classList.remove("animate-ring");
+    void bell.offsetWidth; // restart the little ring animation
+    bell.classList.add("animate-ring");
+    if ("Notification" in window && Notification.permission === "granted" && document.visibilityState === "hidden") {
+      try {
+        const note = new Notification(n.title, { body: n.text, tag: `order-${n.id}`, icon: "/static/img/favicon.svg" });
+        note.onclick = () => { window.focus(); window.location.assign(n.url); };
+      } catch { /* some phones only allow alerts from an installed app */ }
+    }
+  }
+
+  async function poll() {
+    try {
+      const res = await fetch(root.dataset.url, { credentials: "same-origin", headers: { Accept: "application/json" } });
+      if (!res.ok) return;
+      items = (await res.json()).items || [];
+    } catch { return; } // offline for a moment: try again next time
+    const newest = items.length ? items[0].id : 0;
+    if (!state) { state = { read: newest, known: newest }; save(); } // first visit: old news isn't news
+    const fresh = items.filter((n) => n.id > state.known).reverse();
+    fresh.slice(-3).forEach(announce);
+    if (newest > state.known) { state.known = newest; save(); }
+    render();
+  }
+
+  function openPanel(open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const newest = items.length ? items[0].id : 0;
+      render(); // show which ones were new, then count them as read
+      if (newest > state.read) { state.read = newest; save(); }
+      count.classList.add("hidden"); count.classList.remove("grid");
+      btn.setAttribute("aria-label", root.dataset.label);
+    }
+  }
+  btn.addEventListener("click", () => openPanel(panel.hidden));
+  document.addEventListener("click", (e) => { if (!panel.hidden && !root.contains(e.target)) openPanel(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { openPanel(false); btn.focus(); } });
+
+  // Optional phone/desktop alerts while the store is open in a tab
+  if ("Notification" in window && Notification.permission === "default") {
+    alertsBox.classList.remove("hidden");
+    root.querySelector("[data-notify-alerts-btn]").addEventListener("click", async () => {
+      try { await Notification.requestPermission(); } finally { alertsBox.classList.add("hidden"); }
+    });
+  }
+
+  poll();
+  let timer = setInterval(poll, POLL_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") { poll(); clearInterval(timer); timer = setInterval(poll, POLL_MS); }
+  });
+})();

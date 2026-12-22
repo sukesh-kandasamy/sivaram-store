@@ -33,6 +33,7 @@
 @source "../catalog";
 @source "../accounts";
 @source "../orders";
+@source "../static/js/store.js";
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -210,4 +211,7 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 .btn-spinner { width: 1rem; height: 1rem; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
 .is-busy, .is-busy:disabled { cursor: progress; opacity: 1; filter: saturate(.85) brightness(1.06); }
+@keyframes ring { 0%,100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+.animate-ring { display: inline-block; transform-origin: 50% 4px; animation: ring .9s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .animate-ring { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .confirm-sheet[open], .confirm-sheet::backdrop { animation: none; } }

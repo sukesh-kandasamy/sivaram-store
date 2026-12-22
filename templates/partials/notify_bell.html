@@ -1,0 +1,30 @@
+{% load i18n %}
+{% comment %}Customer's order-update bell (static/js/store.js, "Order updates"). Shown to signed-in customers only.{% endcomment %}
+<div class="relative" data-notify data-url="{% url 'orders:notifications' %}" data-user="{{ user.pk }}"
+     data-empty="{% translate "No updates yet. We'll tell you here when your order moves along." %}"
+     data-label="{% translate "Notifications" %}" data-label-unread="{% translate "Notifications, {n} unread" %}">
+  <button type="button" class="relative grid size-10 place-items-center rounded-full text-ink transition hover:bg-stone-100 active:scale-95"
+          aria-haspopup="true" aria-expanded="false" aria-label="{% translate "Notifications" %}" data-notify-btn>
+    <span data-notify-bell>{% include "partials/icon.html" with name="bell" cls="size-6" %}</span>
+    <span class="absolute -top-0.5 -right-0.5 hidden h-5 min-w-5 place-items-center rounded-full bg-brand-600 px-1 text-[11px] font-bold text-white ring-2 ring-white tnum" data-notify-count></span>
+  </button>
+  <div class="notify-panel fixed inset-x-3 top-16 z-[60] overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-line md:absolute md:inset-x-auto md:top-12 md:right-0 md:w-96" data-notify-panel hidden>
+    <div class="flex items-center justify-between border-b border-line px-4 py-3">
+      <p class="text-sm font-extrabold text-ink">{% translate "Order updates" %}</p>
+      <a href="{% url 'orders:list' %}" class="text-xs font-semibold text-brand-700 hover:underline">{% translate "My orders" %}</a>
+    </div>
+    <ul class="max-h-[60vh] divide-y divide-line overflow-y-auto overscroll-contain" data-notify-list></ul>
+    <div class="hidden border-t border-line bg-stone-50 px-4 py-3" data-notify-alerts>
+      <button type="button" class="flex w-full items-center justify-center gap-2 text-xs font-semibold text-brand-700" data-notify-alerts-btn>
+        {% include "partials/icon.html" with name="bell" cls="size-4" %}{% translate "Also alert me on this phone or computer" %}</button>
+    </div>
+  </div>
+  <template data-ni="receipt">{% include "partials/icon.html" with name="receipt" %}</template>
+  <template data-ni="thumb">{% include "partials/icon.html" with name="thumb" %}</template>
+  <template data-ni="package">{% include "partials/icon.html" with name="package" %}</template>
+  <template data-ni="truck">{% include "partials/icon.html" with name="truck" %}</template>
+  <template data-ni="store">{% include "partials/icon.html" with name="store" %}</template>
+  <template data-ni="home">{% include "partials/icon.html" with name="home" %}</template>
+  <template data-ni="bag">{% include "partials/icon.html" with name="bag" %}</template>
+  <template data-ni="x">{% include "partials/icon.html" with name="x" %}</template>
+</div>

@@ -2306,3 +2306,49 @@ msgid "%(n)s order and its bill"
 msgid_plural "%(n)s orders and their bills"
 msgstr[0] "%(n)s ஆர்டர் மற்றும் அதன் பில்"
 msgstr[1] "%(n)s ஆர்டர்கள் மற்றும் அவற்றின் பில்கள்"
+
+msgid "The shop has confirmed your order."
+msgstr "கடை உங்கள் ஆர்டரை உறுதி செய்துள்ளது."
+
+msgid "Your order is packed and ready."
+msgstr "உங்கள் ஆர்டர் பேக் செய்யப்பட்டு தயாராக உள்ளது."
+
+msgid "Your order is on its way to you."
+msgstr "உங்கள் ஆர்டர் உங்களை நோக்கி வந்துகொண்டிருக்கிறது."
+
+msgid "Your order is ready. Come and collect it."
+msgstr "உங்கள் ஆர்டர் தயார். வந்து பெற்றுக்கொள்ளுங்கள்."
+
+msgid "Your order has been delivered. Enjoy!"
+msgstr "உங்கள் ஆர்டர் டெலிவரி செய்யப்பட்டது. மகிழுங்கள்!"
+
+msgid "You've collected your order. Thank you!"
+msgstr "உங்கள் ஆர்டரைப் பெற்றுக்கொண்டீர்கள். நன்றி!"
+
+msgid ""
+"The shop has cancelled your order. Please call us if you have questions."
+msgstr ""
+"கடை உங்கள் ஆர்டரை ரத்து செய்துள்ளது. சந்தேகம் இருந்தால் எங்களை அழைக்கவும்."
+
+msgid "We've received your order."
+msgstr "உங்கள் ஆர்டர் எங்களுக்குக் கிடைத்தது."
+
+#, python-format
+msgid "Order #%(number)s · %(status)s"
+msgstr "ஆர்டர் #%(number)s · %(status)s"
+
+msgid "No updates yet. We'll tell you here when your order moves along."
+msgstr ""
+"இன்னும் புதுப்பிப்புகள் இல்லை. உங்கள் ஆர்டர் முன்னேறும்போது இங்கே சொல்வோம்."
+
+msgid "Notifications"
+msgstr "அறிவிப்புகள்"
+
+msgid "Notifications, {n} unread"
+msgstr "அறிவிப்புகள், {n} படிக்காதவை"
+
+msgid "Order updates"
+msgstr "ஆர்டர் புதுப்பிப்புகள்"
+
+msgid "Also alert me on this phone or computer"
+msgstr "இந்த ஃபோன் அல்லது கணினியிலும் எனக்குத் தெரிவி"

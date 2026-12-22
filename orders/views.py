@@ -21,7 +21,7 @@ from catalog.views import suggestions
 from .bills import bill_pdf, pdf_response
 from .cart import Cart, make_bill
 from .forms import CheckoutForm
-from .models import SLOT_BUSY, Order, OrderItem, StoreSettings
+from .models import SLOT_BUSY, Order, OrderEvent, OrderItem, StoreSettings
 
 
 def _is_ajax(request):
@@ -268,7 +268,7 @@ def order_bill(request, number):
 def order_cancel(request, number):
     order = get_object_or_404(Order, number=number, user=request.user)
     if order.can_cancel:
-        order.cancel()
+        order.cancel(by_customer=True)
         messages.success(request, _("Order %(number)s has been cancelled.") % {"number": order.number})
     else:
         messages.error(request, _("This order is already being prepared and can't be cancelled online. "
@@ -291,3 +291,19 @@ def order_reorder(request, number):
     else:
         messages.success(request, _("Items added to your cart."))
     return redirect("orders:cart")
+
+
+@login_required
+def notifications(request):
+    """The customer's bell: the latest steps the shop made on their orders (static/js/store.js asks now and then)."""
+    events = (OrderEvent.objects.filter(order__user=request.user, by_customer=False)
+              .select_related("order").order_by("-pk")[:20])
+    return JsonResponse({"items": [{
+        "id": e.pk,
+        "title": _("Order #%(number)s · %(status)s") % {"number": e.order.number, "status": e.get_status_display()},
+        "text": str(e.notice),
+        "icon": Order.STEP_ICONS.get(e.status, "receipt"),
+        "cancelled": e.status == Order.Status.CANCELLED,
+        "url": e.order.get_absolute_url(),
+        "at": e.created_at.isoformat(),
+    } for e in events]}, headers={"Cache-Control": "no-store"})
