@@ -10,10 +10,9 @@
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
     {% include "partials/field.html" with field=form.label %}
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      {% include "partials/field.html" with field=form.full_name %}
-      {% include "partials/field.html" with field=form.phone %}
-    </div>
+    {# One row each: the form is narrow and names are often long #}
+    {% include "partials/field.html" with field=form.full_name %}
+    {% include "partials/field.html" with field=form.phone %}
     {% include "partials/field.html" with field=form.house %}
     {% include "partials/field.html" with field=form.street %}
     {% include "partials/field.html" with field=form.landmark %}
