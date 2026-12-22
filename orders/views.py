@@ -1,17 +1,20 @@
+import json
 from datetime import timedelta
 from decimal import Decimal
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models import F
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.templatetags.static import static
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import dateformat, timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.utils.translation import gettext as _
+from django.utils.translation import get_language, gettext as _
 from django.views.decorators.http import require_POST
 
 from catalog.models import Product
@@ -21,7 +24,8 @@ from catalog.views import suggestions
 from .bills import bill_pdf, pdf_response
 from .cart import Cart, make_bill
 from .forms import CheckoutForm
-from .models import SLOT_BUSY, Order, OrderEvent, OrderItem, StoreSettings
+from .models import SLOT_BUSY, Order, OrderEvent, OrderItem, PushSubscription, StoreSettings
+from .push import event_title
 
 
 def _is_ajax(request):
@@ -300,10 +304,69 @@ def notifications(request):
               .select_related("order").order_by("-pk")[:20])
     return JsonResponse({"items": [{
         "id": e.pk,
-        "title": _("Order #%(number)s · %(status)s") % {"number": e.order.number, "status": e.get_status_display()},
+        "title": event_title(e),
         "text": str(e.notice),
         "icon": Order.STEP_ICONS.get(e.status, "receipt"),
         "cancelled": e.status == Order.Status.CANCELLED,
         "url": e.order.get_absolute_url(),
         "at": e.created_at.isoformat(),
     } for e in events]}, headers={"Cache-Control": "no-store"})
+
+
+# ---------------- Phone/desktop alerts (Web Push, see orders/push.py) ----------------
+PUSH_SESSION_KEY = "push_endpoint"
+
+
+def _push_body(request):
+    try:
+        data = json.loads(request.body or b"{}")
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+@login_required
+@require_POST
+def push_subscribe(request):
+    """Remember this device's push address so order updates reach it with the store closed."""
+    data = _push_body(request)
+    keys = (data or {}).get("keys") or {}
+    endpoint, p256dh, auth = (data or {}).get("endpoint"), keys.get("p256dh"), keys.get("auth")
+    if not (isinstance(endpoint, str) and endpoint.startswith("https://") and len(endpoint) <= 1000
+            and isinstance(p256dh, str) and 0 < len(p256dh) <= 200 and isinstance(auth, str) and 0 < len(auth) <= 100):
+        return JsonResponse({"ok": False}, status=400)
+    # One device, one customer: whoever signed in on it last gets its alerts
+    PushSubscription.objects.update_or_create(endpoint=endpoint, defaults={
+        "user": request.user, "p256dh": p256dh, "auth": auth, "language": get_language() or "en"})
+    request.session[PUSH_SESSION_KEY] = endpoint
+    return JsonResponse({"ok": True})
+
+
+@login_required
+@require_POST
+def push_unsubscribe(request):
+    endpoint = (_push_body(request) or {}).get("endpoint")
+    if isinstance(endpoint, str):
+        PushSubscription.objects.filter(user=request.user, endpoint=endpoint).delete()
+    request.session.pop(PUSH_SESSION_KEY, None)
+    return JsonResponse({"ok": True})
+
+
+def service_worker(request):
+    """The browser's background script. Served from the site root so it can look after every page."""
+    response = render(request, "sw.js", content_type="application/javascript")
+    response["Cache-Control"] = "no-cache"
+    return response
+
+
+def web_manifest(request):
+    """Lets customers add the store to their home screen (iPhones need this for alerts)."""
+    return JsonResponse({
+        "name": settings.STORE_NAME, "short_name": settings.STORE_NAME, "start_url": "/", "scope": "/", "display": "standalone",
+        "background_color": "#fff6ec", "theme_color": "#ffffff",
+        "icons": [
+            {"src": static("img/icon-192.png"), "sizes": "192x192", "type": "image/png"},
+            {"src": static("img/icon-512.png"), "sizes": "512x512", "type": "image/png"},
+            {"src": static("img/icon-512-maskable.png"), "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+    }, content_type="application/manifest+json")

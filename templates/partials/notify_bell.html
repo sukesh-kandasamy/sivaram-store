@@ -14,10 +14,7 @@
       <a href="{% url 'orders:list' %}" class="text-xs font-semibold text-brand-700 hover:underline">{% translate "My orders" %}</a>
     </div>
     <ul class="max-h-[60vh] divide-y divide-line overflow-y-auto overscroll-contain" data-notify-list></ul>
-    <div class="hidden border-t border-line bg-stone-50 px-4 py-3" data-notify-alerts>
-      <button type="button" class="flex w-full items-center justify-center gap-2 text-xs font-semibold text-brand-700" data-notify-alerts-btn>
-        {% include "partials/icon.html" with name="bell" cls="size-4" %}{% translate "Also alert me on this phone or computer" %}</button>
-    </div>
+    {% include "partials/push_prompt.html" %}
   </div>
   <template data-ni="receipt">{% include "partials/icon.html" with name="receipt" %}</template>
   <template data-ni="thumb">{% include "partials/icon.html" with name="thumb" %}</template>

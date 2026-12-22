@@ -296,8 +296,11 @@ class Order(models.Model):
             Order.objects.filter(pk=self.pk).update(number=self.number)
         # Keep a small history so customers see when each step happened
         if is_new or getattr(self, "_saved_status", self.status) != self.status:
-            OrderEvent.objects.create(order=self, status=self.status,
-                                      by_customer=is_new or getattr(self, "_by_customer", False))
+            event = OrderEvent.objects.create(order=self, status=self.status,
+                                              by_customer=is_new or getattr(self, "_by_customer", False))
+            if not event.by_customer and self.user_id:
+                from .push import notify_event
+                notify_event(event)  # phone/desktop alert, sent once this save is committed
         self._saved_status = self.status
         if self.bill_ready:
             Bill.issue(self)  # GST bills are numbered in the order they are confirmed
@@ -402,6 +405,21 @@ class OrderEvent(models.Model):
 
     def __str__(self):
         return f"{self.order.number}: {self.get_status_display()}"
+
+
+class PushSubscription(models.Model):
+    """One phone or computer where a customer turned on order alerts (Web Push, see orders/push.py)."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="push_subscriptions")
+    # The browser's push address and keys, exactly as it gave them
+    endpoint = models.URLField(max_length=1000, unique=True)
+    p256dh = models.CharField(max_length=200)
+    auth = models.CharField(max_length=100)
+    # Alerts are written in the language the customer was using when they turned them on
+    language = models.CharField(max_length=10, default="en")
+    created_at = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return f"{self.user} · {self.endpoint[:40]}…"
 
 
 class OrderItem(models.Model):

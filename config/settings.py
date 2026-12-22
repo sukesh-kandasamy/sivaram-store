@@ -126,6 +126,13 @@ CLOUDINARY_URL = os.getenv("CLOUDINARY_URL", "").strip()
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
 # Google's sign-in popup needs to talk back to this page.
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups"
+
+# Order updates on customers' phones/computers even when the store isn't open (Web Push).
+# Make a key pair with: python manage.py make_push_keys. Leave empty to turn push alerts off.
+VAPID_PUBLIC_KEY = os.getenv("VAPID_PUBLIC_KEY", "").strip()
+VAPID_PRIVATE_KEY = os.getenv("VAPID_PRIVATE_KEY", "").strip()
+# Who push services can contact about these alerts: the site's address or a mailto: address
+VAPID_SUBJECT = os.getenv("VAPID_SUBJECT", "").strip() or "https://sivaram-store.onrender.com"
 STORAGES = {
     "default": {"BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage"
                 if CLOUDINARY_URL else "django.core.files.storage.FileSystemStorage"},

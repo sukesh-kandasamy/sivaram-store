@@ -560,7 +560,7 @@ window.addEventListener("pageshow", () => {
 
 // ---------- Order updates: the customer's bell ----------
 // Asks the shop for the latest steps on this customer's orders every 30 seconds while the page is open.
-// New ones pop up as a toast (and as a phone/desktop alert if the customer turned that on).
+// New ones pop up as a toast. (Alerts with the store closed come by Web Push: see "Order alerts" below.)
 // What's been read is kept in this browser; on a first visit, older updates count as already read.
 (() => {
   const root = document.querySelector("[data-notify]");
@@ -570,7 +570,6 @@ window.addEventListener("pageshow", () => {
   const list = root.querySelector("[data-notify-list]");
   const count = root.querySelector("[data-notify-count]");
   const bell = root.querySelector("[data-notify-bell]");
-  const alertsBox = root.querySelector("[data-notify-alerts]");
   const KEY = `sv-notify-${root.dataset.user}`;
   const POLL_MS = 30000;
   let items = [];
@@ -639,12 +638,6 @@ window.addEventListener("pageshow", () => {
     bell.classList.remove("animate-ring");
     void bell.offsetWidth; // restart the little ring animation
     bell.classList.add("animate-ring");
-    if ("Notification" in window && Notification.permission === "granted" && document.visibilityState === "hidden") {
-      try {
-        const note = new Notification(n.title, { body: n.text, tag: `order-${n.id}`, icon: "/static/img/favicon.svg" });
-        note.onclick = () => { window.focus(); window.location.assign(n.url); };
-      } catch { /* some phones only allow alerts from an installed app */ }
-    }
   }
 
   async function poll() {
@@ -676,17 +669,90 @@ window.addEventListener("pageshow", () => {
   document.addEventListener("click", (e) => { if (!panel.hidden && !root.contains(e.target)) openPanel(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { openPanel(false); btn.focus(); } });
 
-  // Optional phone/desktop alerts while the store is open in a tab
-  if ("Notification" in window && Notification.permission === "default") {
-    alertsBox.classList.remove("hidden");
-    root.querySelector("[data-notify-alerts-btn]").addEventListener("click", async () => {
-      try { await Notification.requestPermission(); } finally { alertsBox.classList.add("hidden"); }
-    });
-  }
-
   poll();
   let timer = setInterval(poll, POLL_MS);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") { poll(); clearInterval(timer); timer = setInterval(poll, POLL_MS); }
   });
+})();
+
+// ---------- Order alerts on this phone/computer (Web Push) ----------
+// [data-push-box] (partials/push_prompt.html) offers to turn alerts on. The browser then gives us a
+// push address, which the shop keeps (orders/push.py) to send order updates even when the store is closed.
+// The background script /sw.js shows them. iPhones only allow this once the store is on the home screen.
+(() => {
+  const boxes = [...document.querySelectorAll("[data-push-box]")];
+  if (!boxes.length) return;
+  const cfg = boxes[0].dataset;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const supported = window.isSecureContext && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+
+  function show(state) {
+    for (const box of boxes) {
+      const quiet = "pushQuiet" in box.dataset; // the order-page card only asks; it doesn't report
+      box.classList.toggle("hidden", !state || (quiet && (state === "on" || state === "blocked")));
+      box.querySelectorAll("[data-push-state]").forEach((el) => { el.hidden = el.dataset.pushState !== state; });
+    }
+  }
+  const keyBytes = (b64) => {
+    const raw = atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (b64.length % 4)) % 4));
+    return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+  };
+  const post = (url, body) => fetch(url, {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/json", "X-CSRFToken": cfg.csrf }, body: JSON.stringify(body),
+  });
+  const worker = () => navigator.serviceWorker.register(cfg.sw, { scope: "/" });
+
+  async function refresh() {
+    if (!supported) { show(isIOS && !standalone ? "ios" : null); return; }
+    if (Notification.permission === "denied") { show("blocked"); return; }
+    try {
+      const sub = await (await worker()).pushManager.getSubscription();
+      if (sub && Notification.permission === "granted") {
+        // Signed in again, or the browser renewed its address: make sure the shop has it
+        if (sub.endpoint !== cfg.endpoint) post(cfg.url, sub.toJSON()).catch(() => {});
+        show("on");
+      } else show("off");
+    } catch { show(null); }
+  }
+
+  async function turnOn(btn) {
+    btn.disabled = true;
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") { show(permission === "denied" ? "blocked" : "off"); return; }
+      await worker();
+      const reg = await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription())
+        || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(cfg.key) }));
+      const res = await post(cfg.url, sub.toJSON());
+      if (!res.ok) throw new Error(String(res.status));
+      cfg.endpoint = sub.endpoint;
+      show("on");
+      showToast(cfg.done);
+    } catch {
+      showToast(cfg.fail);
+    } finally { btn.disabled = false; }
+  }
+
+  async function turnOff(btn) {
+    btn.disabled = true;
+    try {
+      const reg = await navigator.serviceWorker.getRegistration("/");
+      const sub = reg && (await reg.pushManager.getSubscription());
+      if (sub) {
+        await post(cfg.offUrl, { endpoint: sub.endpoint }).catch(() => {});
+        await sub.unsubscribe().catch(() => {});
+      }
+      show("off");
+    } finally { btn.disabled = false; }
+  }
+
+  for (const box of boxes) {
+    box.querySelector("[data-push-on]")?.addEventListener("click", (e) => turnOn(e.currentTarget));
+    box.querySelector("[data-push-off]")?.addEventListener("click", (e) => turnOff(e.currentTarget));
+  }
+  refresh();
 })();

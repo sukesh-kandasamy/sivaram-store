@@ -1,10 +1,11 @@
 import datetime as dt
+import json
 from decimal import Decimal
 from unittest import mock
 
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -14,7 +15,7 @@ from catalog.models import Category, Product
 
 from .bills import bill_data, bill_pdf, label_pdf
 from .gst import split_tax, validate_gstin
-from .models import Bill, Order, OrderItem, StoreSettings
+from .models import Bill, Order, OrderItem, PushSubscription, StoreSettings
 
 AJAX = {"HTTP_X_REQUESTED_WITH": "XMLHttpRequest"}
 # A fixed "now": Monday 15 Dec 2026, 10:00 India time
@@ -740,3 +741,149 @@ class CustomerNotificationTests(TestCase):
             from .models import OrderEvent
             self.assertEqual(str(OrderEvent.objects.filter(status="out_for_delivery").get().notice),
                              "உங்கள் ஆர்டர் உங்களை நோக்கி வந்துகொண்டிருக்கிறது.")
+
+
+PUSH_KEYS = {"VAPID_PUBLIC_KEY": "BPublicKeyForTests", "VAPID_PRIVATE_KEY": "private-key-for-tests",
+             "VAPID_SUBJECT": "https://shop.example"}
+DEVICE = {"endpoint": "https://push.example.com/send/abc123", "keys": {"p256dh": "BKeyP256", "auth": "authsecret"}}
+
+
+@override_settings(**PUSH_KEYS)
+@mock.patch("django.utils.timezone.now", return_value=NOW)
+class PushAlertTests(TestCase):
+    """Order alerts on the customer's phone when the store isn't open (orders/push.py)."""
+
+    def setUp(self):
+        CustomerNotificationTests.setUp(self)
+        # Send right away instead of in a background thread
+        run_now = mock.patch("orders.push._run_later", side_effect=lambda fn, *args: fn(*args))
+        run_now.start()
+        self.addCleanup(run_now.stop)
+        self.webpush = mock.patch("pywebpush.webpush").start()
+        self.addCleanup(mock.patch.stopall)
+
+    def subscribe(self, device=DEVICE, **extra):
+        return self.client.post(reverse("orders:push_subscribe"), json.dumps(device),
+                                content_type="application/json", **extra)
+
+    def move_order(self, status):
+        with self.captureOnCommitCallbacks(execute=True):
+            self.order.status = status
+            self.order.save()
+
+    def sent(self):
+        return [json.loads(c.kwargs["data"]) for c in self.webpush.call_args_list]
+
+    def test_turning_alerts_on_saves_this_device(self, _now):
+        self.assertEqual(self.subscribe().json(), {"ok": True})
+        sub = PushSubscription.objects.get()
+        self.assertEqual((sub.user, sub.endpoint, sub.p256dh, sub.auth, sub.language),
+                         (self.user, DEVICE["endpoint"], "BKeyP256", "authsecret", "en"))
+        self.assertEqual(self.client.session["push_endpoint"], DEVICE["endpoint"])
+        self.subscribe()  # again: still one device
+        self.assertEqual(PushSubscription.objects.count(), 1)
+
+    def test_device_follows_whoever_signed_in_last(self, _now):
+        self.subscribe()
+        other = User.objects.create_user("9000000001", password="x")
+        self.client.force_login(other)
+        self.assertEqual(self.subscribe().status_code, 200)
+        sub = PushSubscription.objects.get()
+        self.assertEqual(sub.user, other)
+
+    def test_bad_requests_are_refused(self, _now):
+        for bad in ({}, {"endpoint": "http://not-secure.example", "keys": DEVICE["keys"]},
+                    {"endpoint": DEVICE["endpoint"], "keys": {}}, ["nope"]):
+            self.assertEqual(self.subscribe(bad).status_code, 400)
+        self.assertEqual(self.client.post(reverse("orders:push_subscribe"), "not json",
+                                          content_type="application/json").status_code, 400)
+        self.assertEqual(self.client.get(reverse("orders:push_subscribe")).status_code, 405)
+        self.client.logout()
+        self.assertEqual(self.subscribe().status_code, 302)
+        self.assertFalse(PushSubscription.objects.exists())
+
+    def test_turning_alerts_off(self, _now):
+        self.subscribe()
+        self.client.post(reverse("orders:push_unsubscribe"), json.dumps({"endpoint": DEVICE["endpoint"]}),
+                         content_type="application/json")
+        self.assertFalse(PushSubscription.objects.exists())
+
+    def test_signing_out_stops_alerts_on_this_device_only(self, _now):
+        self.subscribe()
+        PushSubscription.objects.create(user=self.user, endpoint="https://push.example.com/other-phone", p256dh="k", auth="a")
+        self.client.post(reverse("accounts:logout"))
+        self.assertEqual(list(PushSubscription.objects.values_list("endpoint", flat=True)),
+                         ["https://push.example.com/other-phone"])
+
+    def test_shop_step_sends_an_alert(self, _now):
+        self.subscribe()
+        self.move_order("confirmed")
+        [alert] = self.sent()
+        self.assertEqual(alert["body"], "The shop has confirmed your order.")
+        self.assertIn(self.order.number, alert["title"])
+        self.assertEqual(alert["url"], self.order.get_absolute_url())
+        kwargs = self.webpush.call_args.kwargs
+        self.assertEqual(kwargs["subscription_info"], DEVICE)
+        self.assertEqual(kwargs["vapid_private_key"], "private-key-for-tests")
+        self.assertEqual(kwargs["vapid_claims"], {"sub": "https://shop.example"})
+
+    def test_alert_is_in_the_customers_language(self, _now):
+        self.client.cookies["lang"] = "ta"
+        self.subscribe()
+        self.move_order("out_for_delivery")
+        self.assertEqual(self.sent()[0]["body"], "உங்கள் ஆர்டர் உங்களை நோக்கி வந்துகொண்டிருக்கிறது.")
+
+    def test_own_cancel_sends_nothing(self, _now):
+        self.subscribe()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(reverse("orders:cancel", args=[self.order.number]))
+        self.assertEqual(self.sent(), [])
+
+    def test_gone_devices_are_forgotten(self, _now):
+        from pywebpush import WebPushException
+        self.subscribe()
+        self.webpush.side_effect = WebPushException("gone", response=mock.Mock(status_code=410))
+        self.move_order("confirmed")
+        self.assertFalse(PushSubscription.objects.exists())
+
+    def test_other_failures_keep_the_device(self, _now):
+        from pywebpush import WebPushException
+        self.subscribe()
+        self.webpush.side_effect = WebPushException("busy", response=mock.Mock(status_code=500))
+        with self.assertLogs("orders.push", "WARNING"):
+            self.move_order("confirmed")
+        self.webpush.side_effect = OSError("network down")
+        with self.assertLogs("orders.push", "WARNING"):
+            self.move_order("packed")
+        self.assertTrue(PushSubscription.objects.exists())
+
+    @override_settings(VAPID_PRIVATE_KEY="")
+    def test_no_keys_no_alerts_and_no_prompt(self, _now):
+        PushSubscription.objects.create(user=self.user, endpoint=DEVICE["endpoint"], p256dh="k", auth="a")
+        self.move_order("confirmed")
+        self.assertEqual(self.sent(), [])
+        self.assertNotContains(self.client.get(self.order.get_absolute_url()), "data-push-box")
+
+    def test_prompt_on_open_orders(self, _now):
+        page = self.client.get(self.order.get_absolute_url())
+        self.assertContains(page, "data-push-quiet")
+        self.assertContains(page, 'data-key="BPublicKeyForTests"')
+        self.move_order("cancelled")
+        self.assertNotContains(self.client.get(self.order.get_absolute_url()), "data-push-quiet")
+
+    def test_background_script_and_manifest(self, _now):
+        sw = self.client.get("/sw.js")
+        self.assertEqual(sw["Content-Type"], "application/javascript")
+        self.assertContains(sw, 'addEventListener("push"')
+        manifest = self.client.get("/manifest.webmanifest")
+        self.assertEqual(manifest["Content-Type"], "application/manifest+json")
+        data = manifest.json()
+        self.assertEqual((data["start_url"], data["display"]), ("/", "standalone"))
+        self.assertEqual(len(data["icons"]), 3)
+        self.assertContains(self.client.get(reverse("catalog:home")), 'rel="manifest"')
+
+    def test_deleting_the_account_removes_its_devices(self, _now):
+        self.subscribe()
+        self.user.orders.all().delete()  # as "Delete my account" does
+        self.user.delete()
+        self.assertFalse(PushSubscription.objects.exists())

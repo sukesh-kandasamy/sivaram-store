@@ -8,6 +8,9 @@
   <title>{% block title %}{{ store.name }} · {{ store.tagline }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{% blocktranslate trimmed with name=store.name %}Order rice, dhal and daily groceries online from {{ name }}. Home delivery within 5 km or pickup from the shop.{% endblocktranslate %}{% endblock %}">
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="manifest" href="{% url 'orders:manifest' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <meta name="apple-mobile-web-app-title" content="{{ store.name }}">
   <meta property="og:site_name" content="{{ store.name }}">
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo.svg' %}">
   <link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>

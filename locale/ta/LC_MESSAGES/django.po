@@ -2352,3 +2352,54 @@ msgstr "ஆர்டர் புதுப்பிப்புகள்"
 
 msgid "Also alert me on this phone or computer"
 msgstr "இந்த ஃபோன் அல்லது கணினியிலும் எனக்குத் தெரிவி"
+
+#: templates/partials/push_prompt.html
+msgid "Done! You'll get order alerts on this device."
+msgstr "முடிந்தது! இந்தச் சாதனத்தில் ஆர்டர் அறிவிப்புகள் வரும்."
+
+#: templates/partials/push_prompt.html
+msgid "Couldn't turn on alerts. Please try again."
+msgstr "அறிவிப்புகளை இயக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+
+#: templates/partials/push_prompt.html
+msgid "Get order alerts on this phone"
+msgstr "இந்த போனில் ஆர்டர் அறிவிப்புகளைப் பெறுங்கள்"
+
+#: templates/partials/push_prompt.html
+msgid ""
+"We'll tell you when your order is confirmed, on its way and delivered, even "
+"when the store is closed."
+msgstr ""
+"கடை திறக்கப்படாத போதும், உங்கள் ஆர்டர் உறுதியானதும், வழியில் வரும்போதும், "
+"டெலிவரி ஆனதும் தெரிவிப்போம்."
+
+#: templates/partials/push_prompt.html
+msgid "Turn on"
+msgstr "இயக்கு"
+
+#: templates/partials/push_prompt.html
+msgid "Order alerts are on for this device."
+msgstr "இந்தச் சாதனத்தில் ஆர்டர் அறிவிப்புகள் இயக்கத்தில் உள்ளன."
+
+#: templates/partials/push_prompt.html
+msgid "Turn off"
+msgstr "நிறுத்து"
+
+#: templates/partials/push_prompt.html
+msgid ""
+"<strong class=\"text-ink\">Want order alerts on your iPhone?</strong> Tap "
+"<strong>Share</strong>, then <strong>Add to Home Screen</strong>. Open the "
+"store from your home screen and turn alerts on there."
+msgstr ""
+"<strong class=\"text-ink\">உங்கள் iPhone-இல் ஆர்டர் அறிவிப்புகள் "
+"வேண்டுமா?</strong> <strong>Share</strong> பொத்தானைத் தட்டி, <strong>Add to "
+"Home Screen</strong> என்பதைத் தேர்ந்தெடுங்கள். பிறகு முகப்புத் "
+"திரையிலிருந்து கடையைத் திறந்து அறிவிப்புகளை இயக்குங்கள்."
+
+#: templates/partials/push_prompt.html
+msgid ""
+"Alerts are blocked for this site. To get them, allow notifications for this "
+"site in your browser settings."
+msgstr ""
+"இந்தத் தளத்திற்கு அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. அவற்றைப் பெற, உங்கள் "
+"பிரவுசர் அமைப்புகளில் இந்தத் தளத்திற்கு அறிவிப்புகளை அனுமதியுங்கள்."

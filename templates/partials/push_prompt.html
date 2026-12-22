@@ -1,0 +1,33 @@
+{% load i18n %}
+{% comment %}"Get order alerts on this phone": turns on Web Push for this device (static/js/store.js, "Order alerts").
+  card=True: a standalone card (order page) that only shows while alerts are off. Otherwise a strip in the bell's panel.{% endcomment %}
+{% if push_key %}
+<div class="hidden {% if card %}mt-4 rounded-2xl bg-brand-50 p-4 ring-1 ring-brand-100{% else %}border-t border-line bg-stone-50 px-4 py-3{% endif %}"
+     data-push-box{% if card %} data-push-quiet{% endif %} data-key="{{ push_key }}" data-csrf="{{ csrf_token }}"
+     data-url="{% url 'orders:push_subscribe' %}" data-off-url="{% url 'orders:push_unsubscribe' %}" data-sw="{% url 'orders:service_worker' %}"
+     data-endpoint="{{ request.session.push_endpoint|default:'' }}"
+     data-done="{% translate "Done! You'll get order alerts on this device." %}"
+     data-fail="{% translate "Couldn't turn on alerts. Please try again." %}">
+  <div data-push-state="off" hidden>
+    <button type="button" class="flex w-full items-center gap-3 text-left" data-push-on>
+      <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">{% include "partials/icon.html" with name="bell" cls="size-5" %}</span>
+      <span class="min-w-0 flex-1">
+        <span class="block text-sm font-bold text-ink">{% translate "Get order alerts on this phone" %}</span>
+        <span class="block text-xs text-stone-600">{% translate "We'll tell you when your order is confirmed, on its way and delivered, even when the store is closed." %}</span>
+      </span>
+      <span class="shrink-0 rounded-full bg-brand-600 px-3 py-1.5 text-xs font-bold text-white">{% translate "Turn on" %}</span>
+    </button>
+  </div>
+  <div class="flex items-center gap-2 text-xs text-stone-600" data-push-state="on" hidden>
+    {% include "partials/icon.html" with name="check-circle" cls="size-4 shrink-0 text-brand-700" %}
+    <span class="flex-1">{% translate "Order alerts are on for this device." %}</span>
+    <button type="button" class="font-semibold text-stone-500 underline-offset-2 hover:underline" data-push-off>{% translate "Turn off" %}</button>
+  </div>
+  <p class="text-xs leading-relaxed text-stone-600" data-push-state="ios" hidden>
+    {% blocktranslate trimmed %}<strong class="text-ink">Want order alerts on your iPhone?</strong> Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. Open the store from your home screen and turn alerts on there.{% endblocktranslate %}
+  </p>
+  <p class="text-xs leading-relaxed text-stone-600" data-push-state="blocked" hidden>
+    {% translate "Alerts are blocked for this site. To get them, allow notifications for this site in your browser settings." %}
+  </p>
+</div>
+{% endif %}

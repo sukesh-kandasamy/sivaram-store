@@ -116,5 +116,7 @@ def store(request):
             (ACCOUNT_VIEWS, _("Account"), "user", reverse("accounts:home")),
         ],
         "js_text": JS_TEXT,
+        # Public key for phone/desktop order alerts; empty when they're switched off (orders/push.py)
+        "push_key": settings.VAPID_PUBLIC_KEY if settings.VAPID_PRIVATE_KEY else "",
         "search_hint": SimpleLazyObject(_search_hint),
     }

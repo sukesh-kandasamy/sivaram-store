@@ -25,6 +25,8 @@
   <p class="mt-1 text-xs text-stone-500">{% blocktranslate trimmed with when=order.created_at|date:"j M Y, g:i A" %}Placed on {{ when }}{% endblocktranslate %}</p>
   {% endif %}
 
+  {% if order.is_active %}{% include "partials/push_prompt.html" with card=True %}{% endif %}
+
   {# Progress #}
   {% if order.status == "cancelled" %}
   <div class="mt-5 rounded-2xl bg-red-50 p-4 text-sm text-red-700 ring-1 ring-red-100">{% if order.cancelled_at %}{% blocktranslate trimmed with when=order.cancelled_at|date:"j M, g:i A" %}This order was cancelled on {{ when }}.{% endblocktranslate %}{% else %}{% translate "This order was cancelled." %}{% endif %}</div>
