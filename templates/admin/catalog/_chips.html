@@ -1,0 +1,3 @@
+<nav class="cm-chips" aria-label="Show">
+  {% for c in chips %}<a href="{{ c.href }}"{% if c.on %} class="is-on" aria-current="true"{% endif %}>{{ c.label }}</a>{% endfor %}
+</nav>

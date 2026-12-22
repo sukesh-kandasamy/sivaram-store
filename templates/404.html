@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Page not found" %} · {{ store.name }}{% endblock %}
+{% block content %}
+{% translate "We couldn't find that page" as title %}
+{% translate "The product may have been removed, or the link may be wrong. Try searching, or start again from the home page." as text %}
+{% include "partials/error_body.html" with code=404 icon="search" title=title text=text tone="brand" %}
+{% endblock %}

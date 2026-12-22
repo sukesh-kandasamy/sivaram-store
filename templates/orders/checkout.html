@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% load i18n static shop %}
+{% block title %}{% translate "Checkout" %} · {{ store.name }}{% endblock %}
+{% block content %}
+<form method="post" id="checkout" class="group container-app max-w-5xl pt-2 sm:pt-8" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="payment" value="cod">
+  {% url 'orders:cart' as cart_url %}{% translate "Checkout" as page_title %}{% include "partials/page_header.html" with title=page_title back=cart_url %}
+  {% include "orders/_steps.html" with step=2 %}
+
+  {% if form.errors %}
+  <div class="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-100" role="alert" data-form-errors>
+    {% if form.non_field_errors %}{% for e in form.non_field_errors %}{{ e }} {% endfor %}{% else %}{% translate "Please check the details marked below." %}{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start *:min-w-0">
+    <div class="space-y-4">
+
+      {# 1. Delivery or pickup #}
+      <section class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04] sm:p-5">
+        <h2 class="flex items-center text-base font-bold text-ink"><span class="mr-2.5 inline-grid size-8 place-items-center rounded-xl bg-brand-50 align-middle text-brand-600 ring-1 ring-brand-100">{% include "partials/icon.html" with name="bag" cls="size-[18px]" %}</span>{% translate "How would you like your order?" %}</h2>
+        <div class="mt-3 grid grid-cols-2 gap-3">
+          {% if store_settings.delivery_enabled %}
+          <label class="choice flex-col gap-1">
+            <input type="radio" name="fulfilment" value="delivery" class="sr-only" {% if fulfilment == "delivery" %}checked{% endif %}>
+            <span class="text-brand-600">{% include "partials/icon.html" with name="truck" cls="size-6" %}</span>
+            <span class="text-sm font-semibold text-ink">{% translate "Home delivery" %}</span>
+            <span class="text-xs text-stone-500">{% if bill_delivery.delivery_fee %}{% blocktranslate trimmed with fee=bill_delivery.delivery_fee|rupees amount=store_settings.free_delivery_above|rupees %}{{ fee }} · free above {{ amount }}{% endblocktranslate %}{% else %}{% translate "Free for this order" %}{% endif %}</span>
+          </label>
+          {% endif %}
+          {% if store_settings.pickup_enabled %}
+          <label class="choice flex-col gap-1">
+            <input type="radio" name="fulfilment" value="pickup" class="sr-only" {% if fulfilment == "pickup" %}checked{% endif %}>
+            <span class="text-brand-600">{% include "partials/icon.html" with name="store" cls="size-6" %}</span>
+            <span class="text-sm font-semibold text-ink">{% translate "Store pickup" %}</span>
+            <span class="text-xs text-stone-500">{% translate "Free · collect at your time" %}</span>
+          </label>
+          {% endif %}
+        </div>
+        {% for e in form.fulfilment.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+      </section>
+
+      {# 2. Address (delivery only) #}
+      <section class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04] group-has-[[value=pickup]:checked]:hidden sm:p-5">
+        <div class="flex items-center justify-between">
+          <h2 class="flex items-center text-base font-bold text-ink"><span class="mr-2.5 inline-grid size-8 place-items-center rounded-xl bg-brand-50 align-middle text-brand-600 ring-1 ring-brand-100">{% include "partials/icon.html" with name="pin" cls="size-[18px]" %}</span>{% translate "Deliver to" %}</h2>
+          <a href="{% url 'accounts:address_add' %}?next={% url 'orders:checkout' %}" class="link-more">+ {% translate "Add new" %}</a>
+        </div>
+        <div class="mt-3 space-y-2.5">
+          {% for a in addresses %}
+          {% with ok=a.pincode|delivers:store_settings %}
+          <label class="choice gap-3 {% if not ok %}opacity-60{% endif %}">
+            <input type="radio" name="address" value="{{ a.pk }}" class="mt-1 size-4 shrink-0 accent-brand-600" {% if selected_address == a.pk|stringformat:"s" %}checked{% endif %} {% if not ok %}disabled{% endif %}>
+            <span class="min-w-0">
+              <span class="flex items-center gap-2"><span class="text-sm font-semibold text-ink">{{ a.get_label_display }}</span>{% if a.is_default %}<span class="rounded bg-stone-100 px-1.5 text-[11px] font-medium text-stone-500">{% translate "Default" %}</span>{% endif %}</span>
+              <span class="mt-0.5 block text-sm leading-snug text-stone-600">{{ a.full_name }}, {{ a.one_line }}</span>
+              {% if not ok %}<span class="mt-1 block text-xs font-medium text-amber-700">{% blocktranslate trimmed with pincode=a.pincode %}We don't deliver to {{ pincode }} yet{% endblocktranslate %}</span>{% endif %}
+            </span>
+          </label>
+          {% endwith %}
+          {% empty %}
+          <a href="{% url 'accounts:address_add' %}?next={% url 'orders:checkout' %}" class="flex items-center gap-3 rounded-2xl border-2 border-dashed border-brand-200 bg-brand-50/50 px-4 py-4 text-sm font-semibold text-brand-700">
+            <span class="grid size-8 place-items-center rounded-full bg-brand-600 text-lg leading-none text-white">+</span>{% translate "Add your delivery address" %}
+          </a>
+          {% endfor %}
+        </div>
+        {% for e in form.address.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+      </section>
+
+      {# 3. Date and time #}
+      {% include "orders/_slot_picker.html" %}
+
+      {# 4. Payment #}
+      <section class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04] sm:p-5">
+        <h2 class="flex items-center text-base font-bold text-ink"><span class="mr-2.5 inline-grid size-8 place-items-center rounded-xl bg-brand-50 align-middle text-brand-600 ring-1 ring-brand-100">{% include "partials/icon.html" with name="card" cls="size-[18px]" %}</span>{% translate "Payment" %}</h2>
+        <div class="mt-3 space-y-2.5">
+          <div class="choice items-center gap-3 bg-brand-50/60 ring-2 ring-brand-500">
+            <span class="grid size-9 place-items-center rounded-xl bg-white text-brand-600 ring-1 ring-brand-100">{% include "partials/icon.html" with name="card" %}</span>
+            <span class="flex-1">
+              <span class="block text-sm font-semibold text-ink group-has-[[value=pickup]:checked]:hidden">{% translate "Cash / UPI on delivery" %}</span>
+              <span class="hidden text-sm font-semibold text-ink group-has-[[value=pickup]:checked]:block">{% translate "Pay at the shop" %}</span>
+              <span class="block text-xs text-stone-500">{% translate "Pay when you receive your order" %}</span>
+            </span>
+            <span class="text-brand-600">{% include "partials/icon.html" with name="check" cls="size-5" sw="2.5" %}</span>
+          </div>
+          <div class="choice items-center gap-3 opacity-60" aria-disabled="true">
+            <span class="grid size-9 place-items-center rounded-xl bg-stone-100 text-stone-500">{% include "partials/icon.html" with name="card" %}</span>
+            <span class="flex-1"><span class="block text-sm font-semibold text-ink">{% translate "Pay online" %}</span><span class="block text-xs text-stone-500">{% translate "UPI, cards, net banking" %}</span></span>
+            <span class="rounded-md bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-500">{% translate "Coming soon" %}</span>
+          </div>
+        </div>
+      </section>
+
+      {# 5. Note #}
+      <section class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04] sm:p-5">
+        <label for="id_notes" class="flex items-center text-base font-bold text-ink"><span class="mr-2.5 inline-grid size-8 place-items-center rounded-xl bg-brand-50 align-middle text-brand-600 ring-1 ring-brand-100">{% include "partials/icon.html" with name="chat" cls="size-[18px]" %}</span>{% translate "Note for the shop" %} <span class="text-sm font-normal text-stone-400">{% translate "(optional)" %}</span></label>
+        <textarea id="id_notes" name="notes" rows="2" maxlength="300" placeholder="{% translate "e.g. Ring the bell twice, small tomatoes please" %}" class="field mt-3 resize-none">{{ form.notes.value|default:'' }}</textarea>
+      </section>
+    </div>
+
+    {# Summary #}
+    <aside class="space-y-3 lg:sticky lg:top-below-header">
+      <div class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04] sm:p-5">
+        <h2 class="flex items-center text-base font-bold text-ink"><span class="mr-2.5 inline-grid size-8 place-items-center rounded-xl bg-brand-50 align-middle text-brand-600 ring-1 ring-brand-100">{% include "partials/icon.html" with name="receipt" cls="size-[18px]" %}</span>{% translate "Order summary" %}</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {% for line in lines %}
+          <li class="flex justify-between gap-3"><span class="min-w-0 truncate text-stone-600">{{ line.quantity }} × {{ line.product.local_name }} <span class="text-stone-400">({{ line.product.unit_label }})</span></span><span class="shrink-0 tabular-nums">{{ line.total|rupees }}</span></li>
+          {% endfor %}
+        </ul>
+        <div class="mt-4 border-t border-black/[0.06] pt-4">
+          <div class="group-has-[[value=pickup]:checked]:hidden">{% include "orders/_bill.html" with bill=bill_delivery fulfilment="delivery" %}</div>
+          <div class="hidden group-has-[[value=pickup]:checked]:block">{% include "orders/_bill.html" with bill=bill_pickup fulfilment="pickup" %}</div>
+        </div>
+      </div>
+      <button class="btn-primary hidden w-full py-3.5 text-base lg:flex">{% translate "Place order" %}</button>
+      <p class="hidden items-center justify-center gap-1.5 text-center text-xs text-stone-500 lg:flex">{% include "partials/icon.html" with name="shield" cls="size-4 text-brand-600" %}{% translate "Pay only when you receive your order" %}</p>
+    </aside>
+  </div>
+</form>
+{% endblock %}
+
+{% block bottom_bar %}
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-black/[0.06] bg-white/95 backdrop-blur-xl lg:hidden safe-bottom">
+  <div class="container-app flex items-center gap-3 pt-2.5">
+    <div class="flex-1 leading-tight">
+      <p class="text-xs text-stone-500">{% translate "To pay" %}</p>
+      <p class="text-lg font-extrabold text-ink" data-pay-total>{% if fulfilment == "pickup" %}{{ bill_pickup.total|rupees }}{% else %}{{ bill_delivery.total|rupees }}{% endif %}</p>
+    </div>
+    <button form="checkout" class="btn-primary px-7 py-3.5 text-base">{% translate "Place order" %}</button>
+  </div>
+</div>
+{% translate "Choose a time" as js_choose %}{% translate "Enter your exact time above" as js_enter %}{% translate "No free times on this day" as js_none %}
+<script>
+  // On a failed submit, bring the first problem into view (phones would otherwise miss it)
+  const firstError = document.querySelector('#checkout .field-error');
+  if (firstError) firstError.closest('section')?.scrollIntoView({ block: 'center' });
+  // ---------- Slot picker: show the times for the chosen date (and delivery / pickup) ----------
+  (() => {
+    const form = document.getElementById('checkout');
+    const mode = form.querySelector('[data-time-mode]');
+    const custom = form.querySelector('[data-custom-time]');
+    const customInput = form.querySelector('[name=time_custom]');
+    const summary = form.querySelector('[data-slot-summary]');
+    const fmt = (v) => { const [h, m] = v.split(':').map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+
+    function sync(keepTime) {
+      const f = form.querySelector('[name=fulfilment]:checked')?.value;
+      const date = form.querySelector('[name=date]:checked');
+      let current = null;
+      form.querySelectorAll('[data-slot-panel]').forEach((p) => {
+        const on = p.dataset.mode === f && p.dataset.date === date?.value;
+        p.classList.toggle('hidden', !on);
+        p.querySelectorAll('input').forEach((i) => (i.disabled = !on));
+        if (on) current = p;
+      });
+      // keep the same time if it's free on the new date, otherwise pick the earliest free time
+      if (current && mode.value !== 'custom') {
+        const radios = [...current.querySelectorAll('[name=time]')];
+        if (!radios.some((r) => r.checked)) {
+          const same = keepTime && radios.find((r) => r.value === keepTime);
+          (same || radios[0])?.click();
+        }
+      }
+      let text = '{{ js_choose|escapejs }}';
+      const t = current?.querySelector('[name=time]:checked');
+      if (mode.value === 'custom') text = customInput.value ? `${date?.dataset.long}, ${fmt(customInput.value)}` : '{{ js_enter|escapejs }}';
+      else if (t) text = `${date?.dataset.long}, ${t.dataset.label}`;
+      else if (current && !current.querySelector('[name=time]')) text = '{{ js_none|escapejs }}';
+      summary.textContent = text;
+    }
+
+    form.addEventListener('change', (e) => {
+      const n = e.target.name;
+      if (n === 'date' || n === 'fulfilment') {
+        const before = form.querySelector('[data-slot-panel]:not(.hidden) [name=time]:checked')?.value;
+        sync(before);
+      } else if (n === 'time') {
+        mode.value = 'slot';
+        custom.open = false;
+        form.querySelectorAll('[data-time-error]').forEach((el) => el.remove());
+        sync();
+      } else if (n === 'time_custom') {
+        sync();
+      }
+    });
+    customInput.addEventListener('input', () => { mode.value = 'custom'; sync(); });
+    custom.addEventListener('toggle', () => {
+      if (custom.open) {
+        mode.value = 'custom';
+        form.querySelectorAll('[name=time]:checked').forEach((r) => (r.checked = false));
+        customInput.focus();
+      }
+      else if (mode.value === 'custom') { mode.value = 'slot'; }
+      sync();
+    });
+    sync();
+  })();
+
+  // Keep the phone "To pay" amount in step with delivery/pickup choice
+  document.querySelectorAll('input[name=fulfilment]').forEach((r) => r.addEventListener('change', () => {
+    document.querySelector('[data-pay-total]').textContent = r.value === 'pickup' ? '{{ bill_pickup.total|rupees }}' : '{{ bill_delivery.total|rupees }}';
+  }));
+</script>
+{% endblock %}

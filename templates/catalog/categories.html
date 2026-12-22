@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Categories" %} · {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container-app pt-2 md:pt-6">
+  <h1 class="text-xl font-black tracking-tight text-ink md:text-3xl">{% translate "Shop by category" %}</h1>
+  <p class="text-[13px] text-muted">{% translate "Everything for your kitchen, from one neighbourhood shop" %}</p>
+  <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+    {% for c in categories %}
+    <a href="{{ c.get_absolute_url }}" class="group flex flex-col overflow-hidden rounded-3xl p-2 ring-1 ring-black/[0.03] transition hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98]" style="background: {% cycle tones.0 tones.1 tones.2 tones.3 tones.4 tones.5 tones.6 tones.7 %}">
+      <span class="block aspect-[4/3] overflow-hidden rounded-[18px] bg-white">
+        {% if c.image %}<img src="{{ c.image.url }}" alt="" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-105">
+        {% else %}<span class="grid size-full place-items-center text-4xl">{{ c.icon|default:"🛍️" }}</span>{% endif %}
+      </span>
+      <span class="flex items-center justify-between gap-2 px-2 pt-2.5 pb-1.5">
+        <span class="min-w-0">
+          <span class="block truncate text-[15px] font-extrabold tracking-tight text-ink">{{ c.local_name }}</span>
+          <span class="block text-xs text-muted">{% blocktranslate trimmed count n=c.n %}{{ n }} item{% plural %}{{ n }} items{% endblocktranslate %}</span>
+        </span>
+        <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white text-ink shadow-sm transition group-hover:translate-x-0.5">{% include "partials/icon.html" with name="chevron-right" cls="size-4" sw="2.4" %}</span>
+      </span>
+    </a>
+    {% empty %}
+    <p class="text-muted">{% translate "Categories will appear here soon." %}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

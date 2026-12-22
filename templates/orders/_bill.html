@@ -1,0 +1,7 @@
+{% load i18n shop %}
+<dl class="space-y-2 text-sm">
+  <div class="flex justify-between"><dt class="text-stone-600">{% translate "Item total" %}</dt><dd class="font-medium tabular-nums">{{ bill.subtotal|rupees }}</dd></div>
+  <div class="flex justify-between"><dt class="text-stone-600">{% translate "Delivery fee" %}</dt>
+    <dd class="font-medium tabular-nums">{% if fulfilment == "pickup" %}<span class="text-brand-600">{% translate "Free (pickup)" %}</span>{% elif bill.delivery_fee %}{{ bill.delivery_fee|rupees }}{% else %}<span class="text-brand-600">{% translate "FREE" %}</span>{% endif %}</dd></div>
+  <div class="flex justify-between border-t border-dashed border-black/10 pt-2.5 text-base"><dt class="font-bold text-ink">{% translate "To pay" %}</dt><dd class="font-extrabold tabular-nums text-ink">{{ bill.total|rupees }}</dd></div>
+</dl>

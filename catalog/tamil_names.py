@@ -1,0 +1,40 @@
+"""Tamil names for the starter catalogue. The shop owner can change these in the admin."""
+
+CATEGORIES = {
+    "Vegetables": ("காய்கறிகள்", "தினமும் வாங்கிய புதிய காய்கறிகள்"),
+    "Fruits": ("பழங்கள்", "பருவகால புதிய பழங்கள்"),
+    "Rice & Grains": ("அரிசி & தானியங்கள்", "அரிசி, கோதுமை, ரவை மற்றும் பல"),
+    "Dal & Pulses": ("பருப்பு வகைகள்", "துவரம் பருப்பு, பாசிப் பருப்பு, கடலை மற்றும் பல"),
+    "Oil & Ghee": ("எண்ணெய் & நெய்", "சமையல் எண்ணெய் மற்றும் நெய்"),
+    "Spices & Masala": ("மசாலா பொருட்கள்", "முழு மசாலா மற்றும் மசாலா பொடிகள்"),
+    "Snacks": ("தின்பண்டங்கள்", "பிஸ்கட், மிக்சர் மற்றும் சிப்ஸ்"),
+    "Household": ("வீட்டுப் பொருட்கள்", "சுத்தம் செய்யும் மற்றும் தினசரி பொருட்கள்"),
+}
+
+PRODUCTS = {
+    "Apple (Shimla)": "ஆப்பிள் (சிம்லா)",
+    "Banana (Robusta)": "வாழைப்பழம் (ரொபஸ்டா)",
+    "Beans": "பீன்ஸ்",
+    "Bengal Gram (Chana)": "கொண்டைக்கடலை",
+    "Brinjal": "கத்தரிக்காய்",
+    "Carrot": "கேரட்",
+    "Coriander Leaves": "கொத்தமல்லி இலை",
+    "Cow Ghee": "பசு நெய்",
+    "Curry Leaves": "கறிவேப்பிலை",
+    "Detergent Powder": "சலவைத் தூள்",
+    "Dishwash Bar": "பாத்திரம் கழுவும் சோப்",
+    "Groundnut Oil": "கடலை எண்ணெய்",
+    "Idli Rice": "இட்லி அரிசி",
+    "Marie Biscuits": "மேரி பிஸ்கட்",
+    "Mixture (Namkeen)": "மிக்சர்",
+    "Moong Dal": "பாசிப் பருப்பு",
+    "Onion": "வெங்காயம்",
+    "Ponni Raw Rice": "பொன்னி பச்சரிசி",
+    "Potato": "உருளைக்கிழங்கு",
+    "Sambar Powder": "சாம்பார் பொடி",
+    "Sunflower Oil": "சூரியகாந்தி எண்ணெய்",
+    "Tomato": "தக்காளி",
+    "Toor Dal": "துவரம் பருப்பு",
+    "Turmeric Powder": "மஞ்சள் தூள்",
+    "Wheat Rava": "கோதுமை ரவை",
+}

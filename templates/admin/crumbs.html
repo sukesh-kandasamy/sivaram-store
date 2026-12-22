@@ -1,0 +1,7 @@
+<nav class="mf-crumbs" aria-label="Breadcrumb">
+  {% if back %}<a href="{{ back.link }}" class="mf-crumbs-back" aria-label="Back to {{ back.title }}"><span class="material-symbols-outlined">arrow_back</span></a>{% endif %}
+  <ol>
+    {% for p in parents %}<li class="mf-crumb-parent"><a href="{{ p.link }}">{% if forloop.first %}<span class="material-symbols-outlined">home</span><span class="sr-only">{{ p.title }}</span>{% else %}{{ p.title }}{% endif %}</a><span class="material-symbols-outlined mf-crumb-sep" aria-hidden="true">chevron_right</span></li>{% endfor %}
+    <li class="mf-crumb-now" aria-current="page" title="{{ now }}"><h1>{{ now }}</h1></li>
+  </ol>
+</nav>

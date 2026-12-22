@@ -1,0 +1,14 @@
+{% load i18n unfold %}
+{# What is inside the sidebar. Its frame and slide are in templates/admin/nav_sidebar.html. #}
+<nav id="nav-sidebar-inner" class="mf-side" aria-label="Menu">
+  <div class="mf-side-head">
+    <a href="{% url 'admin:index' %}" class="mf-side-brand">
+      <img src="{{ site_icon }}" alt="" width="38" height="38">
+      <span><b>{{ site_header }}</b><small>{{ site_subheader }}</small></span>
+    </a>
+    <button type="button" class="mf-side-close" x-on:click="sidebarToggle()" aria-label="Close menu"><span class="material-symbols-outlined">close</span></button>
+  </div>
+  {% include "unfold/helpers/app_list.html" with app_list=available_apps %}
+  <a href="{{ site_url|default:'/' }}" class="mf-side-shop" target="_blank" rel="noopener"><span class="material-symbols-outlined">storefront</span>View shop<span class="material-symbols-outlined">open_in_new</span></a>
+  {% include "unfold/helpers/navigation_user.html" %}
+</nav>

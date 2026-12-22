@@ -1,0 +1,8 @@
+{# Price and Add button of one size. Needs: p #}
+{% load shop %}<div class="flex items-end justify-between gap-1 pt-2">
+  <div class="min-w-0 leading-tight">
+    <span class="block text-[15px] font-extrabold text-ink tabular-nums">{{ p.price|rupees }}</span>
+    {% if p.discount_percent %}<span class="block text-xs text-stone-400 line-through">{{ p.mrp|rupees }}</span>{% endif %}
+  </div>
+  {% include "orders/_cart_control.html" with qty=cart_qty|qty_in:p.pk size="" %}
+</div>

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static shop i18n %}
+{% block title %}{{ product.local_name }} · {{ store.name }}{% endblock %}
+{% block description %}{% blocktranslate trimmed with name=product.local_name unit=product.unit_label price=product.price|rupees store=store.name %}{{ name }} ({{ unit }}) at {{ price }} from {{ store }}.{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="container-app pt-1 md:pt-6">
+  {# Breadcrumb / back + share #}
+  <div class="flex items-center gap-1">
+    <a href="{{ product.category.get_absolute_url }}" class="icon-btn -ml-2 md:hidden" aria-label="{% blocktranslate with name=product.category.local_name %}Back to {{ name }}{% endblocktranslate %}">{% include "partials/icon.html" with name="arrow-left" cls="size-5" sw="2.2" %}</a>
+    <nav aria-label="{% translate "Breadcrumb" %}" class="flex min-w-0 flex-1 items-center gap-1 text-[13px] text-muted">
+      <a href="{% url 'catalog:home' %}" class="hidden hover:text-ink md:inline">{% translate "Home" %}</a>
+      <span class="hidden md:inline">{% include "partials/icon.html" with name="chevron-right" cls="size-3.5" %}</span>
+      <a href="{{ product.category.get_absolute_url }}" class="font-medium hover:text-ink">{{ product.category.local_name }}</a>
+      <span class="hidden md:inline">{% include "partials/icon.html" with name="chevron-right" cls="size-3.5" %}</span>
+      <span class="hidden truncate text-ink md:inline" aria-current="page">{{ product.local_name }}</span>
+    </nav>
+    <button type="button" data-share class="icon-btn -mr-2" aria-label="{% translate "Share this product" %}">{% include "partials/icon.html" with name="share" cls="size-5" %}</button>
+  </div>
+
+  <div class="mt-2 grid grid-cols-1 gap-5 md:mt-4 md:grid-cols-12 lg:gap-10 *:min-w-0">
+    {# ---------- Photo ---------- #}
+    <div class="md:sticky md:top-below-header md:col-span-6 md:self-start lg:col-span-5">
+      <div class="relative -mx-4 overflow-hidden bg-white sm:mx-0 sm:rounded-3xl sm:ring-1 sm:ring-line">
+        <div class="skeleton aspect-square">
+          {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.local_name }}" fetchpriority="high" onload="this.parentElement.classList.remove('skeleton')" class="size-full object-cover {% if not product.in_stock %}opacity-60 grayscale{% endif %}">
+          {% else %}<img src="{% static 'img/placeholder.svg' %}" alt="" class="size-full object-cover">{% endif %}
+        </div>
+        <div class="absolute top-4 left-4 flex flex-col items-start gap-2">
+          {% if product.discount_percent %}<span class="flex items-center gap-1 rounded-lg bg-brand-600 px-2.5 py-1 text-xs font-extrabold tracking-wide text-white shadow-sm">{% include "partials/icon.html" with name="tag" cls="size-3.5" sw="2.2" %}{% blocktranslate with pct=product.discount_percent %}{{ pct }}% OFF{% endblocktranslate %}</span>{% endif %}
+          {% if product.is_fresh %}<span class="flex items-center gap-1 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-brand-700 shadow-sm ring-1 ring-black/5">{% include "partials/icon.html" with name="leaf" cls="size-3.5" sw="2" %}{% translate "Fresh produce" %}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+
+    {# ---------- Details ---------- #}
+    <div class="md:col-span-6 lg:col-span-7">
+      {% if product.brand_line %}<p class="text-[13px] font-semibold text-brand-700">{{ product.brand }}</p>{% endif %}
+      <h1 class="text-[22px] leading-tight font-black tracking-tight text-ink sm:text-[32px]">{{ product.local_name }}</h1>
+      {% if product.packs %}
+      <nav class="mt-4" aria-label="{% translate "Pack size" %}">
+        <p class="text-[13px] font-bold text-ink">{% translate "Choose a size" %}</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {% for k in product.packs %}
+          <a href="{{ k.get_absolute_url }}"{% if k.pk == product.pk %} aria-current="true"{% endif %} class="min-w-20 rounded-xl px-3 py-2 text-center leading-tight transition active:scale-95 {% if k.pk == product.pk %}bg-brand-50 ring-2 ring-brand-600{% else %}bg-white ring-1 ring-line hover:ring-brand-400{% endif %}{% if not k.in_stock %} opacity-60{% endif %}">
+            <span class="block text-sm font-extrabold text-ink">{{ k.unit_label }}</span>
+            <span class="mt-0.5 block text-xs text-muted">{% if k.in_stock %}{{ k.price|rupees }}{% else %}{% translate "Sold out" %}{% endif %}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </nav>
+      {% else %}
+      <span class="mt-2 inline-flex rounded-lg bg-white px-2.5 py-1 text-[13px] font-semibold text-stone-700 ring-1 ring-line">{{ product.unit_label }}</span>
+      {% endif %}
+
+      <div class="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <span class="text-[30px] leading-none font-black tracking-tight text-ink tnum sm:text-4xl">{{ product.price|rupees }}</span>
+        {% if product.discount_percent %}
+          <span class="text-base text-muted">{% translate "MRP" %} <span class="line-through">{{ product.mrp|rupees }}</span></span>
+          <span class="text-base font-extrabold text-brand-600">{% blocktranslate with pct=product.discount_percent %}{{ pct }}% off{% endblocktranslate %}</span>
+        {% endif %}
+      </div>
+      <p class="mt-1.5 text-xs text-muted">{% translate "Inclusive of all taxes" %}{% if product.discount_percent %} · {% translate "You save" %} <span class="font-bold text-brand-700">{{ product.savings|rupees }}</span>{% endif %}</p>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        {% if not product.in_stock %}
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 ring-1 ring-red-100">{% include "partials/icon.html" with name="clock" cls="size-4" %}{% translate "Out of stock · back soon" %}</span>
+        {% elif product.low_stock %}
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700 ring-1 ring-amber-100">{% include "partials/icon.html" with name="fire" cls="size-4" %}{% blocktranslate with n=product.stock_left %}Only {{ n }} left — order soon{% endblocktranslate %}</span>
+        {% else %}
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-50 px-3 py-1.5 text-xs font-bold text-accent-700 ring-1 ring-accent-100">{% include "partials/icon.html" with name="check-circle" cls="size-4" %}{% translate "In stock" %}</span>
+        {% endif %}
+      </div>
+
+      {# Desktop add to cart #}
+      <div class="mt-6 hidden items-center gap-3 md:flex">
+        {% include "orders/_cart_control.html" with p=product qty=cart_qty|qty_in:product.pk size="lg" %}
+        <a href="{% url 'orders:cart' %}" class="btn-light h-12 rounded-xl px-6">{% include "partials/icon.html" with name="bag" cls="size-5" %}{% translate "Go to cart" %}</a>
+      </div>
+
+      {# Delivery card #}
+      <div class="mt-6 divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
+        {% if delivery.open %}
+        <div class="flex items-center gap-3 px-4 py-3.5">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-offer-50 text-offer-600">{% include "partials/icon.html" with name="bolt" cls="size-5" sw="2" %}</span>
+          <div class="min-w-0"><p class="text-sm font-bold text-ink">{% blocktranslate with when=delivery.earliest %}Delivery by {{ when }}{% endblocktranslate %}</p><p class="text-xs text-muted">{% translate "Or choose any later time at checkout" %}</p></div>
+        </div>
+        {% endif %}
+        <a href="{% if user.is_authenticated %}{% url 'accounts:addresses' %}{% else %}{% url 'accounts:login' %}?next={{ request.path|urlencode }}{% endif %}" class="flex items-center gap-3 px-4 py-3.5 transition hover:bg-stone-50">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-stone-100 text-stone-700">{% include "partials/icon.html" with name="pin" cls="size-5" %}</span>
+          <div class="min-w-0 flex-1"><p class="text-sm font-bold text-ink">{% translate "Deliver to" %}</p><p class="truncate text-xs text-muted">{{ delivery.to_label }}</p></div>
+          <span class="text-[13px] font-bold text-brand-700">{% if delivery.has_address %}{% translate "Change" %}{% else %}{% translate "Add" %}{% endif %}</span>
+        </a>
+        <div class="flex items-center gap-3 px-4 py-3.5">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-stone-100 text-stone-700">{% include "partials/icon.html" with name="store" cls="size-5" %}</span>
+          <div class="min-w-0"><p class="text-sm font-bold text-ink">{% translate "Free store pickup" %}</p><p class="text-xs text-muted">{% blocktranslate with name=store.name %}Collect it from {{ name }} at your time{% endblocktranslate %}</p></div>
+        </div>
+      </div>
+
+      {# Highlights #}
+      <div class="mt-4 grid grid-cols-3 gap-2.5">
+        {% for icon, title, text in highlights %}
+        <div class="rounded-2xl bg-white p-3 text-center ring-1 ring-line">
+          <span class="mx-auto grid size-10 place-items-center rounded-full bg-brand-50 text-brand-600">{% include "partials/icon.html" with name=icon cls="size-5" sw="2" %}</span>
+          <p class="mt-2 text-xs leading-tight font-bold text-ink">{{ title }}</p>
+          <p class="mt-0.5 hidden text-[11px] leading-snug text-muted sm:block">{{ text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      {# Product details #}
+      <section class="mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-line">
+        <h2 class="px-4 pt-4 text-base font-extrabold text-ink">{% translate "Product details" %}</h2>
+        <dl class="mt-2 divide-y divide-line text-sm">
+          <div class="grid grid-cols-[120px_1fr] gap-3 px-4 py-2.5"><dt class="text-muted">{% translate "Category" %}</dt><dd><a class="font-medium text-brand-700 hover:underline" href="{{ product.category.get_absolute_url }}">{{ product.category.local_name }}</a></dd></div>
+          {% if product.brand %}<div class="grid grid-cols-[120px_1fr] gap-3 px-4 py-2.5"><dt class="text-muted">{% translate "Brand" %}</dt><dd class="font-medium text-ink">{{ product.brand }}</dd></div>{% endif %}
+          <div class="grid grid-cols-[120px_1fr] gap-3 px-4 py-2.5"><dt class="text-muted">{% translate "Pack size" %}</dt><dd class="font-medium text-ink">{{ product.unit_label }}</dd></div>
+          <div class="grid grid-cols-[120px_1fr] gap-3 px-4 py-2.5"><dt class="text-muted">{% translate "Price" %}</dt><dd class="font-medium text-ink">{% blocktranslate with price=product.price|rupees unit=product.unit_label %}{{ price }} per {{ unit }}{% endblocktranslate %}</dd></div>
+          <div class="grid grid-cols-[120px_1fr] gap-3 px-4 py-2.5"><dt class="text-muted">{% translate "Sold by" %}</dt><dd class="font-medium text-ink">{{ store.name }}</dd></div>
+        </dl>
+        {% if product.local_description %}
+        <div class="border-t border-line px-4 py-4">
+          <h3 class="text-sm font-bold text-ink">{% translate "About this product" %}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-stone-600">{{ product.local_description|linebreaksbr }}</p>
+        </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+
+  {% if related %}
+    {% translate "You may also like" as t_title %}{% blocktranslate asvar t_sub with name=product.category.local_name %}More from {{ name }}{% endblocktranslate %}
+    {% include "catalog/_rail.html" with rail_id="rail-related" items=related title=t_title subtitle=t_sub thumb=product.category.image link=product.category.get_absolute_url %}
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block bottom_bar %}
+{# Phones: price + add button instead of the tab bar #}
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 shadow-float backdrop-blur-xl md:hidden safe-bottom">
+  <div class="container-app flex items-center gap-3 pt-2.5">
+    <div class="min-w-0 flex-1 leading-tight">
+      <p class="flex items-baseline gap-1.5"><span class="text-xl font-black text-ink tnum">{{ product.price|rupees }}</span>{% if product.discount_percent %}<span class="text-xs text-muted line-through">{{ product.mrp|rupees }}</span>{% endif %}</p>
+      <p class="truncate text-xs text-muted">{{ product.unit_label }}{% if product.discount_percent %} · <span class="font-bold text-brand-600">{% blocktranslate with pct=product.discount_percent %}{{ pct }}% off{% endblocktranslate %}</span>{% endif %}{% if not product.in_stock %} · {% translate "out of stock" %}{% endif %}</p>
+    </div>
+    <a href="{% url 'orders:cart' %}" class="relative grid size-12 place-items-center rounded-xl bg-stone-100 text-ink" aria-label="{% translate "Cart" %}">
+      {% include "partials/icon.html" with name="bag" cls="size-6" %}
+      <span data-cart-badge data-cart-count class="absolute -top-1 -right-1 min-w-5 rounded-full bg-offer-500 px-1 text-center text-[11px] leading-5 font-extrabold text-white ring-2 ring-white {% if not cart_count %}hidden{% endif %}">{{ cart_count }}</span>
+    </a>
+    {% include "orders/_cart_control.html" with p=product qty=cart_qty|qty_in:product.pk size="lg" %}
+  </div>
+</div>
+{% endblock %}

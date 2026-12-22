@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n static shop %}
+{% block title %}{% translate "Your cart" %} · {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container-app max-w-5xl pt-2 sm:pt-8">
+  {% url 'catalog:products' as shop_url %}{% translate "Your cart" as page_title %}{% include "partials/page_header.html" with title=page_title back=shop_url %}
+  <div data-cart-page>{% include "orders/_cart_body.html" %}</div>
+</div>
+{% endblock %}

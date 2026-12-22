@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and local settings (never commit)
+.env
+.claude/settings.local.json
+
+# Databases and local data
+*.sqlite3
+.pgdata/
+media/
+staticfiles/
+
+# Tooling
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

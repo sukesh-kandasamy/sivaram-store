@@ -1,0 +1,189 @@
+{% load static shop i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}{{ store.name }} · {{ store.tagline }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% blocktranslate trimmed with name=store.name %}Order rice, dhal and daily groceries online from {{ name }}. Home delivery within 5 km or pickup from the shop.{% endblocktranslate %}{% endblock %}">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <meta property="og:site_name" content="{{ store.name }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo.svg' %}">
+  <link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link href="{% asset 'css/store.css' %}" rel="stylesheet">
+  {{ js_text|json_script:"i18n-js" }}
+  <script src="{% asset 'js/store.js' %}" defer></script>
+</head>
+{% with url_name=request.resolver_match.url_name vn=request.resolver_match.view_name %}
+<body class="flex min-h-dvh flex-col font-sans antialiased">
+  {% translate "Account" as account_label %}
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">{% translate "Skip to content" %}</a>
+
+  {# ---------- Top bar ---------- #}
+  <header class="relative z-50 bg-white md:sticky md:top-0 md:border-b md:border-line md:shadow-[0_1px_12px_-6px_rgba(16,24,20,0.12)]">
+    <div class="container-app flex h-14 items-center gap-3 md:h-[72px] md:gap-6">
+      <a href="{% url 'catalog:home' %}" class="flex shrink-0 items-center gap-2.5" aria-label="{% blocktranslate with name=store.name %}{{ name }} home{% endblocktranslate %}">
+        {% include "partials/logo.html" with cls="size-10 drop-shadow-[0_4px_8px_rgba(131,54,29,0.25)]" uid="hdr" %}
+        <span class="block leading-none">
+          <span class="block text-[19px] font-black tracking-[-0.02em] text-ink">{{ store.name_first }}{% if store.name_last %} <span class="text-brand-600">{{ store.name_last }}</span>{% endif %}</span>
+          <span class="mt-1 block text-[11px] font-semibold tracking-[0.08em] text-brand-600 uppercase">{% translate "Grocery Store" %}</span>
+        </span>
+      </a>
+
+
+      <div class="hidden flex-1 md:block lg:max-w-2xl">{% include "partials/search.html" with sid="q-desktop" %}</div>
+
+      <div class="ml-auto flex shrink-0 items-center">{% include "partials/lang_switch.html" %}</div>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="{% translate "Main" %}">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:home' %}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-ink transition hover:bg-stone-100">
+            <span class="grid size-8 place-items-center rounded-full bg-brand-50 text-[13px] font-bold text-brand-700 ring-1 ring-brand-100">{{ user.first_name|default:user.username|first|upper }}</span>
+            <span class="hidden lg:inline">{{ user.first_name|default:account_label }}</span>
+          </a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-ink transition hover:bg-stone-100">{% include "partials/icon.html" with name="user" cls="size-5" %}{% translate "Sign in" %}</a>
+        {% endif %}
+        <a href="{% url 'orders:cart' %}" class="ml-1 flex h-11 items-center gap-2 rounded-xl bg-brand-600 pr-4 pl-3 text-sm font-bold text-white shadow-[0_8px_20px_-8px] shadow-brand-700/70 transition hover:bg-brand-700 active:scale-[0.98]" aria-label="{% translate "Cart" %}">
+          {% include "partials/icon.html" with name="bag" cls="size-5" %}
+          <span data-cart-count-label class="tnum">{% if cart_count %}{% blocktranslate trimmed count n=cart_count %}{{ n }} item{% plural %}{{ n }} items{% endblocktranslate %}{% else %}{% translate "My cart" %}{% endif %}</span>
+        </a>
+      </nav>
+
+      {# Phone: avatar / sign-in shortcut #}
+      <a href="{% if user.is_authenticated %}{% url 'accounts:home' %}{% else %}{% url 'accounts:login' %}{% endif %}" class="grid size-10 shrink-0 place-items-center rounded-full bg-stone-100 text-ink md:hidden" aria-label="{{ account_label }}">
+        {% if user.is_authenticated %}<span class="text-sm font-bold text-brand-700">{{ user.first_name|default:user.username|first|upper }}</span>{% else %}{% include "partials/icon.html" with name="user" cls="size-5" %}{% endif %}
+      </a>
+    </div>
+
+    {# Desktop: category strip #}
+    <nav class="hidden border-t border-line lg:block" aria-label="{% translate "Categories" %}" data-listing-link data-cat-strip>
+      <div class="container-app flex h-12 items-center gap-1 overflow-x-auto no-scrollbar">
+        {% for c in nav_categories %}
+        <a href="{{ c.get_absolute_url }}" class="flex shrink-0 items-center gap-2 rounded-full py-1 pr-3.5 pl-1 text-[13px] font-semibold transition hover:bg-stone-100 {% if category and category.pk == c.pk %}bg-brand-50 text-brand-700{% else %}text-stone-700{% endif %}">
+          {% if c.image %}<img src="{{ c.image.url }}" alt="" class="size-7 rounded-full object-cover">{% else %}<span class="grid size-7 place-items-center rounded-full bg-stone-100">{{ c.icon }}</span>{% endif %}{{ c.local_name }}
+        </a>
+        {% endfor %}
+      </div>
+    </nav>
+  </header>
+
+  {# Phone: search sticks to the top while scrolling #}
+  <div class="sticky top-0 z-40 border-b border-transparent bg-white pt-2.5 pb-3 transition-[border-color,box-shadow] md:hidden" data-sticky-search>
+    <div class="container-app">{% include "partials/search.html" with sid="q-mobile" %}</div>
+  </div>
+
+  <div id="toasts" class="pointer-events-none fixed inset-x-0 top-3 z-50 md:top-24 flex flex-col items-center gap-2 px-4" aria-live="polite">
+    {% for m in messages %}
+    <div data-toast class="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl bg-ink px-4 py-3 text-sm text-white shadow-lift transition duration-300">
+      <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full {% if m.level_tag == 'error' %}bg-red-500{% elif m.level_tag == 'warning' %}bg-amber-500{% else %}bg-brand-500{% endif %}">{% if m.level_tag == 'error' %}!{% else %}{% include "partials/icon.html" with name="check" cls="size-3" sw="3" %}{% endif %}</span>
+      <p class="flex-1">{{ m }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <main id="main" class="page-in relative z-0 flex-1 pb-40 md:pb-16">
+    {% block content %}{% endblock %}
+  </main>
+
+  {# ---------- Footer ---------- #}
+  <footer class="hidden bg-[#0d1712] text-white/70 md:block">
+    <div class="container-app grid grid-cols-1 gap-10 py-14 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <div class="flex items-center gap-2.5">
+          {% include "partials/logo.html" with cls="size-10" uid="ftr" %}
+          <span class="text-xl font-black tracking-[-0.02em] text-white">{{ store.name_first }}{% if store.name_last %} <span class="text-brand-400">{{ store.name_last }}</span>{% endif %}</span>
+        </div>
+        <p class="mt-1 text-sm font-semibold text-brand-400">{{ store.tagline }}</p>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed">{% translate "Rice, dhal and daily groceries from your neighbourhood shop, delivered within 5 km or ready for pickup at a time that suits you." %}</p>
+        <ul class="mt-5 space-y-2.5 text-sm">
+          {% if store.address %}<li class="flex gap-2.5">{% include "partials/icon.html" with name="pin" cls="size-4 mt-0.5 shrink-0 text-brand-400" %}{{ store.address }}</li>{% endif %}
+          {% if store.phone %}<li class="flex gap-2.5">{% include "partials/icon.html" with name="phone" cls="size-4 mt-0.5 shrink-0 text-brand-400" %}<a class="hover:text-white" href="tel:{{ store.phone }}">{{ store.phone }}</a></li>{% endif %}
+          {% if store.email %}<li class="flex gap-2.5">{% include "partials/icon.html" with name="mail" cls="size-4 mt-0.5 shrink-0 text-brand-400" %}<a class="hover:text-white" href="mailto:{{ store.email }}">{{ store.email }}</a></li>{% endif %}
+        </ul>
+      </div>
+      <div class="md:col-span-3">
+        <p class="text-xs font-bold tracking-[0.12em] text-white/40 uppercase">{% translate "Shop" %}</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {% for c in nav_categories %}<li><a class="hover:text-white" href="{{ c.get_absolute_url }}">{{ c.local_name }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="md:col-span-2">
+        <p class="text-xs font-bold tracking-[0.12em] text-white/40 uppercase">{{ account_label }}</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a class="hover:text-white" href="{% url 'orders:list' %}">{% translate "My orders" %}</a></li>
+          <li><a class="hover:text-white" href="{% url 'accounts:addresses' %}">{% translate "Addresses" %}</a></li>
+          <li><a class="hover:text-white" href="{% url 'orders:cart' %}">{% translate "Cart" %}</a></li>
+          <li><a class="hover:text-white" href="{% url 'accounts:home' %}">{% translate "Profile" %}</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-3">
+        <p class="text-xs font-bold tracking-[0.12em] text-white/40 uppercase">{% translate "Delivery" %}</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex gap-2.5">{% include "partials/icon.html" with name="truck" cls="size-4 mt-0.5 shrink-0 text-brand-400" %}{% translate "₹30 delivery · free above ₹300" %}</li>
+          <li class="flex gap-2.5">{% include "partials/icon.html" with name="bag" cls="size-4 mt-0.5 shrink-0 text-brand-400" %}{% translate "Minimum order ₹100" %}</li>
+          <li class="flex gap-2.5">{% include "partials/icon.html" with name="pin" cls="size-4 mt-0.5 shrink-0 text-brand-400" %}{% translate "Within 5 km of the shop" %}</li>
+          <li class="flex gap-2.5">{% include "partials/icon.html" with name="store" cls="size-4 mt-0.5 shrink-0 text-brand-400" %}{% translate "Free store pickup" %}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="container-app flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-white/40">
+        <p>© {% now "Y" %} {{ store.name }}. {% translate "Prices include GST where applicable." %}</p>
+        <p class="flex items-center gap-4">
+          <span class="flex items-center gap-1.5">{% include "partials/icon.html" with name="shield" cls="size-4" %}{% translate "Pay on delivery" %}</span>
+          <a class="hover:text-white" href="{% url 'catalog:credits' %}">{% translate "Photo credits" %}</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  {# Phone: friendly sign-off at the end of every page #}
+  <div class="px-6 pt-10 pb-32 md:hidden">
+    <p class="text-[34px] leading-[1.05] font-black tracking-tight text-stone-300">{% translate "Fresh." %}<br>{% translate "Local." %}<br>{% translate "On time." %}</p>
+    <p class="mt-3 flex items-center gap-1.5 text-sm text-stone-400">{% include "partials/icon.html" with name="heart" cls="size-4 text-red-400" %} {% blocktranslate with name=store.name %}Made with love for {{ name }}{% endblocktranslate %}</p>
+    <p class="mt-4 text-xs text-stone-400">© {% now "Y" %} · <a class="underline" href="{% url 'catalog:credits' %}">{% translate "Photo credits" %}</a></p>
+  </div>
+
+  {# ---------- Mobile bottom navigation (pages may replace it) ---------- #}
+  {% block bottom_bar %}
+  <div class="fixed inset-x-0 bottom-0 z-40 md:hidden">
+    {% if vn == "orders:cart" %}
+    <div data-cart-checkout-bar>{% include "orders/_cart_checkout_bar.html" %}</div>
+    {% endif %}
+    {% if vn != "orders:cart" and vn != "orders:checkout" %}
+    <div data-cart-bar class="px-3 pb-2 {% if not cart_count %}hidden{% endif %}">
+      <a href="{% url 'orders:cart' %}" class="mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-brand-600 py-2.5 pr-4 pl-2.5 text-white shadow-[0_12px_28px_-10px] shadow-brand-800/70 active:scale-[0.99]">
+        <span class="grid size-10 place-items-center rounded-xl bg-white/15">{% include "partials/icon.html" with name="bag" cls="size-5" %}</span>
+        <span class="flex-1 leading-tight">
+          <span class="block text-[15px] font-extrabold tnum"><span data-cart-items>{% blocktranslate trimmed count n=cart_count %}{{ n }} item{% plural %}{{ n }} items{% endblocktranslate %}</span> · <span data-cart-subtotal>{{ cart_subtotal|rupees }}</span></span>
+          <span class="block text-xs text-white/75">{% translate "Prices include taxes" %}</span>
+        </span>
+        <span class="flex items-center gap-1 text-sm font-bold">{% translate "View cart" %} {% include "partials/icon.html" with name="chevron-right" cls="size-4" sw="2.6" %}</span>
+      </a>
+    </div>
+    {% endif %}
+    <nav class="border-t border-line bg-white/95 backdrop-blur-xl safe-bottom" aria-label="{% translate "App" %}">
+      <ul class="mx-auto grid max-w-md grid-cols-4 pt-1.5">
+        {% for match, label, icon, href in bottom_nav %}
+        {% with on=vn|is_in:match %}
+        <li>
+          <a href="{{ href }}" class="group relative flex flex-col items-center gap-1 py-1 text-[11px] {% if on %}font-bold text-ink{% else %}font-medium text-stone-500{% endif %}" {% if on %}aria-current="page"{% endif %}>
+            <span class="relative grid h-8 w-14 place-items-center rounded-full transition {% if on %}bg-brand-100 text-brand-700{% else %}group-active:bg-stone-100{% endif %}">
+              {% include "partials/icon.html" with name=icon cls="size-[22px]" sw=on|yesno:"2.1,1.8" %}
+              {% if icon == "bag" %}<span data-cart-badge class="absolute -top-0.5 right-2 min-w-[1.15rem] rounded-full bg-offer-500 px-1 text-center text-[10px] leading-[1.15rem] font-extrabold text-white ring-2 ring-white {% if not cart_count %}hidden{% endif %}" data-cart-count>{{ cart_count }}</span>{% endif %}
+            </span>
+            {{ label }}
+          </a>
+        </li>
+        {% endwith %}
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+  {% endblock %}
+  {% include "partials/confirm_dialog.html" %}
+</body>
+{% endwith %}
+</html>

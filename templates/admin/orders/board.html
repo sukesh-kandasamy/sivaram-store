@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% block title %}Orders | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="cm-dash">
+  <div class="cm-head">
+    <form method="get" action="{{ base }}" class="cm-search" role="search">
+      <span class="material-symbols-outlined">search</span>
+      <input type="search" name="q" value="{{ q }}" placeholder="Name, mobile or order number" aria-label="Search orders">
+      {% if q %}<a href="{{ base }}" aria-label="Clear search"><span class="material-symbols-outlined">close</span></a>{% endif %}
+    </form>
+    <div class="cm-quick">
+      <a href="{% url 'admin:orders_order_schedule' %}" class="cm-quick-btn"><span class="material-symbols-outlined">calendar_month</span>Schedule</a>
+      <a href="{{ base }}?view=table" class="cm-quick-btn"><span class="material-symbols-outlined">table_rows</span>Table &amp; filters</a>
+    </div>
+  </div>
+
+  <div data-cm-live="board" data-url="{{ here }}" data-auto>
+    <nav class="cm-tabs" aria-label="Order stages">
+      {% for t in tabs %}
+      <a href="{{ t.href }}"{% if t.on %} class="is-on" aria-current="page"{% endif %}><span class="material-symbols-outlined">{{ t.icon }}</span>{{ t.label }}<span class="cm-tab-n{% if t.n and t.key == 'new' %} is-hot{% endif %}">{{ t.n }}</span></a>
+      {% endfor %}
+    </nav>
+
+    <form method="post" action="{{ here }}" class="cm-card" data-pick>
+      {% csrf_token %}
+      {% if cards %}
+      <div class="cm-pickbar">
+        <label><input type="checkbox" class="cm-check" data-pick-all>Select all</label>
+        <span class="cm-pick-n" data-pick-n>{% if q %}{{ page.paginator.count }} found{% endif %}</span>
+        <div class="cm-pick-acts" data-pick-acts hidden>
+          {% if tab == "new" and can_change %}<button type="button" class="cm-quick-btn cm-quick-primary" data-step="confirmed" data-picked data-url="{% url 'admin:orders_order_step' %}"><span class="material-symbols-outlined">thumb_up</span>Confirm selected</button>{% endif %}
+          {% if tab != "new" %}<button type="submit" name="action" value="download_bills" class="cm-quick-btn"><span class="material-symbols-outlined">receipt_long</span>Bills (PDF)</button>{% endif %}
+          {% if tab != "new" and tab != "cancelled" %}<button type="submit" name="action" value="download_labels" class="cm-quick-btn"><span class="material-symbols-outlined">label</span>Labels (PDF)</button>{% endif %}
+        </div>
+      </div>
+      <ul class="cm-ords">
+        {% for c in cards %}{% include "admin/orders/_row.html" with selectable=1 %}{% endfor %}
+      </ul>
+      {% else %}
+      <div class="cm-empty"><span class="material-symbols-outlined">{% if q %}search_off{% else %}task_alt{% endif %}</span><p>{{ empty }}</p></div>
+      {% endif %}
+    </form>
+
+    {% if page.paginator.num_pages > 1 %}
+    <div class="cm-pages">
+      {% if prev_href %}<a href="{{ prev_href }}" class="cm-quick-btn"><span class="material-symbols-outlined">chevron_left</span>Previous</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if next_href %}<a href="{{ next_href }}" class="cm-quick-btn">Next<span class="material-symbols-outlined">chevron_right</span></a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

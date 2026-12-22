@@ -1,0 +1,22 @@
+{% load i18n %}{# Shared body for the 404 / 403 pages. Pass: code, icon, title, text, tone ("brand" or "amber"), signin (offer Sign in). #}
+<section class="container-app grid place-items-center py-14 md:py-24" aria-labelledby="err-title">
+  <div class="card card-in w-full max-w-lg px-6 py-10 text-center sm:px-10">
+    <span class="mx-auto grid size-16 place-items-center rounded-2xl {% if tone == 'amber' %}bg-amber-50 text-amber-600{% else %}bg-brand-50 text-brand-600{% endif %}">
+      {% include "partials/icon.html" with name=icon cls="size-8" %}
+    </span>
+    <p class="mt-5 text-xs font-bold tracking-[0.16em] uppercase {% if tone == 'amber' %}text-amber-600{% else %}text-brand-600{% endif %}">{% blocktranslate %}Error {{ code }}{% endblocktranslate %}</p>
+    <h1 id="err-title" class="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+    <p class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-stone-500">{{ text }}</p>
+    <div class="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+      <a href="{% url 'catalog:home' %}" class="btn-primary">{% include "partials/icon.html" with name="home" cls="size-4" %}{% translate "Back to home" %}</a>
+      {% if signin and not user.is_authenticated %}
+      <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn-light">{% include "partials/icon.html" with name="user" cls="size-4" %}{% translate "Sign in" %}</a>
+      {% else %}
+      <a href="{% url 'catalog:products' %}" class="btn-light">{% include "partials/icon.html" with name="grid" cls="size-4" %}{% translate "Browse products" %}</a>
+      {% endif %}
+    </div>
+    {% if store.phone %}
+    <p class="mt-6 text-xs text-stone-400">{% translate "Need help?" %} <a href="tel:{{ store.phone }}" class="font-semibold text-brand-700 hover:underline">{% blocktranslate with phone=store.phone %}Call the shop on {{ phone }}{% endblocktranslate %}</a></p>
+    {% endif %}
+  </div>
+</section>

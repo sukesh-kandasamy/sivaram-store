@@ -1,0 +1,123 @@
+{% extends 'unfold/layouts/skeleton.html' %}
+{% load i18n static %}
+{# Sign-in page of the management panel. Styles: .cm-login in static/css/admin.css #}
+
+{% block title %}Sign in | {{ site_title }}{% endblock %}
+{% block bodyclass %}login cm-login-body{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block base %}
+<main class="cm-login">
+  <div class="cm-login-card">
+    {# Left: what this is (computers and tablets only) #}
+    <aside class="cm-login-side" aria-hidden="true">
+      <div class="cm-login-brand">
+        <img src="{% static 'img/logo-mark.svg' %}" alt="" width="44" height="44">
+        <span><strong>{{ site_header }}</strong><small>Store management</small></span>
+      </div>
+      <div>
+        <h2>Everything for the shop, in one place.</h2>
+        <ul>
+          <li><span class="material-symbols-outlined">notifications_active</span>New orders pop up as they come in</li>
+          <li><span class="material-symbols-outlined">sell</span>Update today's prices and stock in seconds</li>
+          <li><span class="material-symbols-outlined">receipt_long</span>Print bills and the day's delivery list</li>
+        </ul>
+      </div>
+      <p class="cm-login-side-foot">Customers shop at <span>{{ request.get_host }}</span></p>
+    </aside>
+
+    {# Right: the form #}
+    <section class="cm-login-main" aria-labelledby="cm-login-title">
+      <img class="cm-login-mark" src="{% static 'img/logo-mark.svg' %}" alt="" width="48" height="48">
+      <h1 id="cm-login-title">Sign in</h1>
+      <p class="cm-login-lead">to manage <strong>{{ site_header }}</strong></p>
+
+      {% if user.is_authenticated %}
+      <div class="cm-login-alert" role="alert">
+        <span class="material-symbols-outlined">lock</span>
+        <p>You're signed in as <strong>{{ user.get_username }}</strong>, but this account can't open the management panel. Sign in with a staff account.</p>
+      </div>
+      {% endif %}
+
+      {% if form.non_field_errors %}
+      <div class="cm-login-alert" role="alert">
+        <span class="material-symbols-outlined">error</span>
+        <p>That username and password don't match. Check them and try again; passwords are case-sensitive.</p>
+      </div>
+      {% elif form.errors %}
+      <div class="cm-login-alert" role="alert">
+        <span class="material-symbols-outlined">error</span>
+        <p>Please type both your username and password.</p>
+      </div>
+      {% endif %}
+
+      <form action="{{ app_path }}" method="post" id="login-form" class="cm-login-form" novalidate>
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+        <div class="cm-login-field">
+          <label for="id_username">Username</label>
+          <div class="cm-login-input{% if form.username.errors %} is-bad{% endif %}">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <input type="text" name="username" id="id_username" value="{{ form.username.value|default:'' }}"
+                   autocomplete="username" autocapitalize="none" spellcheck="false" required
+                   maxlength="{{ form.username.field.max_length|default:150 }}"
+                   {% if not form.username.value %}autofocus{% endif %}>
+          </div>
+        </div>
+
+        <div class="cm-login-field">
+          <label for="id_password">Password</label>
+          <div class="cm-login-input{% if form.password.errors or form.non_field_errors %} is-bad{% endif %}">
+            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+            <input type="password" name="password" id="id_password" autocomplete="current-password" required
+                   {% if form.username.value %}autofocus{% endif %} aria-describedby="cm-caps">
+            <button type="button" class="cm-login-eye" data-eye aria-label="Show password" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <p id="cm-caps" class="cm-login-caps" hidden><span class="material-symbols-outlined" aria-hidden="true">keyboard_capslock</span>Caps Lock is on</p>
+        </div>
+
+        <button type="submit" class="cm-login-submit" data-submit>
+          <span data-label>Sign in</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <p class="cm-login-help">Forgot your password? Ask the shop owner to set a new one in <strong>Staff logins</strong>.</p>
+
+      <a class="cm-login-back" href="{{ site_url|default:'/' }}">
+        <span class="material-symbols-outlined" aria-hidden="true">storefront</span>Go to the shop
+      </a>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const pw = document.getElementById("id_password"), eye = document.querySelector("[data-eye]");
+  const caps = document.getElementById("cm-caps"), form = document.getElementById("login-form");
+  eye.addEventListener("click", () => {
+    const show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    eye.setAttribute("aria-pressed", String(show));
+    eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    eye.firstElementChild.textContent = show ? "visibility_off" : "visibility";
+    pw.focus();
+  });
+  const checkCaps = (e) => { if (e.getModifierState) caps.hidden = !e.getModifierState("CapsLock"); };
+  pw.addEventListener("keydown", checkCaps);
+  pw.addEventListener("keyup", checkCaps);
+  pw.addEventListener("blur", () => (caps.hidden = true));
+  form.addEventListener("submit", () => {
+    const btn = form.querySelector("[data-submit]");
+    btn.disabled = true;
+    btn.classList.add("is-busy");
+    btn.querySelector("[data-label]").textContent = "Signing in…";
+    btn.querySelector(".material-symbols-outlined").textContent = "progress_activity";
+  });
+})();
+</script>
+{% endblock %}

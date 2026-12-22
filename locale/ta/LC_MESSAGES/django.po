@@ -1,0 +1,2085 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Sivaram Store\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/403.html
+msgid "Access denied"
+msgstr "அனுமதி இல்லை"
+
+#: templates/403.html
+msgid "You can't open this page"
+msgstr "இந்தப் பக்கத்தைத் திறக்க முடியாது"
+
+#: templates/403.html
+msgid "This page belongs to another account, or you don't have permission to see it."
+msgstr "இந்தப் பக்கம் வேறொரு கணக்கிற்கு உரியது, அல்லது இதைப் பார்க்க உங்களுக்கு அனுமதி இல்லை."
+
+#: templates/403.html
+msgid "Please sign in to see this page. If you are already signed in, it may belong to another account."
+msgstr "இந்தப் பக்கத்தைப் பார்க்க உள்நுழையவும். ஏற்கனவே உள்நுழைந்திருந்தால், இது வேறொரு கணக்கிற்கு உரியதாக இருக்கலாம்."
+
+#: templates/403_csrf.html
+msgid "Page expired"
+msgstr "பக்கம் காலாவதியானது"
+
+#: templates/403_csrf.html
+msgid "This page has expired"
+msgstr "இந்தப் பக்கம் காலாவதியாகிவிட்டது"
+
+#: templates/403_csrf.html
+msgid "For your safety, the form could not be sent. Please go back, reload the page and try again. Make sure cookies are allowed for this site."
+msgstr "உங்கள் பாதுகாப்பிற்காக, படிவத்தை அனுப்ப முடியவில்லை. பின்சென்று, பக்கத்தை மீண்டும் ஏற்றி, மறுபடி முயலவும். இந்தத் தளத்திற்கு குக்கீகள் அனுமதிக்கப்பட்டுள்ளதா எனப் பார்க்கவும்."
+
+#: templates/404.html
+msgid "Page not found"
+msgstr "பக்கம் கிடைக்கவில்லை"
+
+#: templates/404.html
+msgid "We couldn't find that page"
+msgstr "அந்தப் பக்கம் கிடைக்கவில்லை"
+
+#: templates/404.html
+msgid "The product may have been removed, or the link may be wrong. Try searching, or start again from the home page."
+msgstr "பொருள் நீக்கப்பட்டிருக்கலாம், அல்லது இணைப்பு தவறாக இருக்கலாம். தேடிப் பாருங்கள், அல்லது முகப்புப் பக்கத்திலிருந்து மீண்டும் தொடங்குங்கள்."
+
+#: templates/500.html
+msgid "Something went wrong"
+msgstr "ஏதோ தவறு நடந்துவிட்டது"
+
+#: templates/500.html templates/partials/error_body.html
+msgid "Error %(code)s"
+msgstr "பிழை %(code)s"
+
+#: templates/500.html
+msgid "Sorry, there was a problem on our side. Your cart and orders are safe. Please try again in a minute."
+msgstr "மன்னிக்கவும், எங்கள் பக்கத்தில் ஒரு சிக்கல். உங்கள் கூடையும் ஆர்டர்களும் பாதுகாப்பாக உள்ளன. ஒரு நிமிடம் கழித்து மீண்டும் முயலவும்."
+
+#: templates/500.html
+msgid "Try again"
+msgstr "மீண்டும் முயல்க"
+
+#: templates/500.html templates/partials/error_body.html
+msgid "Back to home"
+msgstr "முகப்புக்குத் திரும்பு"
+
+#: templates/500.html templates/partials/error_body.html
+msgid "Need help?"
+msgstr "உதவி தேவையா?"
+
+#: templates/500.html templates/partials/error_body.html
+msgid "Call the shop on %(phone)s"
+msgstr "கடையை அழைக்க: %(phone)s"
+
+#: templates/accounts/address_form.html
+msgid "Edit address"
+msgstr "முகவரியைத் திருத்து"
+
+#: templates/accounts/address_form.html
+msgid "New address"
+msgstr "புதிய முகவரி"
+
+#: templates/accounts/address_form.html
+msgid "Save address"
+msgstr "முகவரியைச் சேமி"
+
+#: accounts/views.py:55 templates/accounts/addresses.html
+msgid "Saved addresses"
+msgstr "சேமித்த முகவரிகள்"
+
+#: templates/accounts/addresses.html
+msgid "Add a new address"
+msgstr "புதிய முகவரியைச் சேர்"
+
+#: templates/accounts/addresses.html templates/orders/checkout.html
+msgid "Default"
+msgstr "இயல்பு"
+
+#: templates/accounts/addresses.html
+msgid "Edit"
+msgstr "திருத்து"
+
+#: templates/accounts/addresses.html
+msgid "Remove this address?"
+msgstr "இந்த முகவரியை நீக்கவா?"
+
+#: templates/accounts/addresses.html
+msgid "Yes, remove"
+msgstr "ஆம், நீக்கு"
+
+#: templates/accounts/addresses.html
+msgid "Removing…"
+msgstr "நீக்குகிறது…"
+
+#: templates/accounts/addresses.html templates/orders/_cart_body.html
+msgid "Remove"
+msgstr "நீக்கு"
+
+#: templates/accounts/addresses.html
+msgid "No saved addresses yet."
+msgstr "இன்னும் சேமித்த முகவரிகள் இல்லை."
+
+#: templates/accounts/home.html
+msgid "My account"
+msgstr "என் கணக்கு"
+
+#: templates/accounts/home.html
+msgid "Hello,"
+msgstr "வணக்கம்,"
+
+#: accounts/views.py:56 accounts/views.py:82 templates/accounts/home.html
+msgid "Edit profile"
+msgstr "சுயவிவரத்தைத் திருத்து"
+
+#: templates/accounts/home.html
+msgid "Orders"
+msgstr "ஆர்டர்கள்"
+
+#: templates/accounts/home.html
+msgid "In progress"
+msgstr "நடப்பில் உள்ளவை"
+
+#: templates/accounts/home.html templates/base.html
+msgid "Addresses"
+msgstr "முகவரிகள்"
+
+#: templates/accounts/home.html
+msgid "Recent orders"
+msgstr "சமீபத்திய ஆர்டர்கள்"
+
+#: templates/accounts/home.html templates/catalog/_rail.html templates/catalog/home.html
+msgid "See all"
+msgstr "அனைத்தையும் பார்"
+
+#: templates/accounts/home.html
+msgid "Your account"
+msgstr "உங்கள் கணக்கு"
+
+#: templates/accounts/home.html
+msgid "Sign out"
+msgstr "வெளியேறு"
+
+#: templates/accounts/signin.html templates/accounts/signup.html templates/base.html templates/partials/error_body.html
+msgid "Sign in"
+msgstr "உள்நுழைக"
+
+#: templates/accounts/signin.html
+msgid "Welcome back"
+msgstr "மீண்டும் வருக"
+
+#: templates/accounts/signin.html
+msgid "Sign in to order and track your deliveries."
+msgstr "ஆர்டர் செய்யவும் டெலிவரியைக் கண்காணிக்கவும் உள்நுழையுங்கள்."
+
+#: templates/accounts/signin.html
+msgid "Forgot your password? Call us on <a class=\"font-semibold text-brand-700\" href=\"tel:%(phone)s\">%(phone)s</a> and we'll help."
+msgstr "கடவுச்சொல் மறந்துவிட்டதா? <a class=\"font-semibold text-brand-700\" href=\"tel:%(phone)s\">%(phone)s</a> என்ற எண்ணில் எங்களை அழையுங்கள், நாங்கள் உதவுவோம்."
+
+#: templates/accounts/signin.html
+msgid "Forgot your password? Please contact the shop and we'll help."
+msgstr "கடவுச்சொல் மறந்துவிட்டதா? கடையைத் தொடர்பு கொள்ளுங்கள், நாங்கள் உதவுவோம்."
+
+#: templates/accounts/signin.html
+msgid "New here?"
+msgstr "புதியவரா?"
+
+#: templates/accounts/signin.html
+msgid "Create an account"
+msgstr "கணக்கைத் தொடங்கு"
+
+#: templates/accounts/signup.html
+msgid "Create account"
+msgstr "கணக்கைத் தொடங்கு"
+
+#: templates/accounts/signup.html
+msgid "Create your account"
+msgstr "உங்கள் கணக்கைத் தொடங்குங்கள்"
+
+#: templates/accounts/signup.html
+msgid "It takes less than a minute."
+msgstr "ஒரு நிமிடம் கூட ஆகாது."
+
+#: templates/accounts/signup.html
+msgid "We use your mobile number only for your orders."
+msgstr "உங்கள் மொபைல் எண்ணை உங்கள் ஆர்டர்களுக்கு மட்டுமே பயன்படுத்துவோம்."
+
+#: templates/accounts/signup.html
+msgid "Already have an account?"
+msgstr "ஏற்கெனவே கணக்கு உள்ளதா?"
+
+#: templates/base.html
+msgid "Order rice, dhal and daily groceries online from %(name)s. Home delivery within 5 km or pickup from the shop."
+msgstr "%(name)s-இல் அரிசி, பருப்பு மற்றும் தினசரி மளிகைப் பொருட்களை ஆன்லைனில் ஆர்டர் செய்யுங்கள். 5 கி.மீ-க்குள் வீட்டு டெலிவரி அல்லது கடையில் பெற்றுக்கொள்ளலாம்."
+
+#: catalog/context_processors.py:115 templates/base.html
+msgid "Account"
+msgstr "கணக்கு"
+
+#: templates/base.html
+msgid "Skip to content"
+msgstr "உள்ளடக்கத்துக்குச் செல்"
+
+#: templates/base.html
+msgid "%(name)s home"
+msgstr "%(name)s முகப்பு"
+
+#: templates/base.html
+msgid "Grocery Store"
+msgstr "மளிகைக் கடை"
+
+#: templates/base.html
+msgid "Main"
+msgstr "முதன்மை"
+
+#: catalog/context_processors.py:114 templates/base.html templates/catalog/product_detail.html templates/orders/_steps.html
+msgid "Cart"
+msgstr "கூடை"
+
+#: templates/base.html templates/catalog/_rail.html templates/catalog/categories.html templates/catalog/product_list.html templates/orders/_order_row.html
+msgid "%(n)s item"
+msgid_plural "%(n)s items"
+msgstr[0] "%(n)s பொருள்"
+msgstr[1] "%(n)s பொருட்கள்"
+
+#: catalog/context_processors.py:40 templates/base.html
+msgid "My cart"
+msgstr "என் கூடை"
+
+#: templates/base.html templates/catalog/categories.html templates/catalog/product_list.html
+msgid "Categories"
+msgstr "வகைகள்"
+
+#: templates/base.html
+msgid "Rice, dhal and daily groceries from your neighbourhood shop, delivered within 5 km or ready for pickup at a time that suits you."
+msgstr "உங்கள் அருகிலுள்ள கடையிலிருந்து அரிசி, பருப்பு மற்றும் தினசரி மளிகை; 5 கி.மீ-க்குள் டெலிவரி அல்லது உங்களுக்கு வசதியான நேரத்தில் கடையில் பெற்றுக்கொள்ளலாம்."
+
+#: catalog/context_processors.py:113 templates/base.html
+msgid "Shop"
+msgstr "கடை"
+
+#: accounts/views.py:54 templates/base.html templates/catalog/home.html templates/orders/order_list.html
+msgid "My orders"
+msgstr "என் ஆர்டர்கள்"
+
+#: templates/base.html
+msgid "Profile"
+msgstr "சுயவிவரம்"
+
+#: templates/base.html
+msgid "Delivery"
+msgstr "டெலிவரி"
+
+#: templates/base.html
+msgid "₹30 delivery · free above ₹300"
+msgstr "₹30 டெலிவரி கட்டணம் · ₹300-க்கு மேல் இலவசம்"
+
+#: templates/base.html
+msgid "Minimum order ₹100"
+msgstr "குறைந்தபட்ச ஆர்டர் ₹100"
+
+#: catalog/context_processors.py:78 templates/base.html
+msgid "Within 5 km of the shop"
+msgstr "கடையிலிருந்து 5 கி.மீ-க்குள்"
+
+#: templates/base.html templates/catalog/product_detail.html
+msgid "Free store pickup"
+msgstr "கடையில் நேரில் வாங்குதல் இலவசம்"
+
+#: templates/base.html
+msgid "Prices include GST where applicable."
+msgstr "பொருந்தும் இடங்களில் விலைகளில் GST சேர்க்கப்பட்டுள்ளது."
+
+#: catalog/views.py:41 catalog/views.py:48 templates/base.html
+msgid "Pay on delivery"
+msgstr "பொருள் வந்ததும் பணம்"
+
+#: templates/base.html templates/catalog/credits.html
+msgid "Photo credits"
+msgstr "புகைப்பட நன்றி"
+
+#: templates/base.html
+msgid "Fresh."
+msgstr "புதியது."
+
+#: templates/base.html
+msgid "Local."
+msgstr "உள்ளூர்."
+
+#: templates/base.html
+msgid "On time."
+msgstr "சரியான நேரத்தில்."
+
+#: templates/base.html
+msgid "Made with love for %(name)s"
+msgstr "%(name)s-க்காக அன்புடன் உருவாக்கப்பட்டது"
+
+#: templates/base.html
+msgid "Prices include taxes"
+msgstr "விலைகளில் வரிகள் அடங்கும்"
+
+#: templates/base.html
+msgid "View cart"
+msgstr "கூடையைப் பார்"
+
+#: templates/base.html
+msgid "App"
+msgstr "ஆப்"
+
+#: templates/catalog/_product_card.html templates/catalog/product_detail.html
+msgid "%(pct)s%% OFF"
+msgstr "%(pct)s%% தள்ளுபடி"
+
+#: templates/catalog/_product_card.html templates/catalog/product_detail.html
+msgid "Fresh produce"
+msgstr "புதிய விளைபொருள்"
+
+#: templates/catalog/_product_card.html
+msgid "Fresh"
+msgstr "புதியது"
+
+#: orders/views.py:57 templates/catalog/_product_card.html
+msgid "Out of stock"
+msgstr "ஸ்டாக் இல்லை"
+
+#: templates/catalog/_product_card.html
+msgid "Only %(n)s left"
+msgstr "%(n)s மட்டுமே உள்ளது"
+
+#: templates/catalog/_product_card.html
+msgid "Pack size of %(name)s"
+msgstr "%(name)s அளவு"
+
+#: templates/catalog/_rail.html
+msgid "Scroll left"
+msgstr "இடப்பக்கம் நகர்த்து"
+
+#: templates/catalog/_rail.html
+msgid "Scroll right"
+msgstr "வலப்பக்கம் நகர்த்து"
+
+#: templates/catalog/categories.html templates/catalog/home.html
+msgid "Shop by category"
+msgstr "வகைப்படி வாங்குங்கள்"
+
+#: templates/catalog/categories.html
+msgid "Everything for your kitchen, from one neighbourhood shop"
+msgstr "உங்கள் சமையலறைக்குத் தேவையான அனைத்தும், ஒரே அருகிலுள்ள கடையில்"
+
+#: templates/catalog/categories.html
+msgid "Categories will appear here soon."
+msgstr "வகைகள் விரைவில் இங்கே வரும்."
+
+#: templates/catalog/credits.html
+msgid "Sample photos on this website are free-licence images found through <a class=\"font-medium text-brand-700 hover:underline\" href=\"https://openverse.org\" rel=\"noopener\">Openverse</a> and Wikimedia Commons, made smaller to load fast. Thank you to the photographers."
+msgstr "இந்த இணையதளத்தில் உள்ள மாதிரிப் புகைப்படங்கள் <a class=\"font-medium text-brand-700 hover:underline\" href=\"https://openverse.org\" rel=\"noopener\">Openverse</a> மற்றும் Wikimedia Commons மூலம் கிடைத்த இலவச உரிமப் படங்கள்; வேகமாகத் திறக்க அளவு குறைக்கப்பட்டுள்ளன. புகைப்படக் கலைஞர்களுக்கு நன்றி."
+
+#: templates/catalog/credits.html
+msgid "Used for"
+msgstr "பயன்படுத்திய இடம்"
+
+#: templates/catalog/credits.html
+msgid "Photo"
+msgstr "புகைப்படம்"
+
+#: templates/catalog/credits.html
+msgid "Licence"
+msgstr "உரிமம்"
+
+#: templates/catalog/credits.html
+msgid "by %(creator)s"
+msgstr "எடுத்தவர்: %(creator)s"
+
+#: templates/catalog/credits.html
+msgid "No credits to show."
+msgstr "காட்ட எதுவும் இல்லை."
+
+#: templates/catalog/home.html
+msgid "Offers"
+msgstr "ஆஃபர்கள்"
+
+#: templates/catalog/home.html
+msgid "Show offer %(n)s"
+msgstr "ஆஃபர் %(n)s-ஐக் காட்டு"
+
+#: templates/catalog/home.html
+msgid "Up to %(pct)s%% off"
+msgstr "%(pct)s%% வரை தள்ளுபடி"
+
+#: templates/catalog/home.html
+msgid "Everyday low prices"
+msgstr "தினமும் குறைந்த விலை"
+
+#: templates/catalog/home.html
+msgid "On daily essentials"
+msgstr "அன்றாடத் தேவைகளுக்கு"
+
+#: templates/catalog/home.html
+msgid "Track your orders"
+msgstr "உங்கள் ஆர்டர்களைப் பாருங்கள்"
+
+#: templates/catalog/home.html
+msgid "Order in 2 minutes"
+msgstr "2 நிமிடத்தில் ஆர்டர் செய்யுங்கள்"
+
+#: templates/catalog/home.html
+msgid "Live status, step by step"
+msgstr "ஒவ்வொரு படியும் உடனுக்குடன் தெரியும்"
+
+#: templates/catalog/home.html
+msgid "Sign up with your mobile number"
+msgstr "உங்கள் மொபைல் எண்ணுடன் கணக்கைத் தொடங்குங்கள்"
+
+#: templates/catalog/home.html
+msgid "Why shop with us"
+msgstr "எங்களிடம் ஏன் வாங்க வேண்டும்"
+
+#: templates/catalog/home.html templates/orders/_cart_body.html templates/orders/order_detail.html
+msgid "Order again"
+msgstr "மீண்டும் ஆர்டர் செய்"
+
+#: templates/catalog/home.html templates/orders/_cart_body.html
+msgid "Your usual picks, one tap away"
+msgstr "நீங்கள் வழக்கமாக வாங்குபவை, ஒரே தொடுதலில்"
+
+#: catalog/context_processors.py:44 templates/catalog/home.html templates/orders/_cart_body.html
+msgid "Popular right now"
+msgstr "இப்போது அதிகம் வாங்கப்படுபவை"
+
+#: templates/catalog/home.html templates/orders/_cart_body.html
+msgid "What the neighbourhood is buying"
+msgstr "உங்கள் பகுதியினர் வாங்குபவை"
+
+#: templates/catalog/home.html
+msgid "Best value"
+msgstr "சிறந்த மதிப்பு"
+
+#: templates/catalog/home.html
+msgid "Savings on daily essentials"
+msgstr "அன்றாடத் தேவைகளில் சேமிப்பு"
+
+#: templates/catalog/home.html
+msgid "Products will appear here soon."
+msgstr "பொருட்கள் விரைவில் இங்கே வரும்."
+
+#: templates/catalog/home.html
+msgid "Visit or call %(name)s"
+msgstr "%(name)s-க்கு வாருங்கள் அல்லது அழையுங்கள்"
+
+#: templates/catalog/home.html
+msgid "Prefer to order by phone or pick up in person? We're happy to help."
+msgstr "போனில் ஆர்டர் செய்ய வேண்டுமா அல்லது நேரில் வந்து வாங்க வேண்டுமா? மகிழ்ச்சியுடன் உதவுகிறோம்."
+
+#: templates/catalog/home.html
+msgid "Call %(phone)s"
+msgstr "அழைக்க: %(phone)s"
+
+#: templates/catalog/product_detail.html
+msgid "%(name)s (%(unit)s) at %(price)s from %(store)s."
+msgstr "%(store)s-இல் %(name)s (%(unit)s) %(price)s-க்கு கிடைக்கும்."
+
+#: templates/catalog/product_detail.html
+msgid "Back to %(name)s"
+msgstr "%(name)s-க்குத் திரும்பு"
+
+#: templates/catalog/product_detail.html templates/catalog/product_list.html
+msgid "Breadcrumb"
+msgstr "வழித்தடம்"
+
+#: catalog/context_processors.py:112 templates/catalog/product_detail.html templates/catalog/product_list.html
+msgid "Home"
+msgstr "முகப்பு"
+
+#: templates/catalog/product_detail.html
+msgid "Share this product"
+msgstr "இந்தப் பொருளைப் பகிருங்கள்"
+
+#: templates/catalog/product_detail.html
+msgid "Pack size"
+msgstr "அளவு"
+
+#: templates/catalog/product_detail.html
+msgid "Choose a size"
+msgstr "அளவைத் தேர்வு செய்யவும்"
+
+#: templates/catalog/product_detail.html templates/orders/_cart_control.html
+msgid "Sold out"
+msgstr "தீர்ந்துவிட்டது"
+
+#: templates/catalog/product_detail.html
+msgid "MRP"
+msgstr "MRP"
+
+#: templates/catalog/product_detail.html
+msgid "%(pct)s%% off"
+msgstr "%(pct)s%% தள்ளுபடி"
+
+#: templates/catalog/product_detail.html
+msgid "Inclusive of all taxes"
+msgstr "அனைத்து வரிகளும் உட்பட"
+
+#: templates/catalog/product_detail.html
+msgid "You save"
+msgstr "நீங்கள் சேமிப்பது"
+
+#: templates/catalog/product_detail.html
+msgid "Out of stock · back soon"
+msgstr "இருப்பு இல்லை · விரைவில் வரும்"
+
+#: templates/catalog/product_detail.html
+msgid "Only %(n)s left — order soon"
+msgstr "%(n)s மட்டுமே உள்ளது — சீக்கிரம் ஆர்டர் செய்யுங்கள்"
+
+#: templates/catalog/product_detail.html templates/catalog/product_list.html
+msgid "In stock"
+msgstr "கையிருப்பில் உள்ளது"
+
+#: templates/catalog/product_detail.html
+msgid "Go to cart"
+msgstr "கூடைக்குச் செல்"
+
+#: templates/catalog/product_detail.html
+msgid "Delivery by %(when)s"
+msgstr "%(when)s-க்குள்"
+
+#: templates/catalog/product_detail.html
+msgid "Or choose any later time at checkout"
+msgstr "அல்லது ஆர்டர் செய்யும்போது பிறகு உள்ள எந்த நேரத்தையும் தேர்ந்தெடுக்கலாம்"
+
+#: templates/catalog/product_detail.html templates/orders/checkout.html
+msgid "Deliver to"
+msgstr "டெலிவரி முகவரி"
+
+#: templates/catalog/product_detail.html
+msgid "Change"
+msgstr "மாற்று"
+
+#: templates/catalog/product_detail.html
+msgid "Add"
+msgstr "சேர்"
+
+#: templates/catalog/product_detail.html
+msgid "Collect it from %(name)s at your time"
+msgstr "உங்களுக்கு வசதியான நேரத்தில் %(name)s-இல் வாங்கிக்கொள்ளுங்கள்"
+
+#: templates/catalog/product_detail.html
+msgid "Product details"
+msgstr "பொருள் விவரங்கள்"
+
+#: templates/catalog/product_detail.html
+msgid "Category"
+msgstr "வகை"
+
+#: templates/catalog/product_detail.html
+msgid "Brand"
+msgstr "பிராண்ட்"
+
+#: orders/bills.py:131 orders/bills.py:133 templates/catalog/product_detail.html templates/catalog/product_list.html
+msgid "Price"
+msgstr "விலை"
+
+#: templates/catalog/product_detail.html
+msgid "%(price)s per %(unit)s"
+msgstr "%(unit)s-க்கு %(price)s"
+
+#: templates/catalog/product_detail.html
+msgid "Sold by"
+msgstr "விற்பவர்"
+
+#: templates/catalog/product_detail.html
+msgid "About this product"
+msgstr "இந்தப் பொருளைப் பற்றி"
+
+#: templates/catalog/product_detail.html
+msgid "You may also like"
+msgstr "உங்களுக்குப் பிடிக்கக்கூடியவை"
+
+#: templates/catalog/product_detail.html
+msgid "More from %(name)s"
+msgstr "%(name)s-இல் மேலும்"
+
+#: catalog/context_processors.py:46 templates/catalog/product_detail.html
+msgid "out of stock"
+msgstr "இருப்பு இல்லை"
+
+#: templates/catalog/product_list.html
+msgid "All categories"
+msgstr "அனைத்து வகைகள்"
+
+#: templates/catalog/product_list.html
+msgid "Search"
+msgstr "தேடு"
+
+#: catalog/views.py:188 templates/catalog/product_list.html
+msgid "All products"
+msgstr "அனைத்துப் பொருட்கள்"
+
+#: templates/catalog/product_list.html
+msgid "Filters"
+msgstr "வடிகட்டிகள்"
+
+#: templates/catalog/product_list.html
+msgid "Clear all"
+msgstr "அனைத்தையும் நீக்கு"
+
+#: templates/catalog/product_list.html
+msgid "In stock only"
+msgstr "கையிருப்பில் உள்ளவை மட்டும்"
+
+#: templates/catalog/product_list.html
+msgid "On offer"
+msgstr "ஆஃபரில் உள்ளவை"
+
+#: templates/catalog/product_list.html
+msgid "All"
+msgstr "அனைத்தும்"
+
+#: templates/catalog/product_list.html
+msgid "Sort:"
+msgstr "வரிசைப்படுத்து:"
+
+#: templates/catalog/product_list.html
+msgid "Clear (%(n)s)"
+msgstr "நீக்கு (%(n)s)"
+
+#: templates/catalog/product_list.html
+msgid "Pages"
+msgstr "பக்கங்கள்"
+
+#: templates/catalog/product_list.html
+msgid "Previous page"
+msgstr "முந்தைய பக்கம்"
+
+#: templates/catalog/product_list.html
+msgid "Next page"
+msgstr "அடுத்த பக்கம்"
+
+#: templates/catalog/product_list.html
+msgid "No products found for “%(q)s”"
+msgstr "“%(q)s” என்பதற்குப் பொருட்கள் எதுவும் கிடைக்கவில்லை"
+
+#: templates/catalog/product_list.html
+msgid "No products found"
+msgstr "பொருட்கள் எதுவும் கிடைக்கவில்லை"
+
+#: templates/catalog/product_list.html
+msgid "Try removing a filter."
+msgstr "ஒரு வடிகட்டியை நீக்கிப் பாருங்கள்."
+
+#: templates/catalog/product_list.html
+msgid "Check the spelling or try a simpler word like “dal” or “rice”."
+msgstr "எழுத்துப்பிழையைச் சரிபாருங்கள், அல்லது “பருப்பு”, “அரிசி” போன்ற எளிய சொல்லை முயற்சி செய்யுங்கள்."
+
+#: templates/catalog/product_list.html
+msgid "Clear filters"
+msgstr "வடிகட்டிகளை நீக்கு"
+
+#: catalog/views.py:76 templates/catalog/product_list.html templates/orders/_cart_body.html
+msgid "Browse categories"
+msgstr "வகைகளைப் பாருங்கள்"
+
+#: templates/catalog/product_list.html
+msgid "Sort by"
+msgstr "வரிசைப்படுத்து"
+
+#: templates/catalog/product_list.html
+msgid "Close"
+msgstr "மூடு"
+
+#: orders/bills.py:263 templates/orders/_bill.html templates/orders/order_detail.html
+msgid "Item total"
+msgstr "பொருட்களின் மொத்தம்"
+
+#: orders/bills.py:102 orders/bills.py:263 orders/bills.py:268 templates/orders/_bill.html templates/orders/order_detail.html
+msgid "Delivery fee"
+msgstr "டெலிவரி கட்டணம்"
+
+#: templates/orders/_bill.html
+msgid "Free (pickup)"
+msgstr "இலவசம் (கடையில் வாங்குதல்)"
+
+#: orders/bills.py:268 templates/orders/_bill.html templates/orders/order_detail.html
+msgid "FREE"
+msgstr "இலவசம்"
+
+#: templates/orders/_bill.html templates/orders/_cart_checkout_bar.html templates/orders/checkout.html
+msgid "To pay"
+msgstr "செலுத்த வேண்டியது"
+
+#: templates/orders/_cart_body.html
+msgid "You're saving %(amount)s"
+msgstr "நீங்கள் சேமிப்பது %(amount)s"
+
+#: templates/orders/_cart_body.html
+msgid "on MRP with this order"
+msgstr "இந்த ஆர்டரில் MRP-ஐ விட"
+
+#: templates/orders/_cart_body.html
+msgid "Add <strong class=\"text-ink\">%(amount)s</strong> more for <strong class=\"text-brand-700\">free delivery</strong>"
+msgstr "<strong class=\"text-brand-700\">இலவச டெலிவரி</strong> பெற இன்னும் <strong class=\"text-ink\">%(amount)s</strong> சேர்க்கவும்"
+
+#: templates/orders/_cart_body.html
+msgid "Yay! You get free delivery"
+msgstr "அருமை! உங்களுக்கு டெலிவரி இலவசம்"
+
+#: templates/orders/_cart_body.html
+msgid "Items in your cart"
+msgstr "உங்கள் கூடையில் உள்ளவை"
+
+#: templates/orders/_cart_body.html
+msgid "Clear your cart?"
+msgstr "கூடையைக் காலி செய்யவா?"
+
+#: templates/orders/_cart_body.html
+msgid "All items will be removed from your cart."
+msgstr "கூடையில் உள்ள எல்லாப் பொருட்களும் நீக்கப்படும்."
+
+#: templates/orders/_cart_body.html
+msgid "Clear cart"
+msgstr "கூடையைக் காலி செய்"
+
+#: templates/orders/_cart_body.html templates/partials/confirm_dialog.html
+msgid "No, keep it"
+msgstr "வேண்டாம், வைத்திரு"
+
+#: templates/orders/_cart_body.html
+msgid "Remove %(name)s from cart"
+msgstr "%(name)s-ஐ கூடையிலிருந்து நீக்கு"
+
+#: templates/orders/_cart_body.html
+msgid "Max available"
+msgstr "இவ்வளவுதான் உள்ளது"
+
+#: templates/orders/_cart_body.html
+msgid "Add more items"
+msgstr "மேலும் பொருட்களைச் சேர்"
+
+#: templates/orders/_cart_body.html
+msgid "Bill details"
+msgstr "பில் விவரம்"
+
+#: templates/orders/_cart_body.html
+msgid "No delivery fee for store pickup. Final amount is shown at checkout."
+msgstr "கடையில் நேரில் வாங்கினால் டெலிவரி கட்டணம் இல்லை. இறுதித் தொகை ஆர்டர் செய்யும்போது காட்டப்படும்."
+
+#: templates/orders/_cart_body.html
+msgid "Minimum order is %(minimum)s. Add %(amount)s more to check out."
+msgstr "குறைந்தபட்ச ஆர்டர் %(minimum)s. ஆர்டர் செய்ய இன்னும் %(amount)s சேர்க்கவும்."
+
+#: templates/orders/_cart_body.html
+msgid "Proceed to checkout"
+msgstr "ஆர்டர் செய்யத் தொடரவும்"
+
+#: templates/orders/_cart_body.html templates/orders/_cart_checkout_bar.html
+msgid "Sign in to checkout"
+msgstr "ஆர்டர் செய்ய உள்நுழைக"
+
+#: templates/orders/_cart_body.html
+msgid "Your cart is empty"
+msgstr "உங்கள் கூடை காலியாக உள்ளது"
+
+#: templates/orders/_cart_body.html
+msgid "Rice, dhal and daily groceries are just a tap away."
+msgstr "அரிசி, பருப்பு மற்றும் தினசரி மளிகை ஒரே தொடுதலில்."
+
+#: catalog/views.py:73 templates/orders/_cart_body.html templates/orders/order_list.html
+msgid "Start shopping"
+msgstr "பொருட்கள் வாங்கத் தொடங்குங்கள்"
+
+#: templates/orders/_cart_body.html
+msgid "Free delivery above %(amount)s"
+msgstr "%(amount)s-க்கு மேல் இலவச டெலிவரி"
+
+#: templates/orders/_cart_body.html
+msgid "Minimum order %(amount)s"
+msgstr "குறைந்தபட்ச ஆர்டர் %(amount)s"
+
+#: templates/orders/_cart_checkout_bar.html templates/orders/checkout.html
+msgid "Checkout"
+msgstr "ஆர்டர் செய்யத் தொடரவும்"
+
+#: templates/orders/_cart_checkout_bar.html
+msgid "Add %(amount)s more"
+msgstr "இன்னும் %(amount)s சேர்க்கவும்"
+
+#: templates/orders/_cart_checkout_bar.html
+msgid "Orders paused"
+msgstr "ஆர்டர்கள் நிறுத்தப்பட்டுள்ளன"
+
+#: templates/orders/_cart_control.html
+msgid "Remove one %(name)s"
+msgstr "ஒரு %(name)s குறை"
+
+#: templates/orders/_cart_control.html
+msgid "Add one more %(name)s"
+msgstr "இன்னும் ஒரு %(name)s சேர்"
+
+#: templates/orders/_cart_control.html
+msgid "Add %(name)s to cart"
+msgstr "%(name)s-ஐ கூடையில் சேர்"
+
+#: templates/orders/_cart_control.html
+msgid "ADD"
+msgstr "சேர்"
+
+#: templates/orders/_slot_picker.html
+msgid "When should we deliver?"
+msgstr "எப்போது டெலிவரி செய்ய வேண்டும்?"
+
+#: templates/orders/_slot_picker.html
+msgid "When should we keep it ready?"
+msgstr "எப்போது தயாராக வைக்க வேண்டும்?"
+
+#: templates/orders/_slot_picker.html
+msgid "Open %(start)s – %(end)s"
+msgstr "திறந்திருக்கும் நேரம் %(start)s – %(end)s"
+
+#: orders/bills.py:181 templates/orders/_slot_picker.html
+msgid "Date"
+msgstr "தேதி"
+
+#: templates/orders/_slot_picker.html
+msgid "%(n)s free"
+msgid_plural "%(n)s free"
+msgstr[0] "%(n)s காலி"
+msgstr[1] "%(n)s காலி"
+
+#: templates/orders/_slot_picker.html
+msgid "Full"
+msgstr "நிரம்பியது"
+
+#: templates/orders/_slot_picker.html
+msgid "Morning"
+msgstr "காலை"
+
+#: templates/orders/_slot_picker.html
+msgid "Afternoon"
+msgstr "மதியம்"
+
+#: templates/orders/_slot_picker.html
+msgid "Evening"
+msgstr "மாலை"
+
+#: templates/orders/_slot_picker.html
+msgid "Another delivery is booked at this time"
+msgstr "இந்த நேரத்தில் வேறு டெலிவரி பதிவாகியுள்ளது"
+
+#: templates/orders/_slot_picker.html
+msgid "Earliest"
+msgstr "விரைவில்"
+
+#: templates/orders/_slot_picker.html
+msgid "Fully booked on this day. Please choose another date."
+msgstr "இந்த நாளில் எல்லா நேரமும் நிரம்பியது. வேறு தேதியைத் தேர்ந்தெடுங்கள்."
+
+#: templates/orders/_slot_picker.html
+msgid "Need a different exact time?"
+msgstr "வேறு சரியான நேரம் வேண்டுமா?"
+
+#: templates/orders/_slot_picker.html
+msgid "Exact time"
+msgstr "சரியான நேரம்"
+
+#: templates/orders/_slot_picker.html
+msgid "Any time between %(start)s and %(end)s."
+msgstr "%(start)s முதல் %(end)s வரை எந்த நேரமும்."
+
+#: templates/orders/_slot_picker.html
+msgid "Deliveries need %(minutes)s minutes apart — we'll tell you if it's taken."
+msgstr "ஒவ்வொரு டெலிவரிக்கும் இடையே %(minutes)s நிமிடம் தேவை — அந்த நேரம் ஏற்கனவே பதிவாகியிருந்தால் சொல்வோம்."
+
+#: templates/orders/_slot_picker.html
+msgid "Delivery at your door"
+msgstr "உங்கள் வீட்டு வாசலில் டெலிவரி"
+
+#: templates/orders/_slot_picker.html
+msgid "Ready at the shop"
+msgstr "கடையில் தயாராக இருக்கும்"
+
+#: templates/orders/_slot_picker.html templates/orders/checkout.html
+msgid "Choose a time"
+msgstr "நேரத்தைத் தேர்ந்தெடுங்கள்"
+
+#: templates/orders/_steps.html
+msgid "Checkout progress"
+msgstr "ஆர்டர் நிலை"
+
+#: templates/orders/_steps.html
+msgid "Delivery & payment"
+msgstr "டெலிவரி & பணம்"
+
+#: templates/orders/_steps.html
+msgid "Done"
+msgstr "முடிந்தது"
+
+#: templates/orders/cart.html
+msgid "Your cart"
+msgstr "உங்கள் கூடை"
+
+#: templates/orders/checkout.html
+msgid "Please check the details marked below."
+msgstr "கீழே குறிக்கப்பட்ட விவரங்களைச் சரிபாருங்கள்."
+
+#: templates/orders/checkout.html
+msgid "How would you like your order?"
+msgstr "உங்கள் ஆர்டரை எப்படிப் பெற விரும்புகிறீர்கள்?"
+
+#: orders/models.py:222 templates/orders/checkout.html
+msgid "Home delivery"
+msgstr "வீட்டு டெலிவரி"
+
+#: templates/orders/checkout.html
+msgid "%(fee)s · free above %(amount)s"
+msgstr "%(fee)s · %(amount)s-க்கு மேல் இலவசம்"
+
+#: templates/orders/checkout.html
+msgid "Free for this order"
+msgstr "இந்த ஆர்டருக்கு இலவசம்"
+
+#: catalog/views.py:39 orders/models.py:223 templates/orders/checkout.html
+msgid "Store pickup"
+msgstr "கடையில் நேரில் வாங்குதல்"
+
+#: templates/orders/checkout.html
+msgid "Free · collect at your time"
+msgstr "இலவசம் · உங்கள் நேரத்தில் பெற்றுக்கொள்ளுங்கள்"
+
+#: templates/orders/checkout.html
+msgid "Add new"
+msgstr "புதியது சேர்"
+
+#: templates/orders/checkout.html
+msgid "We don't deliver to %(pincode)s yet"
+msgstr "%(pincode)s பகுதிக்கு இன்னும் டெலிவரி இல்லை"
+
+#: templates/orders/checkout.html
+msgid "Add your delivery address"
+msgstr "உங்கள் டெலிவரி முகவரியைச் சேர்க்கவும்"
+
+#: templates/orders/checkout.html templates/orders/order_detail.html
+msgid "Payment"
+msgstr "பணம் செலுத்துதல்"
+
+#: templates/orders/checkout.html
+msgid "Cash / UPI on delivery"
+msgstr "பொருள் வந்ததும் பணம் / UPI"
+
+#: templates/orders/checkout.html
+msgid "Pay at the shop"
+msgstr "கடையில் பணம் செலுத்துங்கள்"
+
+#: templates/orders/checkout.html
+msgid "Pay when you receive your order"
+msgstr "ஆர்டர் கைக்கு வந்ததும் பணம் செலுத்துங்கள்"
+
+#: templates/orders/checkout.html
+msgid "Pay online"
+msgstr "ஆன்லைனில் பணம் செலுத்துதல்"
+
+#: templates/orders/checkout.html
+msgid "UPI, cards, net banking"
+msgstr "UPI, கார்டு, நெட் பேங்கிங்"
+
+#: templates/orders/checkout.html
+msgid "Coming soon"
+msgstr "விரைவில் வரும்"
+
+#: templates/orders/checkout.html
+msgid "Note for the shop"
+msgstr "கடைக்கான குறிப்பு"
+
+#: templates/orders/checkout.html
+msgid "(optional)"
+msgstr "(விருப்பப்பட்டால்)"
+
+#: templates/orders/checkout.html
+msgid "e.g. Ring the bell twice, small tomatoes please"
+msgstr "உ.தா. இரண்டு முறை பெல் அடிக்கவும், சின்ன தக்காளி வேண்டும்"
+
+#: templates/orders/checkout.html
+msgid "Order summary"
+msgstr "ஆர்டர் சுருக்கம்"
+
+#: templates/orders/checkout.html
+msgid "Place order"
+msgstr "ஆர்டர் செய்"
+
+#: templates/orders/checkout.html
+msgid "Pay only when you receive your order"
+msgstr "ஆர்டர் கைக்கு வந்த பிறகே பணம் செலுத்துங்கள்"
+
+#: templates/orders/checkout.html
+msgid "Enter your exact time above"
+msgstr "மேலே உங்கள் சரியான நேரத்தை உள்ளிடுங்கள்"
+
+#: templates/orders/checkout.html
+msgid "No free times on this day"
+msgstr "இந்த நாளில் காலி நேரம் இல்லை"
+
+#: templates/orders/order_detail.html
+msgid "Order #%(number)s"
+msgstr "ஆர்டர் #%(number)s"
+
+#: templates/orders/order_detail.html
+msgid "Order placed!"
+msgstr "ஆர்டர் செய்யப்பட்டது!"
+
+#: templates/orders/order_detail.html
+msgid "Thank you. We'll get your order ready for %(fulfilment)s on<br><strong class=\"text-white\">%(day)s at %(time)s</strong>."
+msgstr "நன்றி. உங்கள் ஆர்டரை %(fulfilment)s-க்கு<br><strong class=\"text-white\">%(day)s, %(time)s</strong> மணிக்குத் தயார் செய்வோம்."
+
+#: templates/orders/order_detail.html
+msgid "Placed on %(when)s"
+msgstr "ஆர்டர் செய்த நேரம்: %(when)s"
+
+#: templates/orders/order_detail.html
+msgid "This order was cancelled on %(when)s."
+msgstr "இந்த ஆர்டர் %(when)s அன்று ரத்து செய்யப்பட்டது."
+
+#: templates/orders/order_detail.html
+msgid "This order was cancelled."
+msgstr "இந்த ஆர்டர் ரத்து செய்யப்பட்டது."
+
+#: templates/orders/order_detail.html
+msgid "Collect from %(shop)s"
+msgstr "%(shop)s கடையில் பெற்றுக்கொள்ளுங்கள்"
+
+#: templates/orders/order_detail.html
+msgid "Note: %(note)s"
+msgstr "குறிப்பு: %(note)s"
+
+#: templates/orders/order_detail.html
+msgid "Items (%(count)s)"
+msgstr "பொருட்கள் (%(count)s)"
+
+#: orders/bills.py:274 templates/orders/order_detail.html
+msgid "Total"
+msgstr "மொத்தம்"
+
+#: templates/orders/order_detail.html
+msgid "Download bill (PDF)"
+msgstr "பில் பதிவிறக்கு (PDF)"
+
+#: templates/orders/order_detail.html
+msgid "You can download the bill here once the shop confirms your order."
+msgstr "கடை உங்கள் ஆர்டரை உறுதி செய்ததும், பில்லை இங்கே பதிவிறக்கலாம்."
+
+#: templates/orders/order_detail.html
+msgid "Cancel this order?"
+msgstr "இந்த ஆர்டரை ரத்து செய்யவா?"
+
+#: templates/orders/order_detail.html
+msgid "Order #%(number)s will be cancelled and we won't prepare it. This can't be undone."
+msgstr "ஆர்டர் #%(number)s ரத்து செய்யப்படும், நாங்கள் அதைத் தயார் செய்ய மாட்டோம். இதை மாற்ற முடியாது."
+
+#: templates/orders/order_detail.html
+msgid "Yes, cancel"
+msgstr "ஆம், ரத்து செய்"
+
+#: templates/orders/order_detail.html
+msgid "Cancelling…"
+msgstr "ரத்து செய்கிறது…"
+
+#: templates/orders/order_detail.html
+msgid "Cancel order"
+msgstr "ஆர்டரை ரத்து செய்"
+
+#: templates/orders/order_detail.html
+msgid "Call shop"
+msgstr "கடைக்கு அழைக்க"
+
+#: templates/orders/order_detail.html
+msgid "View all my orders"
+msgstr "என் ஆர்டர்கள் அனைத்தையும் பார்"
+
+#: templates/orders/order_list.html
+msgid "No orders yet"
+msgstr "இன்னும் ஆர்டர்கள் இல்லை"
+
+#: templates/orders/order_list.html
+msgid "Your orders will show up here."
+msgstr "உங்கள் ஆர்டர்கள் இங்கே தெரியும்."
+
+#: templates/partials/confirm_dialog.html
+msgid "Yes"
+msgstr "ஆம்"
+
+#: templates/partials/error_body.html
+msgid "Browse products"
+msgstr "பொருட்களைப் பாருங்கள்"
+
+#: templates/partials/field.html
+msgid "Password rules"
+msgstr "கடவுச்சொல் விதிகள்"
+
+#: catalog/context_processors.py:41 templates/partials/field.html
+msgid "Show password"
+msgstr "கடவுச்சொல்லைக் காட்டு"
+
+#: catalog/context_processors.py:51 templates/partials/field.html
+msgid "Your password must:"
+msgstr "உங்கள் கடவுச்சொல்:"
+
+#: templates/partials/page_header.html
+msgid "Back"
+msgstr "பின்செல்"
+
+#: templates/partials/search.html
+msgid "Search products"
+msgstr "பொருட்களைத் தேடுங்கள்"
+
+#: templates/partials/search.html
+msgid "Clear search"
+msgstr "தேடலை அழி"
+
+#: catalog/context_processors.py:22
+msgid "Rice, dhal and daily groceries, delivered to your door"
+msgstr "அரிசி, பருப்பு மற்றும் தினசரி மளிகை, உங்கள் வீட்டுக்கே"
+
+#: catalog/context_processors.py:26
+msgctxt "search hint"
+msgid "idly rice"
+msgstr "இட்லி அரிசி"
+
+#: catalog/context_processors.py:27
+msgctxt "search hint"
+msgid "toor dhal"
+msgstr "துவரம் பருப்பு"
+
+#: catalog/context_processors.py:28
+msgctxt "search hint"
+msgid "basmati rice"
+msgstr "பாஸ்மதி அரிசி"
+
+#: catalog/context_processors.py:29
+msgctxt "search hint"
+msgid "sunflower oil"
+msgstr "சூரியகாந்தி எண்ணெய்"
+
+#: catalog/context_processors.py:30
+msgctxt "search hint"
+msgid "chilli powder"
+msgstr "மிளகாய்த் தூள்"
+
+#: catalog/context_processors.py:31
+msgctxt "search hint"
+msgid "boost"
+msgstr "பூஸ்ட்"
+
+#: catalog/context_processors.py:32
+msgctxt "search hint"
+msgid "hamam soap"
+msgstr "ஹமாம் சோப்பு"
+
+#: catalog/context_processors.py:38
+msgid "{n} item"
+msgstr "{n} பொருள்"
+
+#: catalog/context_processors.py:39
+msgid "{n} items"
+msgstr "{n} பொருட்கள்"
+
+#: catalog/context_processors.py:42
+msgid "Hide password"
+msgstr "கடவுச்சொல்லை மறை"
+
+#: catalog/context_processors.py:43
+msgid "Search for “{w}”"
+msgstr "“{w}” தேடுங்கள்"
+
+#: catalog/context_processors.py:45
+msgid "in Categories"
+msgstr "வகைகளில்"
+
+#: catalog/context_processors.py:47
+msgid "See all results for “{q}”"
+msgstr "“{q}” — அனைத்து முடிவுகளையும் பார்"
+
+#: catalog/context_processors.py:48
+msgid "No matches for “{q}” yet."
+msgstr "“{q}” என்பதற்கு இப்போது எதுவும் கிடைக்கவில்லை."
+
+#: catalog/context_processors.py:49
+msgid "Link copied"
+msgstr "இணைப்பு நகலெடுக்கப்பட்டது"
+
+#: catalog/context_processors.py:50
+msgid "Please fix this:"
+msgstr "இதைச் சரிசெய்யுங்கள்:"
+
+#: catalog/context_processors.py:52
+msgid "Too weak"
+msgstr "பலவீனம்"
+
+#: catalog/context_processors.py:53
+msgid "Okay"
+msgstr "சுமார்"
+
+#: catalog/context_processors.py:54
+msgid "Good"
+msgstr "நல்லது"
+
+#: catalog/context_processors.py:55
+msgid "Strong"
+msgstr "வலுவானது"
+
+#: catalog/context_processors.py:56
+msgid "✓ Passwords match"
+msgstr "✓ கடவுச்சொற்கள் பொருந்துகின்றன"
+
+#: catalog/context_processors.py:57
+msgid "Passwords don't match yet"
+msgstr "கடவுச்சொற்கள் இன்னும் பொருந்தவில்லை"
+
+#: catalog/context_processors.py:65 orders/views.py:187
+msgid "Today"
+msgstr "இன்று"
+
+#: catalog/context_processors.py:67 orders/views.py:187
+msgid "Tomorrow"
+msgstr "நாளை"
+
+#: catalog/models.py:110
+msgctxt "unit"
+msgid "pieces"
+msgstr "எண்ணம்"
+
+#: catalog/models.py:110
+msgctxt "unit"
+msgid "packets"
+msgstr "பாக்கெட்"
+
+#: catalog/models.py:111
+msgctxt "unit"
+msgid "bundles"
+msgstr "கட்டு"
+
+#: catalog/models.py:101
+msgctxt "unit"
+msgid "kg"
+msgstr "கிலோ"
+
+#: catalog/models.py:102
+msgctxt "unit"
+msgid "g"
+msgstr "கிராம்"
+
+#: catalog/models.py:103
+msgctxt "unit"
+msgid "litre"
+msgstr "லிட்டர்"
+
+#: catalog/models.py:104
+msgctxt "unit"
+msgid "ml"
+msgstr "மி.லி"
+
+#: catalog/models.py:105
+msgctxt "unit"
+msgid "piece"
+msgstr "எண்ணம்"
+
+#: catalog/models.py:106
+msgctxt "unit"
+msgid "packet"
+msgstr "பாக்கெட்"
+
+#: catalog/models.py:107
+msgctxt "unit"
+msgid "dozen"
+msgstr "டஜன்"
+
+#: catalog/models.py:108
+msgctxt "unit"
+msgid "bundle"
+msgstr "கட்டு"
+
+#: catalog/templatetags/shop.py:117
+msgid "Be at least 8 characters long"
+msgstr "குறைந்தது 8 எழுத்துகள் இருக்க வேண்டும்"
+
+#: catalog/templatetags/shop.py:118
+msgid "Not be only numbers"
+msgstr "எண்கள் மட்டுமாக இருக்கக்கூடாது"
+
+#: catalog/templatetags/shop.py:119
+msgid "Not be a common password (like password123)"
+msgstr "பொதுவான கடவுச்சொல்லாக (password123 போல) இருக்கக்கூடாது"
+
+#: catalog/templatetags/shop.py:120
+msgid "Not be too similar to your name, mobile number or email"
+msgstr "உங்கள் பெயர், மொபைல் எண் அல்லது மின்னஞ்சல் போல இருக்கக்கூடாது"
+
+#: catalog/views.py:34
+msgid "CC0 (public domain)"
+msgstr "CC0 (பொதுப் பயன்பாடு)"
+
+#: catalog/views.py:34
+msgid "Public domain"
+msgstr "பொதுப் பயன்பாடு"
+
+#: catalog/views.py:21
+msgid "Name A–Z"
+msgstr "பெயர் A–Z"
+
+#: catalog/views.py:22
+msgid "Price: low to high"
+msgstr "விலை: குறைவு முதல் அதிகம்"
+
+#: catalog/views.py:23
+msgid "Price: high to low"
+msgstr "விலை: அதிகம் முதல் குறைவு"
+
+#: catalog/views.py:24
+msgid "Newest first"
+msgstr "புதியவை முதலில்"
+
+#: catalog/views.py:27
+msgid "Under ₹50"
+msgstr "₹50-க்குக் கீழ்"
+
+#: catalog/views.py:29
+msgid "Above ₹100"
+msgstr "₹100-க்கு மேல்"
+
+#: catalog/views.py:38 catalog/views.py:46
+msgid "Free delivery"
+msgstr "இலவச டெலிவரி"
+
+#: catalog/views.py:38
+msgid "above ₹300"
+msgstr "₹300-க்கு மேல்"
+
+#: catalog/views.py:39
+msgid "at your time"
+msgstr "உங்கள் நேரத்தில்"
+
+#: catalog/views.py:40
+msgid "Pick exact time"
+msgstr "சரியான நேரத்தைத் தேர்ந்தெடுங்கள்"
+
+#: catalog/views.py:40
+msgid "hour & minute"
+msgstr "மணி & நிமிடம்"
+
+#: catalog/views.py:41
+msgid "cash or UPI"
+msgstr "பணம் அல்லது UPI"
+
+#: catalog/views.py:46
+msgid "On orders above ₹300"
+msgstr "₹300-க்கு மேலான ஆர்டர்களுக்கு"
+
+#: catalog/views.py:47
+msgid "Quality checked"
+msgstr "தரம் சரிபார்க்கப்பட்டது"
+
+#: catalog/views.py:47
+msgid "Picked and packed with care"
+msgstr "கவனத்துடன் தேர்ந்தெடுத்து பேக் செய்யப்பட்டது"
+
+#: catalog/views.py:48
+msgid "Cash or UPI when your order arrives"
+msgstr "ஆர்டர் வந்ததும் பணம் அல்லது UPI"
+
+#: catalog/views.py:68
+msgid "5, 10 and 26 kg bags"
+msgstr "5, 10, 26 கிலோ மூட்டைகள்"
+
+#: catalog/views.py:68
+msgid "Your favourite rice brands"
+msgstr "உங்களுக்குப் பிடித்த அரிசி வகைகள்"
+
+#: catalog/views.py:69
+msgid "Nei kitchadi, jeera, idly and basmati rice"
+msgstr "நெய் கிச்சடி, சீரக, இட்லி மற்றும் பாஸ்மதி அரிசி"
+
+#: catalog/views.py:70
+msgid "Shop rice"
+msgstr "அரிசி வாங்க"
+
+#: catalog/views.py:72
+msgid "Save on every order"
+msgstr "ஒவ்வொரு ஆர்டரிலும் சேமியுங்கள்"
+
+#: catalog/views.py:72
+msgid "Free delivery above ₹300"
+msgstr "₹300-க்கு மேல் இலவச டெலிவரி"
+
+#: catalog/views.py:72
+msgid "₹30 below that · within 5 km"
+msgstr "அதற்குக் குறைவெனில் ₹30 · 5 கி.மீ-க்குள்"
+
+#: catalog/views.py:75
+msgid "Skip the queue"
+msgstr "வரிசையில் நிற்க வேண்டாம்"
+
+#: catalog/views.py:75
+msgid "Pick up at your time"
+msgstr "உங்கள் நேரத்தில் வந்து வாங்குங்கள்"
+
+#: catalog/views.py:75
+msgid "Choose the exact hour and minute"
+msgstr "சரியான மணி, நிமிடத்தைத் தேர்ந்தெடுங்கள்"
+
+#: catalog/views.py:188
+msgid "Results for \"%(q)s\""
+msgstr "\"%(q)s\" — தேடல் முடிவுகள்"
+
+#: catalog/views.py:212
+msgid "Home page banner"
+msgstr "முகப்புப் பக்க பேனர்"
+
+#: catalog/views.py:214
+msgid "%(name)s (category)"
+msgstr "%(name)s (வகை)"
+
+#: orders/bills.py:198
+msgid "Bill to"
+msgstr "வாடிக்கையாளர்"
+
+#: orders/bills.py:290
+msgid "Thank you for shopping with us!"
+msgstr "எங்களிடம் வாங்கியதற்கு நன்றி!"
+
+#: orders/bills.py:112
+msgid "Bill"
+msgstr "பில்"
+
+#: orders/bills.py:130 orders/bills.py:133
+msgid "Item"
+msgstr "பொருள்"
+
+#: orders/bills.py:130 orders/bills.py:133
+msgid "Qty"
+msgstr "அளவு"
+
+#: orders/bills.py:132 orders/bills.py:134
+msgid "Amount"
+msgstr "தொகை"
+
+#: orders/bills.py:181
+msgid "Order"
+msgstr "ஆர்டர்"
+
+#: orders/bills.py:251
+msgid "GST summary"
+msgstr "GST சுருக்கம்"
+
+#: orders/bills.py:288
+msgid "Authorised signature"
+msgstr "அங்கீகரிக்கப்பட்ட கையொப்பம்"
+
+#: orders/bills.py:114
+msgid "Invoice-cum-Bill of Supply"
+msgstr "வரி பில் மற்றும் வழங்கல் பில்"
+
+#: orders/bills.py:131 orders/bills.py:253 orders/bills.py:262
+msgid "Taxable value"
+msgstr "வரிக்கு முன் மதிப்பு"
+
+#: orders/bills.py:167
+msgid "Phone: %(phone)s"
+msgstr "தொலைபேசி: %(phone)s"
+
+#: orders/bills.py:183
+msgid "Bill number"
+msgstr "பில் எண்"
+
+#: orders/bills.py:209
+msgid "Place of supply: %(state)s"
+msgstr "வழங்கும் இடம்: %(state)s"
+
+#: orders/bills.py:287
+msgid "For %(shop)s"
+msgstr "%(shop)s சார்பாக"
+
+#: orders/bills.py:292
+msgid "All prices include GST."
+msgstr "எல்லா விலைகளிலும் GST அடங்கும்."
+
+#: orders/bills.py:292
+msgid "Tax payable on reverse charge: No"
+msgstr "எதிர் கட்டண முறையில் வரி (Reverse charge): இல்லை"
+
+#: orders/bills.py:299
+msgid "CANCELLED"
+msgstr "ரத்து"
+
+#: orders/bills.py:116
+msgid "Tax Invoice"
+msgstr "வரி பில்"
+
+#: orders/bills.py:118
+msgid "Bill of Supply"
+msgstr "வழங்கல் பில்"
+
+#: orders/bills.py:224
+msgid "Order #%(number)s, continued"
+msgstr "ஆர்டர் #%(number)s, தொடர்ச்சி"
+
+#: orders/forms.py:16 orders/forms.py:18
+msgid "Please enter a valid time."
+msgstr "சரியான நேரத்தை உள்ளிடுங்கள்."
+
+#: orders/forms.py:58
+msgid "Please choose a time."
+msgstr "நேரத்தைத் தேர்ந்தெடுங்கள்."
+
+#: orders/forms.py:19
+msgid "Cash"
+msgstr "ரொக்கம்"
+
+#: orders/forms.py:19 orders/models.py:227
+msgid "Pay at shop"
+msgstr "கடையில் பணம் செலுத்துங்கள்"
+
+#: orders/forms.py:44
+msgid "Please choose a delivery address."
+msgstr "டெலிவரி முகவரியைத் தேர்ந்தெடுங்கள்."
+
+#: orders/forms.py:46
+msgid "Sorry, we don't deliver to %(pincode)s yet. Choose store pickup instead."
+msgstr "மன்னிக்கவும், %(pincode)s பகுதிக்கு இன்னும் டெலிவரி இல்லை. கடையில் நேரில் வாங்குதலைத் தேர்ந்தெடுங்கள்."
+
+#: orders/models.py:17
+msgid "Our delivery person is busy with another order around then."
+msgstr "அந்த நேரத்தில் எங்கள் டெலிவரி ஆள் வேறு ஆர்டரில் இருப்பார்."
+
+#: orders/models.py:329
+msgid "We've received your order"
+msgstr "உங்கள் ஆர்டர் எங்களுக்குக் கிடைத்தது"
+
+#: orders/models.py:329
+msgid "The shop has accepted it"
+msgstr "கடை ஆர்டரை ஏற்றுக்கொண்டது"
+
+#: orders/models.py:330
+msgid "Your items are packed"
+msgstr "உங்கள் பொருட்கள் பேக் செய்யப்பட்டன"
+
+#: orders/models.py:330
+msgid "On the way to you"
+msgstr "உங்களிடம் வந்துகொண்டிருக்கிறது"
+
+#: orders/models.py:331
+msgid "Come and collect it"
+msgstr "வந்து பெற்றுக்கொள்ளுங்கள்"
+
+#: orders/models.py:331
+msgid "Enjoy your groceries!"
+msgstr "உங்கள் பொருட்களை மகிழ்ச்சியாகப் பயன்படுத்துங்கள்!"
+
+#: orders/models.py:332
+msgid "Thanks for shopping with us"
+msgstr "எங்களிடம் வாங்கியதற்கு நன்றி"
+
+#: orders/models.py:212
+msgid "Order placed"
+msgstr "ஆர்டர் பெறப்பட்டது"
+
+#: orders/models.py:213
+msgid "Confirmed"
+msgstr "உறுதிசெய்யப்பட்டது"
+
+#: orders/models.py:214
+msgid "Packed"
+msgstr "பேக் செய்யப்பட்டது"
+
+#: orders/models.py:215
+msgid "Out for delivery"
+msgstr "டெலிவரிக்கு புறப்பட்டது"
+
+#: orders/models.py:216
+msgid "Ready for pickup"
+msgstr "எடுத்துச் செல்லத் தயார்"
+
+#: orders/models.py:217
+msgid "Delivered"
+msgstr "டெலிவரி செய்யப்பட்டது"
+
+#: orders/models.py:218
+msgid "Collected"
+msgstr "பெற்றுக்கொண்டீர்கள்"
+
+#: orders/models.py:219
+msgid "Cancelled"
+msgstr "ரத்து செய்யப்பட்டது"
+
+#: orders/models.py:226
+msgid "Cash on delivery"
+msgstr "பொருள் வந்ததும் பணம் செலுத்துங்கள்"
+
+#: orders/models.py:228
+msgid "Online payment"
+msgstr "ஆன்லைன் பணம்"
+
+#: orders/models.py:231
+msgid "Not paid yet"
+msgstr "இன்னும் பணம் செலுத்தவில்லை"
+
+#: orders/models.py:232
+msgid "Paid"
+msgstr "பணம் செலுத்தப்பட்டது"
+
+#: orders/models.py:233
+msgid "Refunded"
+msgstr "பணம் திருப்பித் தரப்பட்டது"
+
+#: orders/models.py:191
+msgid "Please choose a time after %(time)s."
+msgstr "%(time)s-க்குப் பிறகு ஒரு நேரத்தைத் தேர்ந்தெடுங்கள்."
+
+#: orders/models.py:193
+msgid "Please choose a time between %(start)s and %(end)s."
+msgstr "%(start)s முதல் %(end)s வரை ஒரு நேரத்தைத் தேர்ந்தெடுங்கள்."
+
+#: orders/models.py:197
+msgid "You can choose today or tomorrow only."
+msgstr "இன்று அல்லது நாளை மட்டுமே தேர்வு செய்யலாம்."
+
+#: orders/models.py:198
+msgid "You can order up to %(days)s days ahead."
+msgstr "%(days)s நாட்கள் முன்பு வரை ஆர்டர் செய்யலாம்."
+
+#: orders/models.py:205
+msgid "Please choose another day."
+msgstr "வேறு நாளைத் தேர்ந்தெடுங்கள்."
+
+#: orders/models.py:204
+msgid "The next free time is %(time)s."
+msgstr "அடுத்த காலி நேரம் %(time)s."
+
+#: orders/views.py:99
+msgid "Your cart is cleared."
+msgstr "உங்கள் கூடை காலி செய்யப்பட்டது."
+
+#: orders/views.py:110
+msgid "Your cart is empty."
+msgstr "உங்கள் கூடை காலியாக உள்ளது."
+
+#: orders/views.py:261
+msgid "The bill is ready to download once the shop confirms your order."
+msgstr "கடை உங்கள் ஆர்டரை உறுதி செய்ததும் பில்லைப் பதிவிறக்கலாம்."
+
+#: orders/views.py:274
+msgid "This order is already being prepared and can't be cancelled online. Please call the shop."
+msgstr "இந்த ஆர்டர் ஏற்கனவே தயாராகிக்கொண்டிருக்கிறது, ஆன்லைனில் ரத்து செய்ய முடியாது. கடைக்கு அழையுங்கள்."
+
+#: orders/views.py:292
+msgid "Items added to your cart."
+msgstr "பொருட்கள் உங்கள் கூடையில் சேர்க்கப்பட்டன."
+
+#: orders/views.py:86
+msgid "%(product)s: %(message)s."
+msgstr "%(product)s: %(message)s."
+
+#: orders/views.py:113
+msgid "Online orders are paused right now."
+msgstr "ஆன்லைன் ஆர்டர்கள் இப்போது நிறுத்தப்பட்டுள்ளன."
+
+#: orders/views.py:272
+msgid "Order %(number)s has been cancelled."
+msgstr "ஆர்டர் %(number)s ரத்து செய்யப்பட்டது."
+
+#: orders/views.py:290
+msgid "Not available right now: %(items)s"
+msgstr "இப்போது கிடைக்கவில்லை: %(items)s"
+
+#: orders/views.py:57
+msgid "Only %(count)s available"
+msgstr "%(count)s மட்டுமே உள்ளது"
+
+#: orders/views.py:132
+msgid "Minimum order is %(amount)s. Please add a few more items."
+msgstr "குறைந்தபட்ச ஆர்டர் %(amount)s. இன்னும் சில பொருட்களைச் சேர்க்கவும்."
+
+#: orders/views.py:205
+msgid "%(product)s is now out of stock. Please remove it from your cart."
+msgstr "%(product)s இப்போது ஸ்டாக் இல்லை. அதை உங்கள் கூடையிலிருந்து நீக்குங்கள்."
+
+#: orders/views.py:65
+msgid "Undo"
+msgstr "திரும்பப் பெறு"
+
+#: orders/views.py:208
+msgid "Only %(count)s of %(product)s left. Please update your cart."
+msgstr "%(product)s %(count)s மட்டுமே உள்ளது. உங்கள் கூடையைச் சரிசெய்யுங்கள்."
+
+#: orders/views.py:66
+msgid "Removed %(product)s"
+msgstr "%(product)s நீக்கப்பட்டது"
+
+#: accounts/forms.py:33
+msgid "10-digit mobile number"
+msgstr "10 இலக்க மொபைல் எண்"
+
+#: accounts/forms.py:87
+msgid "That mobile number/email and password don't match. Please try again."
+msgstr "மொபைல் எண்/மின்னஞ்சலும் கடவுச்சொல்லும் பொருந்தவில்லை. மீண்டும் முயலுங்கள்."
+
+#: accounts/forms.py:88
+msgid "This account is disabled. Please contact the shop."
+msgstr "இந்தக் கணக்கு முடக்கப்பட்டுள்ளது. கடையைத் தொடர்பு கொள்ளுங்கள்."
+
+#: accounts/forms.py:153
+msgid "The two password fields didn’t match."
+msgstr "இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை."
+
+#: accounts/forms.py:154
+msgid "Your old password was entered incorrectly. Please enter it again."
+msgstr "தற்போதைய கடவுச்சொல் தவறு. மீண்டும் உள்ளிடுங்கள்."
+
+#: accounts/forms.py:159
+msgid "Old password"
+msgstr "தற்போதைய கடவுச்சொல்"
+
+#: accounts/forms.py:160
+msgid "New password"
+msgstr "புதிய கடவுச்சொல்"
+
+#: accounts/forms.py:161
+msgid "New password confirmation"
+msgstr "கடவுச்சொல்லை உறுதிப்படுத்துங்கள்"
+
+#: accounts/forms.py:29 accounts/models.py:8
+msgid "Enter a valid 10-digit mobile number."
+msgstr "சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடுங்கள்."
+
+#: accounts/forms.py:37 accounts/forms.py:93
+msgid "Full name"
+msgstr "முழுப் பெயர்"
+
+#: accounts/forms.py:39 accounts/forms.py:94
+msgid "Mobile number"
+msgstr "மொபைல் எண்"
+
+#: accounts/forms.py:40 accounts/forms.py:96
+msgid "Email (optional)"
+msgstr "மின்னஞ்சல் (விருப்பம் இருந்தால்)"
+
+#: accounts/forms.py:42
+msgid "Create password"
+msgstr "கடவுச்சொல்லை உருவாக்குங்கள்"
+
+#: accounts/forms.py:44
+msgid "At least 8 characters. Avoid common passwords."
+msgstr "குறைந்தது 8 எழுத்துகள். எளிதில் ஊகிக்கக்கூடிய கடவுச்சொல் வேண்டாம்."
+
+#: accounts/forms.py:45
+msgid "Confirm password"
+msgstr "கடவுச்சொல்லை உறுதிப்படுத்துங்கள்"
+
+#: accounts/forms.py:83 accounts/forms.py:85
+msgid "Mobile number or email"
+msgstr "மொபைல் எண் அல்லது மின்னஞ்சல்"
+
+#: accounts/forms.py:95
+msgid "You sign in with this number."
+msgstr "இந்த எண்ணைக் கொண்டுதான் நீங்கள் உள்நுழைவீர்கள்."
+
+#: accounts/forms.py:99
+msgid "Current password"
+msgstr "தற்போதைய கடவுச்சொல்"
+
+#: accounts/forms.py:101
+msgid "Needed only when you change your mobile number."
+msgstr "மொபைல் எண்ணை மாற்றும்போது மட்டும் தேவை."
+
+#: accounts/forms.py:183
+msgid "Label"
+msgstr "வகை"
+
+#: accounts/forms.py:184
+msgid "Landmark"
+msgstr "அடையாளம்"
+
+#: accounts/forms.py:185
+msgid "City"
+msgstr "ஊர்"
+
+#: accounts/forms.py:186
+msgid "Pincode"
+msgstr "பின்கோடு"
+
+#: accounts/forms.py:187
+msgid "Make this my default address"
+msgstr "இதை என் இயல்பு முகவரியாக்கு"
+
+#: accounts/forms.py:51
+msgid "An account with this mobile number already exists. Please sign in."
+msgstr "இந்த மொபைல் எண்ணில் ஏற்கெனவே கணக்கு உள்ளது. உள்நுழையுங்கள்."
+
+#: accounts/forms.py:57
+msgid "An account with this email already exists."
+msgstr "இந்த மின்னஞ்சலில் ஏற்கெனவே கணக்கு உள்ளது."
+
+#: accounts/forms.py:64
+msgid "The two passwords don't match."
+msgstr "இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை."
+
+#: accounts/forms.py:113
+msgid "Another account already uses this mobile number."
+msgstr "இந்த மொபைல் எண் வேறொரு கணக்கில் ஏற்கெனவே உள்ளது."
+
+#: accounts/forms.py:133
+msgid "Another account already uses this email."
+msgstr "இந்த மின்னஞ்சல் வேறொரு கணக்கில் ஏற்கெனவே உள்ளது."
+
+#: accounts/forms.py:200
+msgid "Sorry, we don't deliver to this pincode yet. You can still choose store pickup."
+msgstr "மன்னிக்கவும், இந்தப் பின்கோடுக்கு இன்னும் டெலிவரி இல்லை. கடையில் நேரில் வாங்கிக்கொள்ளலாம்."
+
+#: accounts/forms.py:125
+msgid "Enter your current password to change your mobile number."
+msgstr "மொபைல் எண்ணை மாற்ற, தற்போதைய கடவுச்சொல்லை உள்ளிடுங்கள்."
+
+#: accounts/forms.py:38
+msgid "Your name"
+msgstr "உங்கள் பெயர்"
+
+#: accounts/forms.py:127
+msgid "That password isn't right."
+msgstr "கடவுச்சொல் தவறு."
+
+#: accounts/forms.py:176
+msgid "e.g. No. 12, Lakshmi Apartments"
+msgstr "எ.கா. எண் 12, லட்சுமி அபார்ட்மென்ட்ஸ்"
+
+#: accounts/forms.py:177
+msgid "e.g. 2nd Cross, Gandhi Nagar"
+msgstr "எ.கா. 2வது குறுக்குத் தெரு, காந்தி நகர்"
+
+#: accounts/forms.py:178
+msgid "e.g. Near the temple (optional)"
+msgstr "எ.கா. கோயில் அருகில் (விருப்பம் இருந்தால்)"
+
+#: accounts/models.py:9
+msgid "Enter a valid 6-digit pincode."
+msgstr "சரியான 6 இலக்க பின்கோடை உள்ளிடுங்கள்."
+
+#: accounts/models.py:43
+msgid "receiver's name"
+msgstr "பெறுபவர் பெயர்"
+
+#: accounts/models.py:44
+msgid "receiver's mobile"
+msgstr "பெறுபவர் மொபைல் எண்"
+
+#: accounts/models.py:45
+msgid "house / flat no., building"
+msgstr "வீட்டு எண், கட்டடம்"
+
+#: accounts/models.py:46
+msgid "street, area"
+msgstr "பகுதி/தெரு"
+
+#: accounts/models.py:37
+msgctxt "address label"
+msgid "Home"
+msgstr "வீடு"
+
+#: accounts/models.py:38
+msgctxt "address label"
+msgid "Work"
+msgstr "அலுவலகம்"
+
+#: accounts/models.py:39
+msgctxt "address label"
+msgid "Other"
+msgstr "மற்றவை"
+
+#: accounts/views.py:135
+msgid "Address removed."
+msgstr "முகவரி நீக்கப்பட்டது."
+
+#: accounts/views.py:54
+msgid "Track, view or cancel orders"
+msgstr "ஆர்டர்களைப் பார்க்க, கண்காணிக்க அல்லது ரத்து செய்ய"
+
+#: accounts/views.py:55
+msgid "Manage delivery addresses"
+msgstr "டெலிவரி முகவரிகளை நிர்வகிக்க"
+
+#: accounts/views.py:56
+msgid "Name, mobile and email"
+msgstr "பெயர், மொபைல் எண், மின்னஞ்சல்"
+
+#: accounts/views.py:57 accounts/views.py:95
+msgid "Change password"
+msgstr "கடவுச்சொல்லை மாற்று"
+
+#: accounts/views.py:57
+msgid "Keep your account safe"
+msgstr "உங்கள் கணக்கைப் பாதுகாப்பாக வைத்திருங்கள்"
+
+#: accounts/views.py:82
+msgid "Save changes"
+msgstr "மாற்றங்களைச் சேமி"
+
+#: accounts/views.py:92
+msgid "Password changed."
+msgstr "கடவுச்சொல் மாற்றப்பட்டது."
+
+#: accounts/views.py:118
+msgid "Address saved."
+msgstr "முகவரி சேமிக்கப்பட்டது."
+
+#: accounts/views.py:38
+msgid "Welcome, %(name)s! Your account is ready."
+msgstr "வணக்கம், %(name)s! உங்கள் கணக்கு தயார்."
+
+#: accounts/views.py:60
+msgid "Call the shop"
+msgstr "கடையை அழையுங்கள்"
+
+#: accounts/views.py:78
+msgid "Profile updated. Use your new number next time you sign in."
+msgstr "சுயவிவரம் புதுப்பிக்கப்பட்டது. அடுத்த முறை புதிய எண்ணைக் கொண்டு உள்நுழையுங்கள்."
+
+#: accounts/views.py:79
+msgid "Profile updated."
+msgstr "சுயவிவரம் புதுப்பிக்கப்பட்டது."
+
+#: config/django_texts.py:9
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "இந்தக் கடவுச்சொல் மிகவும் சிறியது. குறைந்தது %d எழுத்து இருக்க வேண்டும்."
+msgstr[1] "இந்தக் கடவுச்சொல் மிகவும் சிறியது. குறைந்தது %d எழுத்துகள் இருக்க வேண்டும்."
+
+#: config/django_texts.py:11
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "கடவுச்சொல்லில் குறைந்தது %(min_length)d எழுத்து இருக்க வேண்டும்."
+msgstr[1] "கடவுச்சொல்லில் குறைந்தது %(min_length)d எழுத்துகள் இருக்க வேண்டும்."
+
+#: config/django_texts.py:13
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "கடவுச்சொல் உங்கள் %(verbose_name)s போலவே உள்ளது."
+
+#: config/django_texts.py:14
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "கடவுச்சொல் உங்கள் பெயர், மொபைல் எண் அல்லது மின்னஞ்சல் போல இருக்கக்கூடாது."
+
+#: config/django_texts.py:15
+msgid "This password is too common."
+msgstr "இது மிகவும் பொதுவான கடவுச்சொல். வேறு ஒன்றைத் தேர்ந்தெடுங்கள்."
+
+#: config/django_texts.py:16
+msgid "Your password can’t be a commonly used password."
+msgstr "பொதுவாகப் பயன்படுத்தப்படும் கடவுச்சொல்லாக இருக்கக்கூடாது."
+
+#: config/django_texts.py:17
+msgid "This password is entirely numeric."
+msgstr "கடவுச்சொல்லில் எண்கள் மட்டும் இருக்கக்கூடாது."
+
+#: config/django_texts.py:18
+msgid "Your password can’t be entirely numeric."
+msgstr "கடவுச்சொல்லில் எண்கள் மட்டும் இருக்கக்கூடாது."
+
+#: config/django_texts.py:23
+msgid "Monday"
+msgstr "திங்கள்"
+
+#: config/django_texts.py:23
+msgid "Mon"
+msgstr "திங்கள்"
+
+#: config/django_texts.py:24
+msgid "Tuesday"
+msgstr "செவ்வாய்"
+
+#: config/django_texts.py:24
+msgid "Tue"
+msgstr "செவ்வாய்"
+
+#: config/django_texts.py:25
+msgid "Wednesday"
+msgstr "புதன்"
+
+#: config/django_texts.py:25
+msgid "Wed"
+msgstr "புதன்"
+
+#: config/django_texts.py:26
+msgid "Thursday"
+msgstr "வியாழன்"
+
+#: config/django_texts.py:26
+msgid "Thu"
+msgstr "வியாழன்"
+
+#: config/django_texts.py:27
+msgid "Friday"
+msgstr "வெள்ளி"
+
+#: config/django_texts.py:27
+msgid "Fri"
+msgstr "வெள்ளி"
+
+#: config/django_texts.py:28
+msgid "Saturday"
+msgstr "சனி"
+
+#: config/django_texts.py:28
+msgid "Sat"
+msgstr "சனி"
+
+#: config/django_texts.py:29
+msgid "Sunday"
+msgstr "ஞாயிறு"
+
+#: config/django_texts.py:29
+msgid "Sun"
+msgstr "ஞாயிறு"
+
+#: config/django_texts.py:30
+msgid "jan"
+msgstr "ஜன"
+
+#: config/django_texts.py:31
+msgid "feb"
+msgstr "பிப்"
+
+#: config/django_texts.py:32
+msgid "mar"
+msgstr "மார்"
+
+#: config/django_texts.py:33
+msgid "apr"
+msgstr "ஏப்"
+
+#: config/django_texts.py:34
+msgid "may"
+msgstr "மே"
+
+#: config/django_texts.py:35
+msgid "jun"
+msgstr "ஜூன்"
+
+#: config/django_texts.py:36
+msgid "jul"
+msgstr "ஜூலை"
+
+#: config/django_texts.py:37
+msgid "aug"
+msgstr "ஆக"
+
+#: config/django_texts.py:38
+msgid "sep"
+msgstr "செப்"
+
+#: config/django_texts.py:39
+msgid "oct"
+msgstr "அக்"
+
+#: config/django_texts.py:40
+msgid "nov"
+msgstr "நவ"
+
+#: config/django_texts.py:41
+msgid "dec"
+msgstr "டிச"

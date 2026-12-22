@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Access denied" %} · {{ store.name }}{% endblock %}
+{% block content %}
+{% translate "You can't open this page" as title %}
+{% if user.is_authenticated %}
+{% translate "This page belongs to another account, or you don't have permission to see it." as text %}
+{% else %}
+{% translate "Please sign in to see this page. If you are already signed in, it may belong to another account." as text %}
+{% endif %}
+{% include "partials/error_body.html" with code=403 icon="lock" title=title text=text tone="amber" signin=True %}
+{% endblock %}

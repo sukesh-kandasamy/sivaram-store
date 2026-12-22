@@ -1,0 +1,2 @@
+{# The order's one next-step button. c = orders.steps.order_card(order) #}
+{% if c.step and can_change %}<button type="button" class="cm-next" data-step="{{ c.step.to }}" data-ids="{{ c.o.pk }}" data-url="{% url 'admin:orders_order_step' %}"{% if c.step.pay %} data-pay="{{ c.o.total }}" data-number="{{ c.o.number }}"{% endif %}><span class="material-symbols-outlined">{{ c.step.icon }}</span>{{ c.step.label }}</button>{% endif %}

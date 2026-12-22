@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Create account" %} · {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container-app max-w-md pt-8 sm:pt-14">
+  <div class="text-center">
+    <span class="mx-auto block w-fit drop-shadow-[0_8px_16px_rgba(131,54,29,0.25)]">{% include "partials/logo.html" with cls="size-16" uid="auth" %}</span>
+    <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-ink">{% translate "Create your account" %}</h1>
+    <p class="mt-1 text-sm text-stone-500">{% translate "It takes less than a minute." %}</p>
+  </div>
+  <form method="post" class="mt-8 space-y-4" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "partials/field.html" with field=form.full_name %}
+    {% include "partials/field.html" with field=form.phone %}
+    {% include "partials/field.html" with field=form.email %}
+    {% include "partials/field.html" with field=form.password1 %}
+    {% include "partials/field.html" with field=form.password2 %}
+    <button class="btn-primary w-full py-3.5 text-base">{% translate "Create account" %}</button>
+    <p class="text-center text-xs text-stone-500">{% translate "We use your mobile number only for your orders." %}</p>
+  </form>
+  <div class="mt-8 rounded-2xl bg-white p-4 text-center text-sm shadow-card ring-1 ring-black/[0.04]">
+    {% translate "Already have an account?" %} <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="font-semibold text-brand-700 hover:underline">{% translate "Sign in" %}</a>
+  </div>
+</div>
+{% endblock %}

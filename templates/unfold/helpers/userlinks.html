@@ -1,0 +1,40 @@
+{% load i18n static unfold %}
+{# Copy of Unfold's top-bar links, with the order notification bell added (static/js/admin-orders.js fills it in). #}
+
+{% if not is_popup %}
+    <div class="flex flex-row gap-3 items-center ml-auto">
+        {% if environment %}
+            <span class="mf-env">{% include "unfold/helpers/label.html" with text=environment.0 type=environment.1 %}</span>
+        {% endif %}
+
+        {% if perms.orders.view_order %}
+        <span hidden data-cm-csrf="{{ csrf_token }}" data-cm-undo="{% url 'admin:orders_order_undo' %}"></span>
+        <div class="mf-notify" data-mf-notify>
+            <button type="button" class="mf-notify-btn" aria-haspopup="true" aria-expanded="false" aria-controls="mf-notify-panel" title="Notifications">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="mf-notify-count" hidden></span>
+                <span class="sr-only">Notifications</span>
+            </button>
+            <div id="mf-notify-panel" class="mf-notify-panel" role="dialog" aria-label="Notifications" hidden>
+                <div class="mf-notify-head">
+                    <strong>Notifications</strong>
+                    <button type="button" class="mf-notify-link" data-mf-read-all>Mark all as read</button>
+                </div>
+                <button type="button" class="mf-notify-sound" data-mf-sound></button>
+                <ul class="mf-notify-list" data-mf-list>
+                    <li class="mf-notify-empty">Loading…</li>
+                </ul>
+                <a class="mf-notify-foot" href="{% url 'admin:orders_order_changelist' %}">
+                    See all orders<span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        {% action_list %}
+
+        {% if nav_global_side %}
+            {{ nav_global_side }}
+        {% endif %}
+    </div>
+{% endif %}

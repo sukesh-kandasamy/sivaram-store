@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sign in" %} · {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container-app max-w-md pt-8 sm:pt-14">
+  <div class="text-center">
+    <span class="mx-auto block w-fit drop-shadow-[0_8px_16px_rgba(131,54,29,0.25)]">{% include "partials/logo.html" with cls="size-16" uid="auth" %}</span>
+    <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-ink">{% translate "Welcome back" %}</h1>
+    <p class="mt-1 text-sm text-stone-500">{% translate "Sign in to order and track your deliveries." %}</p>
+  </div>
+  <form method="post" class="mt-8 space-y-4" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% if form.non_field_errors %}<div class="rounded-xl bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-100">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+    {% include "partials/field.html" with field=form.username %}
+    {% include "partials/field.html" with field=form.password %}
+    <button class="btn-primary w-full py-3.5 text-base">{% translate "Sign in" %}</button>
+  </form>
+  <p class="mt-4 text-center text-xs text-stone-500">{% if store.phone %}{% blocktranslate trimmed with phone=store.phone %}Forgot your password? Call us on <a class="font-semibold text-brand-700" href="tel:{{ phone }}">{{ phone }}</a> and we'll help.{% endblocktranslate %}{% else %}{% translate "Forgot your password? Please contact the shop and we'll help." %}{% endif %}</p>
+  <div class="mt-8 rounded-2xl bg-white p-4 text-center text-sm shadow-card ring-1 ring-black/[0.04]">
+    {% translate "New here?" %} <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="font-semibold text-brand-700 hover:underline">{% translate "Create an account" %}</a>
+  </div>
+</div>
+{% endblock %}

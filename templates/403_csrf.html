@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Page expired" %} · {{ store.name }}{% endblock %}
+{% block content %}
+{# Shown when a form is sent after its security check expired (old tab, cookies blocked). #}
+{% translate "This page has expired" as title %}
+{% translate "For your safety, the form could not be sent. Please go back, reload the page and try again. Make sure cookies are allowed for this site." as text %}
+{% include "partials/error_body.html" with code=403 icon="history" title=title text=text tone="amber" %}
+{% endblock %}

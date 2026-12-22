@@ -1,0 +1,13 @@
+{% load i18n %}{# Search box with live suggestions. Needs: sid (unique id). Optional: big=True #}
+<form action="{% url 'catalog:products' %}" method="get" role="search" class="relative" data-search autocomplete="off">
+  <label for="{{ sid }}" class="sr-only">{% translate "Search products" %}</label>
+  <div class="flex items-center gap-2.5 rounded-xl border border-line bg-stone-50 px-3.5 transition focus-within:border-brand-500 focus-within:bg-white focus-within:shadow-[0_0_0_4px] focus-within:shadow-brand-100">
+    {% include "partials/icon.html" with name="search" cls="size-5 shrink-0 text-stone-500" sw="2" %}
+    <input id="{{ sid }}" type="search" name="q" value="{{ q|default:'' }}" placeholder="{{ search_hint.placeholder }}"
+           data-lead="{{ search_hint.pattern }}" data-words="{{ search_hint.words }}"
+           role="combobox" aria-expanded="false" aria-controls="{{ sid }}-list" aria-autocomplete="list"
+           class="h-11 w-full min-w-0 bg-transparent text-[15px] text-ink outline-none placeholder:text-stone-500 [&::-webkit-search-cancel-button]:hidden">
+    <button type="button" data-search-clear class="hidden size-7 shrink-0 place-items-center rounded-full text-stone-400 hover:bg-stone-200 hover:text-stone-600" aria-label="{% translate "Clear search" %}">{% include "partials/icon.html" with name="x" cls="size-4" sw="2.2" %}</button>
+  </div>
+  <div id="{{ sid }}-list" data-suggest role="listbox" class="absolute inset-x-0 top-full z-50 mt-2 hidden overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-line"></div>
+</form>

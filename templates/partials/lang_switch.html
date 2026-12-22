@@ -1,0 +1,19 @@
+{# EN | தமிழ் switch. English is the default; the choice is remembered in a cookie. #}
+{% with here=request.get_full_path|urlencode %}
+{# Phone: one tap switches to the other language #}
+<a href="{% if LANGUAGE_CODE == 'ta' %}{% url 'catalog:set_language' 'en' %}{% else %}{% url 'catalog:set_language' 'ta' %}{% endif %}?next={{ here }}"
+   class="flex h-9 shrink-0 items-center rounded-full border border-brand-100 bg-brand-50 px-3 text-[13px] font-bold text-brand-700 transition active:scale-95 md:hidden"
+   lang="{% if LANGUAGE_CODE == 'ta' %}en{% else %}ta{% endif %}"
+   aria-label="{% if LANGUAGE_CODE == 'ta' %}Switch to English{% else %}தமிழில் பார்க்க (Switch to Tamil){% endif %}">
+  {% if LANGUAGE_CODE == 'ta' %}EN{% else %}தமிழ்{% endif %}
+</a>
+{# Desktop: segmented EN | தமிழ் #}
+<div class="hidden shrink-0 items-center rounded-full bg-stone-100 p-1 text-[13px] font-bold md:flex" role="group" aria-label="Language / மொழி">
+  <a href="{% url 'catalog:set_language' 'en' %}?next={{ here }}" lang="en"
+     class="rounded-full px-3 py-1.5 transition {% if LANGUAGE_CODE == 'ta' %}text-stone-500 hover:text-ink{% else %}bg-white text-ink shadow-sm{% endif %}"
+     {% if LANGUAGE_CODE != 'ta' %}aria-current="true"{% endif %}>EN</a>
+  <a href="{% url 'catalog:set_language' 'ta' %}?next={{ here }}" lang="ta"
+     class="rounded-full px-3 py-1.5 transition {% if LANGUAGE_CODE == 'ta' %}bg-white text-ink shadow-sm{% else %}text-stone-500 hover:text-ink{% endif %}"
+     {% if LANGUAGE_CODE == 'ta' %}aria-current="true"{% endif %}>தமிழ்</a>
+</div>
+{% endwith %}

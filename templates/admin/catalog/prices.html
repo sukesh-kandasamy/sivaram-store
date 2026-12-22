@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block title %}Today's prices | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="cm-dash">
+  <div>
+    <h1 class="cm-title">Today's prices</h1>
+    <p class="cm-sub">Type the new prices, then save once. Press Enter to go to the next one. Orders already placed keep their price.</p>
+  </div>
+  {% include "admin/catalog/_chips.html" %}
+
+  <form method="post" action="{{ here }}" class="cm-card" data-prices novalidate>
+    {% csrf_token %}
+    <ul class="cm-lines">
+      {% for r in rows %}
+      <li class="cm-line{% if r.error %} has-error{% endif %}">
+        {% if r.p.image %}<img src="{{ r.p.image.url }}" alt="" loading="lazy">{% else %}<span class="cm-thumb material-symbols-outlined">image</span>{% endif %}
+        <div class="cm-line-name"><b>{{ r.p.name }}</b><small>{{ r.p.unit_label }}{% if r.error %} · <span class="cm-line-err" id="err_{{ r.p.pk }}">{{ r.error }}</span>{% endif %}</small></div>
+        <span class="cm-was">was ₹{{ r.old }}</span>
+        <label class="cm-price"><span>₹</span><input type="text" inputmode="decimal" name="price_{{ r.p.pk }}" value="{{ r.value }}" data-price="{{ r.old }}" aria-label="Price of {{ r.p.name }}, {{ r.p.unit_label }}" autocomplete="off"{% if r.error %} aria-invalid="true" aria-describedby="err_{{ r.p.pk }}"{% endif %}></label>
+        <input type="hidden" name="old_{{ r.p.pk }}" value="{{ r.old }}">
+      </li>
+      {% empty %}
+      <li class="cm-empty"><span class="material-symbols-outlined">inventory_2</span><p>No products in this group.</p></li>
+      {% endfor %}
+    </ul>
+    {% if rows %}
+    <div class="cm-savebar"><span data-prices-n aria-live="polite">Change a price to save</span><button type="submit" class="cm-next"><span class="material-symbols-outlined">save</span>Save prices</button></div>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

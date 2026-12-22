@@ -1,0 +1,13 @@
+{% load panel %}
+<div class="mf-side-user" x-data="{ openUserLinks: false }" x-on:click.outside="openUserLinks = false" x-on:keydown.escape="openUserLinks = false">
+  <div class="mf-side-menu" x-cloak x-show="openUserLinks" x-transition>
+    {% if extra_userlinks %}{{ extra_userlinks }}{% endif %}
+    {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}"><span class="material-symbols-outlined">key</span>Change password</a>{% endif %}
+    <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit" class="is-danger"><span class="material-symbols-outlined">logout</span>Log out</button></form>
+  </div>
+  <button type="button" class="mf-side-me" x-on:click="openUserLinks = !openUserLinks" x-bind:aria-expanded="openUserLinks ? 'true' : 'false'">
+    <i aria-hidden="true">{{ request.user.get_full_name.0|default:request.user.get_username.0|upper }}</i>
+    <span><b>{{ request.user.get_full_name|default:request.user.get_username }}</b><small>{{ request.user|role_name }}{% if environment %} · {{ environment.0 }}{% endif %}</small></span>
+    <span class="material-symbols-outlined">unfold_more</span>
+  </button>
+</div>

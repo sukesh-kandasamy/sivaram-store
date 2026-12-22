@@ -1,0 +1,101 @@
+{% extends "admin/base.html" %}
+{% load i18n humanize %}
+
+{% block title %}Dashboard | {{ site_title|default:_('Django site admin') }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="cm-dash">
+
+  {# Greeting, open / closed switch and quick actions #}
+  <div class="cm-head" data-cm-live="top" data-auto>
+    <div>
+      <p class="cm-eyebrow">{{ today|date:"l, j F Y" }}</p>
+      <h1 class="cm-title">{% now "G" as hour %}{% if hour|add:0 < 12 %}Good morning{% elif hour|add:0 < 17 %}Good afternoon{% else %}Good evening{% endif %}{% if request.user.first_name %}, {{ request.user.first_name }}{% endif %}</h1>
+    </div>
+    <div class="cm-shop{% if not store.accepting_orders %} is-closed{% endif %}">
+      <span class="material-symbols-outlined">{% if store.accepting_orders %}storefront{% else %}door_front{% endif %}</span>
+      <div><b>{% if store.accepting_orders %}Shop is open{% else %}Shop is closed{% endif %}</b><small>{% if store.accepting_orders %}Taking online orders{% else %}Customers can look, but not order{% endif %}</small></div>
+      {% if settings_ok %}<label class="cm-sw"><input type="checkbox" data-shop-open="{% url 'admin:orders_storesettings_open' %}"{% if store.accepting_orders %} checked{% endif %} aria-label="Take online orders"><span></span></label>{% endif %}
+    </div>
+  </div>
+
+  <div class="cm-quick">
+    {% for icon, label, href in quick_links %}
+    <a href="{{ href }}" class="cm-quick-btn"{% if href == "/" %} target="_blank" rel="noopener"{% endif %}><span class="material-symbols-outlined">{{ icon }}</span>{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  {# Numbers #}
+  <div class="cm-kpis" data-cm-live="kpis">
+    {% for k in kpis %}
+    <a href="{{ k.href }}" class="cm-card cm-kpi">
+      <span class="cm-kpi-icon cm-tone-{{ k.tone }}"><span class="material-symbols-outlined">{{ k.icon }}</span></span>
+      <span class="cm-kpi-label">{{ k.label }}</span>
+      <span class="cm-kpi-value">{{ k.value }}</span>
+      <span class="cm-kpi-note cm-trend-{{ k.trend }}">
+        {% if k.trend == "up" %}<span class="material-symbols-outlined">trending_up</span>{% elif k.trend == "down" %}<span class="material-symbols-outlined">trending_down</span>{% elif k.trend == "alert" %}<span class="material-symbols-outlined">priority_high</span>{% endif %}{{ k.note }}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="cm-grid">
+    {% if orders_ok %}
+    {# Orders to act on: same rows and buttons as the Orders page #}
+    <section class="cm-card cm-span-2" data-cm-live="orders">
+      <header class="cm-card-head">
+        <span class="cm-card-icon cm-tone-blue"><span class="material-symbols-outlined">assignment</span></span>
+        <div><h2>Orders to act on</h2><p>{{ open_count }} open order{{ open_count|pluralize }}, earliest first</p></div>
+        <a href="{{ orders_url }}" class="cm-link">View all <span class="material-symbols-outlined">arrow_forward</span></a>
+      </header>
+      {% if open_orders %}
+      <ul class="cm-ords">{% for c in open_orders %}{% include "admin/orders/_row.html" %}{% endfor %}</ul>
+      {% else %}
+      <div class="cm-empty"><span class="material-symbols-outlined">celebration</span><p>No open orders right now. New orders will appear here.</p></div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if stock_ok %}
+    {# Stock alerts #}
+    <section class="cm-card">
+      <header class="cm-card-head">
+        <span class="cm-card-icon cm-tone-red"><span class="material-symbols-outlined">inventory</span></span>
+        <div><h2>Stock alerts</h2><p>{{ stock_count }} product{{ stock_count|pluralize }} at {{ low_stock }} or less</p></div>
+        <a href="{{ stock_url }}" class="cm-link">View <span class="material-symbols-outlined">arrow_forward</span></a>
+      </header>
+      {% if stock_alerts %}
+      <ul class="cm-stock">
+        {% for s in stock_alerts %}
+        <li>
+          <a href="{% url 'admin:catalog_product_stock' %}?q={{ s.p.name|urlencode }}">
+            {% if s.p.image %}<img src="{{ s.p.image.url }}" alt="">{% else %}<span class="cm-thumb material-symbols-outlined">image</span>{% endif %}
+            <span class="cm-stock-name"><span class="cm-strong">{{ s.p.name }}</span><span class="cm-muted">{{ s.p.category.name }}</span></span>
+            <span class="cm-pill {% if s.out %}cm-tone-red{% else %}cm-tone-amber{% endif %}">{% if s.out %}Out of stock{% else %}{{ s.p.stock|floatformat:"-2" }} left{% endif %}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="cm-empty"><span class="material-symbols-outlined">verified</span><p>All products are well stocked.</p></div>
+      {% endif %}
+    </section>
+
+    {% endif %}
+
+    {% if sales_chart %}
+    {# Sales chart #}
+    <section class="cm-card cm-span-3">
+      <header class="cm-card-head">
+        <span class="cm-card-icon cm-tone-green"><span class="material-symbols-outlined">bar_chart</span></span>
+        <div><h2>Sales, last 7 days</h2><p>Cancelled orders not counted</p></div>
+        <span class="cm-chip">Week total <strong>{{ week_total }}</strong></span>
+        <a href="{% url 'admin:orders_order_sales' %}" class="cm-link">Report <span class="material-symbols-outlined">arrow_forward</span></a>
+      </header>
+      <div class="cm-chart">{% include "unfold/components/chart/bar.html" with data=sales_chart height=260 %}</div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

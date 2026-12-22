@@ -1,0 +1,11 @@
+{% load unfold panel %}
+{# Left side of the top bar: menu button and breadcrumbs (orders/templatetags/panel.py). #}
+<div class="flex flex-row grow items-center min-w-0 me-3">
+  {% if is_nav_sidebar_enabled and not is_popup %}
+  <button type="button" class="mf-menu-btn" x-on:click="sidebarToggle()" x-bind:aria-expanded="sidebarOpen ? 'true' : 'false'" aria-controls="nav-sidebar" aria-label="Menu" title="Menu"><span class="material-symbols-outlined" x-text="sidebarOpen ? 'menu_open' : 'menu'">menu</span></button>
+  {% endif %}
+  {% crumbs %}
+  {% if cl and cl.full_result_count != cl.result_count and cl.paginator|class_name != "InfinitePaginator" %}
+  <span class="mf-crumbs-count">{{ cl.result_count }} found · <a href="?">Show all</a></span>
+  {% endif %}
+</div>

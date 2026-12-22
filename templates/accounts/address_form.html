@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if address %}{% translate "Edit address" %}{% else %}{% translate "New address" %}{% endif %} · {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container-app max-w-md pt-5 sm:pt-8">
+  {% url 'accounts:addresses' as list_url %}
+  {% if address %}{% translate "Edit address" as page_title %}{% else %}{% translate "New address" as page_title %}{% endif %}
+  {% include "partials/page_header.html" with title=page_title back=next|default:list_url %}
+  <form method="post" class="mt-6 space-y-4" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "partials/field.html" with field=form.label %}
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {% include "partials/field.html" with field=form.full_name %}
+      {% include "partials/field.html" with field=form.phone %}
+    </div>
+    {% include "partials/field.html" with field=form.house %}
+    {% include "partials/field.html" with field=form.street %}
+    {% include "partials/field.html" with field=form.landmark %}
+    <div class="grid grid-cols-2 gap-4">
+      {% include "partials/field.html" with field=form.city %}
+      {% include "partials/field.html" with field=form.pincode %}
+    </div>
+    {% include "partials/field.html" with field=form.is_default %}
+    <button class="btn-primary w-full py-3.5 text-base">{% translate "Save address" %}</button>
+  </form>
+</div>
+{% endblock %}

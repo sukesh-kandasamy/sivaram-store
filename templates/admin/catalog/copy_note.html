@@ -1,0 +1,6 @@
+{% if copy_of %}
+<p class="cm-note" style="margin-bottom:16px"><span class="material-symbols-outlined">content_copy</span><span>Copied from <b>{{ copy_of.name }} ({{ copy_of.unit_label }})</b>. Change what is different, add the stock and press Save. {% if copy_of.image %}It uses the same photo unless you choose another. {% endif %}It stays hidden until you turn on “Show on website”.</span></p>
+{% endif %}
+{% if size_of %}
+<p class="cm-note" style="margin-bottom:16px"><span class="material-symbols-outlined">library_add</span><span>New size of <b>{{ size_of.name }}</b>. Type the size, price and stock, then press Save. Customers see one card and choose the size.{% if size_of.image %} It uses the same photo unless you choose another.{% endif %}</span></p>
+{% endif %}

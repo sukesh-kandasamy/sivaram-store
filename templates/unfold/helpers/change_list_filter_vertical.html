@@ -1,0 +1,20 @@
+{% load i18n admin_list unfold unfold_list %}
+{# Unfold's filter panel, with a slide from the right and a shade. Styles: "Filter panel" in static/css/admin.css #}
+{% with vertical_filters=cl|unfold_vertical_filters %}
+{% if cl.has_filters and vertical_filters|length > 0 %}
+<div id="changelist-filter" class="mf-filter" x-cloak x-show="filterOpen" role="dialog" aria-label="Filters"
+     x-transition:enter="mf-filter-move" x-transition:enter-start="mf-filter-off" x-transition:leave="mf-filter-move mf-filter-leave" x-transition:leave-end="mf-filter-off">
+  <div id="changelist-filter-close" class="mf-filter-shade" x-on:click="filterOpen = false"></div>
+  <div class="mf-filter-panel">
+    <div class="mf-filter-head"><h2>Filters</h2><button type="button" class="mf-filter-x" x-on:click="filterOpen = false" aria-label="Close filters"><span class="material-symbols-outlined">close</span></button></div>
+    <{% if cl.model_admin.list_filter_submit %}form id="filter-form" method="get"{% else %}div{% endif %} class="mf-filter-body" x-trap.noautofocus.noscroll="filterModalOpen">
+      {% if cl.model_admin.list_filter_submit %}{% preserve_filters "vertical" %}{% endif %}
+      <div class="mf-filter-list scrollbar-default">
+        {% for spec in vertical_filters %}<div class="mf-filter-item" style="--i:{{ forloop.counter0 }}">{% unfold_admin_list_filter cl spec %}</div>{% endfor %}
+      </div>
+      {% include "unfold/helpers/change_list_filter_actions.html" %}
+    </{% if cl.model_admin.list_filter_submit %}form{% else %}div{% endif %}>
+  </div>
+</div>
+{% endif %}
+{% endwith %}

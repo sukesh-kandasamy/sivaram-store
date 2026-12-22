@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "My orders" %} · {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container-app max-w-2xl pt-5 sm:pt-8">
+  {% url 'accounts:home' as back_url %}{% translate "My orders" as page_title %}{% include "partials/page_header.html" with title=page_title back=back_url %}
+  <div class="mt-5 space-y-2.5">
+    {% for order in orders %}{% include "orders/_order_row.html" %}
+    {% empty %}
+    <div class="mx-auto mt-10 max-w-sm text-center">
+      <span class="mx-auto grid size-20 place-items-center rounded-3xl bg-white text-brand-600 shadow-card ring-1 ring-black/[0.04]">{% include "partials/icon.html" with name="receipt" cls="size-9" %}</span>
+      <h2 class="mt-5 text-lg font-bold text-ink">{% translate "No orders yet" %}</h2>
+      <p class="mt-1 text-sm text-stone-500">{% translate "Your orders will show up here." %}</p>
+      <a href="{% url 'catalog:home' %}" class="btn-primary mt-6 px-8 py-3">{% translate "Start shopping" %}</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

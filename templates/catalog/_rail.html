@@ -1,0 +1,23 @@
+{% load i18n %}{# Horizontal product row. Needs: rail_id, items, title. Optional: subtitle, icon, thumb (image), link, link_label, count #}
+<section class="mt-10" aria-labelledby="{{ rail_id }}-title">
+  <div class="flex items-end justify-between gap-3">
+    <div class="flex min-w-0 items-center gap-3">
+      {% if thumb %}<img src="{{ thumb.url }}" alt="" loading="lazy" class="size-10 shrink-0 rounded-xl object-cover ring-1 ring-line">
+      {% elif icon %}<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-brand-600 ring-1 ring-line">{% include "partials/icon.html" with name=icon cls="size-5" sw="2" %}</span>{% endif %}
+      <div class="min-w-0">
+        <h2 id="{{ rail_id }}-title" class="section-title line-clamp-2">{{ title }}</h2>
+        {% if subtitle %}<p class="truncate text-[13px] text-muted">{{ subtitle }}</p>{% elif count %}<p class="text-[13px] text-muted">{% blocktranslate trimmed count n=count %}{{ n }} item{% plural %}{{ n }} items{% endblocktranslate %}</p>{% endif %}
+      </div>
+    </div>
+    <div class="flex shrink-0 items-center gap-2">
+      {% translate "See all" as see_all %}{% if link %}<a href="{{ link }}" class="link-more flex items-center gap-0.5">{{ link_label|default:see_all }}{% include "partials/icon.html" with name="chevron-right" cls="size-4" sw="2.4" %}</a>{% endif %}
+      <button type="button" data-rail="{{ rail_id }}" data-dir="prev" class="hidden size-9 place-items-center rounded-full bg-white text-stone-600 ring-1 ring-line transition hover:text-ink hover:shadow-card md:grid" aria-label="{% translate "Scroll left" %}">{% include "partials/icon.html" with name="chevron-left" cls="size-4" sw="2.4" %}</button>
+      <button type="button" data-rail="{{ rail_id }}" data-dir="next" class="hidden size-9 place-items-center rounded-full bg-white text-stone-600 ring-1 ring-line transition hover:text-ink hover:shadow-card md:grid" aria-label="{% translate "Scroll right" %}">{% include "partials/icon.html" with name="chevron-right" cls="size-4" sw="2.4" %}</button>
+    </div>
+  </div>
+  <div id="{{ rail_id }}" class="rail -mx-4 mt-4 px-4 sm:-mx-6 sm:px-6">
+    {% for p in items %}
+      <div class="w-[42%] shrink-0 snap-start sm:w-[30%] md:w-[22%] lg:w-[16.5%]">{% include "catalog/_product_card.html" %}</div>
+    {% endfor %}
+  </div>
+</section>

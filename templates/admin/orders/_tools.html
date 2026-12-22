@@ -1,0 +1,8 @@
+{# Small buttons: call, WhatsApp, map, bill, label. c = orders.steps.order_card(order) #}
+<div class="cm-tools">
+  <a href="tel:{{ c.o.customer_phone }}" title="Call {{ c.o.customer_phone }}"><span class="material-symbols-outlined">call</span>Call</a>
+  <a href="{{ c.whatsapp }}" target="_blank" rel="noopener noreferrer" title="Open WhatsApp with a message ready to send"><span class="material-symbols-outlined">chat</span>WhatsApp</a>
+  {% if c.map %}<a href="{{ c.map }}" target="_blank" rel="noopener noreferrer" title="Open the address in Google Maps"><span class="material-symbols-outlined">location_on</span>Map</a>{% endif %}
+  {% if c.can_bill %}<a href="{% url 'admin:orders_order_bill' c.o.pk %}" title="Download the bill (PDF)"><span class="material-symbols-outlined">receipt_long</span>Bill</a>{% endif %}
+  {% if c.can_label %}<a href="{% url 'admin:orders_order_label' c.o.pk %}" title="Download the bag label (PDF)"><span class="material-symbols-outlined">label</span>Label</a>{% endif %}
+</div>

@@ -1,0 +1,67 @@
+{% load humanize %}
+{% if original %}{% with o=original %}
+<div class="cm-order" data-cm-reload>
+  <div class="cm-card cm-order-main">
+    <div class="cm-order-top">
+      <div>
+        <p class="cm-eyebrow">Order #{{ o.number }}</p>
+        <p class="cm-order-total">₹{{ o.total|floatformat:"-2"|intcomma }}</p>
+        <p class="cm-muted">{{ o.item_count }} item{{ o.item_count|pluralize }} · placed {{ o.created_at|date:"j M, g:i A" }}</p>
+      </div>
+      <span class="cm-pill cm-big cm-tone-{% if o.status == 'cancelled' %}red{% elif o.status == 'placed' %}amber{% elif o.status == 'delivered' or o.status == 'collected' %}green{% else %}blue{% endif %}">
+        <span class="material-symbols-outlined">{% if o.status == 'cancelled' %}cancel{% elif o.status == 'placed' %}fiber_new{% elif o.status == 'delivered' or o.status == 'collected' %}task_alt{% elif o.fulfilment == 'pickup' %}storefront{% else %}local_shipping{% endif %}</span>{{ o.get_status_display }}
+      </span>
+    </div>
+
+    {% if o.status != "cancelled" %}
+    <ol class="cm-steps">
+      {% for st in o.steps %}
+      <li class="cm-step cm-step-{{ st.state }}"><span class="cm-dot">{% if st.state == "done" %}<span class="material-symbols-outlined">check</span>{% endif %}</span>{{ st.label }}{% if st.at %}<span class="cm-step-time">{{ st.at|date:"j M, g:i A" }}</span>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+
+    <div class="cm-info">
+      <div>
+        <span class="cm-info-icon"><span class="material-symbols-outlined">person</span></span>
+        <div><p class="cm-label">Customer</p><p class="cm-strong">{{ o.customer_name }}</p>
+          <a class="cm-link" href="tel:{{ o.customer_phone }}"><span class="material-symbols-outlined">call</span>{{ o.customer_phone }}</a></div>
+      </div>
+      <div>
+        <span class="cm-info-icon"><span class="material-symbols-outlined">{% if o.fulfilment == 'pickup' %}storefront{% else %}location_on{% endif %}</span></span>
+        <div><p class="cm-label">{{ o.get_fulfilment_display }}</p>
+          <p class="cm-strong">{{ o.scheduled_for|date:"D j M" }}, {{ o.scheduled_for|time:"g:i A" }}</p>
+          <p class="cm-muted cm-wrap">{% if o.fulfilment == 'pickup' %}Customer collects from the shop{% else %}{{ o.address }}{% endif %}</p></div>
+      </div>
+      <div>
+        <span class="cm-info-icon"><span class="material-symbols-outlined">payments</span></span>
+        <div><p class="cm-label">Payment</p><p class="cm-strong">{{ o.get_payment_method_display }}</p>
+          <p class="cm-muted">{{ o.get_payment_status_display }}{% if o.paid_by %} · {{ o.get_paid_by_display }}{% endif %}</p></div>
+      </div>
+    </div>
+    {% if o.notes %}<p class="cm-note"><span class="material-symbols-outlined">sticky_note_2</span>{{ o.notes }}</p>{% endif %}
+
+    <div class="cm-act">
+      {% include "admin/orders/_next.html" %}
+      {% if c.unpaid and can_change %}{% if not c.step.pay %}<button type="button" class="cm-quick-btn" data-step="paid" data-ids="{{ o.pk }}" data-pay="{{ o.total }}" data-number="{{ o.number }}" data-url="{% url 'admin:orders_order_step' %}"><span class="material-symbols-outlined">payments</span>Mark paid</button>{% endif %}{% endif %}
+      {% if c.can_cancel and can_change %}<button type="button" class="cm-quick-btn cm-quick-danger" data-step="cancelled" data-ids="{{ o.pk }}" data-url="{% url 'admin:orders_order_step' %}"><span class="material-symbols-outlined">cancel</span>Cancel order</button>{% endif %}
+    </div>
+    {% include "admin/orders/_tools.html" %}
+    <p class="cm-print">{% if has_gst_bill %}Bill number {{ has_gst_bill.number }}{% elif o.status == "placed" %}The bill and bag label appear here once you confirm the order.{% elif not gst_ready and perms.orders.change_storesettings %}<a class="cm-link" href="{% url 'admin:orders_storesettings_changelist' %}">Add your GST number for GST bills</a>{% endif %}</p>
+  </div>
+
+  <div class="cm-card cm-order-items">
+    <header class="cm-card-head"><span class="cm-card-icon cm-tone-green"><span class="material-symbols-outlined">shopping_basket</span></span><div><h2>Items to pack</h2><p>Tick off as you pack</p></div></header>
+    <ul class="cm-items">
+      {% for it in o.items.all %}
+      <li><label><input type="checkbox" class="cm-check"><span class="cm-qty">{{ it.quantity }}×</span><span class="cm-item-name">{{ it.name }}<span class="cm-muted">{{ it.unit_label }} · ₹{{ it.price|floatformat:"-2" }}</span></span><span class="cm-amount">₹{{ it.line_total|floatformat:"-2"|intcomma }}</span></label></li>
+      {% endfor %}
+    </ul>
+    <dl class="cm-bill">
+      <div><dt>Item total</dt><dd>₹{{ o.subtotal|floatformat:"-2"|intcomma }}</dd></div>
+      <div><dt>Delivery fee</dt><dd>{% if o.delivery_fee %}₹{{ o.delivery_fee|floatformat:"-2" }}{% else %}Free{% endif %}</dd></div>
+      <div class="cm-bill-total"><dt>Total</dt><dd>₹{{ o.total|floatformat:"-2"|intcomma }}</dd></div>
+    </dl>
+  </div>
+</div>
+{% endwith %}{% endif %}

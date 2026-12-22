@@ -1,0 +1,64 @@
+{% load shop i18n %}{# Renders one form field. Usage: {% include "partials/field.html" with field=form.phone %} (optional icon="...") #}
+<div class="{{ wrap|default:'' }}">
+  {% if field.field.widget.input_type == "checkbox" %}
+    <label class="flex cursor-pointer items-center gap-3 text-sm text-stone-700">
+      {{ field }}<span>{{ field.label }}</span>
+    </label>
+  {% elif field.field.widget.input_type == "radio" %}
+    <span class="field-label">{{ field.label }}</span>
+    <div class="flex flex-wrap gap-2">
+      {% for radio in field %}
+      <label class="pill cursor-pointer has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:checked]:ring-brand-600">
+        {{ radio.tag }}<span>{{ radio.choice_label }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% with rules=field.name|is_in:"new_password1,password1"|yesno:"1," confirm=field.name|is_in:"new_password2,password2"|yesno:"1," %}
+    {% if rules %}
+    <div class="flex items-center justify-between gap-2">
+      <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}</label>
+      <button type="button" data-pw-info aria-controls="{{ field.id_for_label }}-rules" aria-expanded="false"
+              class="-mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-brand-700 transition hover:bg-brand-50">
+        {% include "partials/icon.html" with name="info" cls="size-4" sw="2" %}{% translate "Password rules" %}
+      </button>
+    </div>
+    {% else %}
+    <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}</label>
+    {% endif %}
+    {% with ic=icon|default:field|field_icon %}
+    <div class="relative {% if ic %}[&>input]:pl-11{% endif %} {% if field.field.widget.input_type == 'password' %}[&>input]:pr-12{% endif %}">
+      {% if ic %}<span class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-stone-400">{% include "partials/icon.html" with name=ic cls="size-5" %}</span>{% endif %}
+      {{ field }}
+      {% if field.field.widget.input_type == "password" %}
+      <button type="button" data-toggle-password class="absolute top-1/2 right-2 grid size-9 -translate-y-1/2 place-items-center rounded-lg text-stone-400 hover:bg-stone-100 hover:text-stone-600" aria-label="{% translate "Show password" %}">
+        {% include "partials/icon.html" with name="eye" cls="size-5" %}
+      </button>
+      {% endif %}
+    </div>
+    {% endwith %}
+    {% if rules %}
+    {# Strength bar + rules: shown when the info button is pressed or the password breaks a rule #}
+    <div data-pw-meter class="mt-2 hidden items-center gap-2" aria-hidden="true">
+      <span class="flex flex-1 gap-1">{% for i in "1234" %}<span class="h-1 flex-1 rounded-full bg-stone-200 transition-colors"></span>{% endfor %}</span>
+      <span data-pw-meter-label class="w-14 text-right text-[11px] font-bold"></span>
+    </div>
+    <div id="{{ field.id_for_label }}-rules" data-pw-rules hidden role="status" aria-live="polite"
+         class="mt-2 rounded-xl bg-white p-3 text-[13px] ring-1 ring-line">
+      <p data-pw-title class="mb-2 flex items-center gap-1.5 text-xs font-bold text-stone-500">{% include "partials/icon.html" with name="shield" cls="size-4" %}{% translate "Your password must:" %}</p>
+      <ul class="space-y-1.5">
+        {% password_rules as password_rules %}{% for key, text in password_rules %}
+        <li data-rule="{{ key }}" class="flex items-center gap-2 text-stone-600">
+          <span class="grid size-[18px] shrink-0 place-items-center rounded-full bg-stone-100 text-stone-400" data-rule-icon>•</span>{{ text }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% elif confirm %}
+    <p data-pw-match class="mt-1.5 hidden text-xs font-semibold"></p>
+    {% endif %}
+    {% endwith %}
+  {% endif %}
+  {% if field.help_text and not field.errors and not field.name|is_in:"new_password1,password1,new_password2,password2" %}<p class="mt-1.5 text-xs text-stone-500">{{ field.help_text }}</p>{% endif %}
+  {% for e in field.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+</div>

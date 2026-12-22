@@ -1,0 +1,437 @@
+# The maligai kadai product list, loaded by:  python manage.py seed_catalog
+#
+# PRICES ARE ESTIMATES. Check every price, GST % and HSN code before real customers order.
+#
+# == Category | Tamil name | short text | short text in Tamil | GST % | HSN | shape of the drawn pack
+# Name | Tamil name | sizes, each "size price" or "size price/MRP", the main size first | photo or - | extras (gst=, hsn=, shape=, star)
+# The photo is a file in catalog/sample_images. With "-" the product gets its drawn pack from catalog/pack_images
+# (make new ones with: python manage.py draw_packs).
+
+== Vegetables | காய்கறிகள் | Fresh vegetables, sourced daily | தினமும் வாங்கிய புதிய காய்கறிகள் | 0 | 0709 | bag
+Tomato | தக்காளி | 1 kg 50, 500 g 26 | tomato | hsn=0702 star
+Onion | வெங்காயம் | 1 kg 45, 500 g 24, 5 kg 215 | onion | hsn=0703 star
+Small Onion (Sambar Onion) | சின்ன வெங்காயம் | 500 g 40, 250 g 22, 1 kg 78 | small-onion | hsn=0703 star
+Potato | உருளைக்கிழங்கு | 1 kg 40, 500 g 22 | potato | hsn=0701
+Carrot | கேரட் | 500 g 35, 250 g 18 | carrot | hsn=0706
+Beans | பீன்ஸ் | 500 g 40, 250 g 22 | beans | hsn=0708
+Brinjal | கத்தரிக்காய் | 500 g 30, 250 g 16 | brinjal
+Ladies Finger | வெண்டைக்காய் | 500 g 28, 250 g 15 | ladies-finger
+Drumstick | முருங்கைக்காய் | 3 pc 20 | drumstick
+Cabbage | முட்டைக்கோஸ் | 1 pc 35 | cabbage | hsn=0704
+Cauliflower | காலிஃபிளவர் | 1 pc 40 | cauliflower | hsn=0704
+Beetroot | பீட்ரூட் | 500 g 25 | beetroot | hsn=0706
+Radish | முள்ளங்கி | 500 g 22 | radish | hsn=0706
+Bitter Gourd | பாகற்காய் | 250 g 18 | bitter-gourd
+Snake Gourd | புடலங்காய் | 500 g 22 | snake-gourd
+Ridge Gourd | பீர்க்கங்காய் | 500 g 28 | ridge-gourd
+Bottle Gourd | சுரைக்காய் | 1 pc 30 | bottle-gourd
+Ash Gourd | வெள்ளைப் பூசணி | 1 kg 28 | ash-gourd
+Pumpkin | பரங்கிக்காய் | 500 g 18 | pumpkin
+Cucumber | வெள்ளரிக்காய் | 500 g 22 | cucumber | hsn=0707
+Cluster Beans | கொத்தவரங்காய் | 250 g 18 | cluster-beans | hsn=0708
+Broad Beans (Avarakkai) | அவரைக்காய் | 250 g 22 | broad-beans | hsn=0708
+Capsicum | குடைமிளகாய் | 250 g 25 | capsicum
+Raw Banana | வாழைக்காய் | 2 pc 16 | raw-banana | hsn=0803
+Raw Mango | மாங்காய் | 500 g 40 | raw-mango | hsn=0804
+Green Chilli | பச்சை மிளகாய் | 100 g 10, 250 g 22 | green-chilli
+Ginger | இஞ்சி | 100 g 14, 250 g 32 | ginger | hsn=0910
+Garlic | பூண்டு | 250 g 60, 100 g 26, 500 g 115 | garlic | hsn=0703
+Lemon | எலுமிச்சை | 5 pc 25 | lemon | hsn=0805
+Coconut | தேங்காய் | 1 pc 38 | coconut | hsn=0801 star
+Tapioca (Maravalli Kizhangu) | மரவள்ளிக்கிழங்கு | 1 kg 40 | tapioca | hsn=0714
+Colocasia (Seppankizhangu) | சேப்பங்கிழங்கு | 500 g 35 | colocasia | hsn=0714
+Elephant Yam (Senai Kizhangu) | சேனைக்கிழங்கு | 500 g 35 | elephant-yam | hsn=0714
+Coriander Leaves | கொத்தமல்லி இலை | 1 bundle 10 | coriander-leaves
+Curry Leaves | கறிவேப்பிலை | 1 bundle 5 | curry-leaves
+Mint Leaves | புதினா | 1 bundle 10 | mint-leaves
+Spinach (Arai Keerai) | அரைக்கீரை | 1 bundle 15 | keerai
+Drumstick Leaves | முருங்கைக்கீரை | 1 bundle 15 | drumstick-leaves
+
+== Fruits | பழங்கள் | Seasonal fresh fruits | பருவகால புதிய பழங்கள் | 0 | 0810 | bag
+Banana (Robusta) | வாழைப்பழம் (ரொபஸ்டா) | 1 dozen 60 | banana-robusta | hsn=0803 star
+Banana (Poovan) | பூவன் வாழைப்பழம் | 1 dozen 55 | banana-poovan | hsn=0803
+Banana (Nendran) | நேந்திரம் பழம் | 1 kg 75 | banana-nendran | hsn=0803
+Apple (Shimla) | ஆப்பிள் (சிம்லா) | 1 kg 180, 500 g 95 | apple-shimla | hsn=0808
+Orange | ஆரஞ்சு | 1 kg 90, 500 g 48 | orange | hsn=0805
+Sweet Lime (Sathukudi) | சாத்துக்குடி | 1 kg 80 | sweet-lime | hsn=0805
+Pomegranate | மாதுளை | 1 kg 200, 500 g 105 | pomegranate
+Papaya | பப்பாளி | 1 pc 50 | papaya | hsn=0807
+Watermelon | தர்பூசணி | 1 pc 80 | watermelon | hsn=0807
+Guava | கொய்யா | 500 g 40 | guava | hsn=0804
+Grapes (Panneer) | பன்னீர் திராட்சை | 500 g 50 | grapes | hsn=0806
+Pineapple | அன்னாசிப்பழம் | 1 pc 60 | pineapple | hsn=0804
+Sapota | சப்போட்டா | 500 g 40 | sapota
+
+== Rice & Grains | அரிசி & தானியங்கள் | Ponni, idli rice, basmati, aval and more | பொன்னி, இட்லி அரிசி, பாஸ்மதி, அவல் மற்றும் பல | 5 | 1006 | sack
+Ponni Raw Rice | பொன்னி பச்சரிசி | 5 kg 325/350, 1 kg 68, 10 kg 640/690, 25 kg 1550/1680 | ponni-raw-rice | star
+Ponni Boiled Rice | பொன்னி புழுங்கல் அரிசி | 5 kg 310/340, 1 kg 65, 10 kg 610/660, 25 kg 1480/1600 | ponni-boiled-rice | star
+Sona Masoori Rice | சோனா மசூரி அரிசி | 5 kg 330/360, 1 kg 70, 10 kg 650/700, 25 kg 1580/1700 | sona-masoori-rice
+Idli Rice | இட்லி அரிசி | 1 kg 55, 5 kg 265/280, 10 kg 520/550 | idli-rice
+Raw Rice (Maavu Arisi) | மாவு பச்சரிசி | 1 kg 52, 5 kg 250 | maavu-rice
+Seeraga Samba Rice | சீரக சம்பா அரிசி | 1 kg 140/150, 5 kg 680/725 | seeraga-samba-rice | star
+Basmati Rice | பாஸ்மதி அரிசி | 1 kg 120/140, 500 g 64, 5 kg 580/650 | basmati-rice
+India Gate Basmati Rice Super | இந்தியா கேட் பாஸ்மதி அரிசி சூப்பர் | 1 kg 175/195, 5 kg 850/950 | -
+Mappillai Samba Rice | மாப்பிள்ளை சம்பா அரிசி | 1 kg 110 | red-rice
+Karuppu Kavuni Rice | கருப்பு கவுனி அரிசி | 500 g 110, 1 kg 210 | black-rice
+Aval (Thick Poha) | கெட்டி அவல் | 500 g 38, 1 kg 72 | aval | hsn=1904
+Red Aval | சிவப்பு அவல் | 500 g 48 | red-aval | hsn=1904
+Pori (Puffed Rice) | பொரி | 200 g 20 | pori | hsn=1904
+Wheat | கோதுமை | 1 kg 45, 5 kg 215 | wheat | hsn=1001
+Barley | பார்லி | 200 g 30 | barley | hsn=1104
+
+== Millets | சிறுதானியங்கள் | Ragi, kambu, thinai, samai and more | ராகி, கம்பு, தினை, சாமை மற்றும் பல | 5 | 1008 | bag
+Ragi (Whole) | கேழ்வரகு | 1 kg 55, 500 g 30 | ragi
+Kambu (Pearl Millet) | கம்பு | 500 g 32, 1 kg 60 | kambu
+Cholam (Sorghum) | சோளம் | 500 g 38, 1 kg 72 | cholam
+Thinai (Foxtail Millet) | தினை | 500 g 55, 1 kg 105 | thinai
+Samai (Little Millet) | சாமை | 500 g 60, 1 kg 115 | samai
+Varagu (Kodo Millet) | வரகு | 500 g 58, 1 kg 110 | varagu
+Kuthiraivali (Barnyard Millet) | குதிரைவாலி | 500 g 62, 1 kg 120 | kuthiraivali
+
+== Dal & Pulses | பருப்பு வகைகள் | Toor dal, urad dal, moong dal, sundal and more | துவரம் பருப்பு, உளுந்து, பாசிப் பருப்பு, சுண்டல் மற்றும் பல | 5 | 0713 | bag
+Toor Dal | துவரம் பருப்பு | 1 kg 165/180, 500 g 85, 250 g 44 | toor-dal | star
+Urad Dal (Whole White) | முழு உளுந்து | 1 kg 150/165, 500 g 78, 250 g 40 | urad-dal | star
+Urad Dal (Split White) | உடைத்த உளுத்தம் பருப்பு | 500 g 74, 250 g 38 | urad-dal-split
+Black Urad Dal | கருப்பு உளுந்து | 500 g 72, 1 kg 140 | black-urad
+Moong Dal | பாசிப் பருப்பு | 500 g 70, 1 kg 135, 250 g 36 | moong-dal
+Green Gram | பச்சைப் பயறு | 500 g 68, 1 kg 130 | green-gram
+Chana Dal | கடலைப் பருப்பு | 500 g 50, 1 kg 95, 250 g 27 | chana-dal
+Fried Gram (Pottukadalai) | பொட்டுக்கடலை | 250 g 32, 500 g 60 | fried-gram
+Bengal Gram (Chana) | கொண்டைக்கடலை | 1 kg 95, 500 g 50 | bengal-gram-chana
+White Chana (Kabuli) | வெள்ளைக் கொண்டைக்கடலை | 500 g 75, 1 kg 145 | white-chana
+Masoor Dal | மைசூர் பருப்பு | 500 g 55, 1 kg 105 | masoor-dal
+Horse Gram (Kollu) | கொள்ளு | 500 g 45, 1 kg 85 | horse-gram
+Karamani (Cowpea) | காராமணி | 500 g 55 | karamani
+Mochai (Field Beans) | மொச்சை | 500 g 80 | mochai
+Dried Green Peas | காய்ந்த பச்சைப் பட்டாணி | 500 g 60 | dried-peas
+Rajma | ராஜ்மா | 500 g 80 | rajma
+Soya Chunks | சோயா உருண்டை | 200 g 45 | soya-chunks | hsn=2106
+Groundnut (Raw) | நிலக்கடலை | 500 g 75, 1 kg 145, 250 g 39 | groundnut | hsn=1202
+
+== Flour & Rava | மாவு & ரவை | Atta, maida, besan, ragi flour and rava | கோதுமை மாவு, மைதா, கடலை மாவு, ராகி மாவு மற்றும் ரவை | 5 | 1101 | bag
+Aashirvaad Whole Wheat Atta | ஆசீர்வாத் கோதுமை மாவு | 1 kg 62/66, 5 kg 285/305, 10 kg 550/590 | - | star
+Wheat Flour | கோதுமை மாவு | 1 kg 50, 500 g 27 | wheat-flour
+Maida | மைதா மாவு | 500 g 25, 1 kg 48 | maida
+Rice Flour | அரிசி மாவு | 500 g 30, 1 kg 56 | rice-flour | hsn=1102
+Besan (Gram Flour) | கடலை மாவு | 500 g 58, 250 g 30 | besan | hsn=1106
+Ragi Flour | ராகி மாவு | 500 g 36, 1 kg 68 | ragi-flour | hsn=1102
+Kambu Flour | கம்பு மாவு | 500 g 40 | kambu-flour | hsn=1102
+Corn Flour | சோள மாவு | 100 g 18, 500 g 75 | corn-flour | hsn=1108
+Idiyappam Flour | இடியாப்ப மாவு | 500 g 48 | rice-flour | hsn=1102
+Wheat Rava | கோதுமை ரவை | 500 g 38/42, 1 kg 72 | wheat-rava | hsn=1103
+White Rava (Sooji) | வெள்ளை ரவை | 500 g 28, 1 kg 54 | white-rava | hsn=1103 star
+Naga Roasted Rava | நாகா வறுத்த ரவை | 500 g 36/38 | - | hsn=1103
+Aachi Murukku Flour | ஆச்சி முறுக்கு மாவு | 500 g 62/66 | - | hsn=1102
+Aachi Gulab Jamun Mix | ஆச்சி குலாப் ஜாமூன் மிக்ஸ் | 200 g 62/65 | - | hsn=1901 shape=box
+Aachi Bajji Bonda Mix | ஆச்சி பஜ்ஜி போண்டா மிக்ஸ் | 200 g 42/45 | - | hsn=2106
+MTR Rava Idli Mix | எம்.டி.ஆர் ரவா இட்லி மிக்ஸ் | 500 g 145/155 | - | hsn=2106 shape=box
+
+== Oil & Ghee | எண்ணெய் & நெய் | Cooking oils, gingelly oil and ghee | சமையல் எண்ணெய், நல்லெண்ணெய் மற்றும் நெய் | 5 | 1508 | bottle
+Groundnut Oil | கடலை எண்ணெய் | 1 L 210/230, 500 ml 108, 5 L 1020/1120 | groundnut-oil | star
+Sunflower Oil | சூரியகாந்தி எண்ணெய் | 1 L 150/165, 500 ml 78, 5 L 735/810 | sunflower-oil | hsn=1512
+Gingelly Oil | நல்லெண்ணெய் | 500 ml 180/190, 200 ml 76, 1 L 355/375 | gingelly-oil | hsn=1515 star
+Idhayam Sesame Oil | இதயம் நல்லெண்ணெய் | 500 ml 205/215, 200 ml 88/92, 1 L 400/425 | - | hsn=1515
+Coconut Oil | தேங்காய் எண்ணெய் | 500 ml 190/200, 1 L 375/395 | coconut-oil | hsn=1513
+Gold Winner Sunflower Oil | கோல்ட் வின்னர் சூரியகாந்தி எண்ணெய் | 1 L 155/168, 5 L 765/830 | - | hsn=1512 shape=pouch
+Fortune Sunlite Sunflower Oil | ஃபார்ச்சூன் சூரியகாந்தி எண்ணெய் | 1 L 158/172 | - | hsn=1512 shape=pouch
+Palm Oil | பாமாயில் | 1 L 125/135 | palm-oil | hsn=1511
+Castor Oil | விளக்கெண்ணெய் | 100 ml 35, 200 ml 66 | castor-oil | hsn=1515
+Cow Ghee | பசு நெய் | 500 ml 320/340, 200 ml 138, 100 ml 72, 1 L 630/670 | cow-ghee | hsn=0405
+Aavin Ghee | ஆவின் நெய் | 500 ml 345/365, 200 ml 145/150, 1 L 680/700 | - | hsn=0405 shape=jar star
+Vanaspati (Dalda) | வனஸ்பதி (டால்டா) | 500 g 85/90 | - | hsn=1516 shape=pouch
+
+== Spices | மசாலா & தாளிப்பு | Chilli, coriander, mustard, jeera and whole spices | மிளகாய், மல்லி, கடுகு, சீரகம் மற்றும் முழு மசாலா | 5 | 0910 | pouch
+Mustard Seeds | கடுகு | 100 g 14, 250 g 32 | mustard-seeds | hsn=1207 star
+Cumin Seeds (Jeera) | சீரகம் | 100 g 42, 50 g 22, 250 g 100 | cumin-seeds | hsn=0909 star
+Black Pepper | மிளகு | 50 g 48, 100 g 92, 250 g 225 | black-pepper | hsn=0904
+Fenugreek (Vendhayam) | வெந்தயம் | 100 g 14, 250 g 33 | fenugreek
+Fennel Seeds (Sombu) | சோம்பு | 100 g 28, 250 g 66 | fennel-seeds | hsn=0909
+Coriander Seeds | மல்லி விதை | 250 g 38, 500 g 74 | coriander-seeds | hsn=0909
+Dry Red Chilli (Long) | நீட்டு மிளகாய் | 100 g 32, 250 g 78, 500 g 150 | dry-red-chilli | hsn=0904 star
+Dry Red Chilli (Gundu) | குண்டு மிளகாய் | 100 g 36, 250 g 88 | gundu-chilli | hsn=0904
+Asafoetida (Perungayam) | பெருங்காயம் | 50 g 70 | asafoetida | hsn=1301
+LG Asafoetida Powder | எல்.ஜி பெருங்காயத் தூள் | 50 g 88/92, 100 g 170/178 | - | hsn=1301 shape=jar
+Cinnamon (Pattai) | பட்டை | 50 g 30 | cinnamon | hsn=0906
+Cloves (Kirambu) | கிராம்பு | 50 g 65, 25 g 34 | cloves | hsn=0907
+Cardamom (Elakkai) | ஏலக்காய் | 25 g 90, 10 g 38 | cardamom | hsn=0908
+Star Anise | அன்னாசிப் பூ | 50 g 45 | star-anise | hsn=0909
+Bay Leaf (Biryani Leaf) | பிரியாணி இலை | 50 g 20 | bay-leaf
+Nutmeg (Jathikkai) | ஜாதிக்காய் | 2 pc 15 | nutmeg | hsn=0908
+Poppy Seeds (Kasa Kasa) | கசகசா | 50 g 85 | poppy-seeds | hsn=1207
+White Sesame Seeds | வெள்ளை எள் | 100 g 32 | white-sesame | hsn=1207
+Black Sesame Seeds | கருப்பு எள் | 100 g 30 | black-sesame | hsn=1207
+Omam (Ajwain) | ஓமம் | 50 g 18 | omam | hsn=0910
+Dry Ginger (Sukku) | சுக்கு | 50 g 30 | dry-ginger
+Turmeric Stick (Virali Manjal) | விரலி மஞ்சள் | 100 g 28 | turmeric-stick
+Tamarind | புளி | 500 g 85, 250 g 45, 1 kg 165 | tamarind | hsn=0810 gst=0 star
+
+== Masala Powders | மசாலா பொடிகள் | Aachi, Sakthi and everyday masala powders | ஆச்சி, சக்தி மற்றும் தினசரி மசாலா பொடிகள் | 5 | 0910 | pouch
+Turmeric Powder | மஞ்சள் தூள் | 100 g 30, 50 g 16, 250 g 70 | turmeric-powder
+Chilli Powder | மிளகாய்த் தூள் | 100 g 42, 250 g 100, 500 g 195 | chilli-powder | hsn=0904 star
+Coriander Powder | மல்லித் தூள் | 100 g 28, 250 g 65, 500 g 125 | coriander-powder | hsn=0909
+Sambar Powder | சாம்பார் பொடி | 200 g 70/80, 100 g 37 | sambar-powder | star
+Aachi Sambar Powder | ஆச்சி சாம்பார் பொடி | 100 g 48/50, 50 g 25, 200 g 94/98 | -
+Aachi Chilli Powder | ஆச்சி மிளகாய்த் தூள் | 100 g 50/52, 50 g 26, 200 g 98/102 | - | hsn=0904
+Aachi Kulambu Chilli Powder | ஆச்சி குழம்பு மிளகாய்த் தூள் | 100 g 48/50, 200 g 94/98 | -
+Aachi Chicken Masala | ஆச்சி சிக்கன் மசாலா | 50 g 32/33, 100 g 62/65 | - | star
+Aachi Mutton Masala | ஆச்சி மட்டன் மசாலா | 50 g 32/33, 100 g 62/65 | -
+Aachi Fish Curry Masala | ஆச்சி மீன் குழம்பு மசாலா | 50 g 28/30 | -
+Aachi Biryani Masala | ஆச்சி பிரியாணி மசாலா | 45 g 38/40 | -
+Aachi Garam Masala | ஆச்சி கரம் மசாலா | 50 g 42/45 | -
+Aachi Rasam Powder | ஆச்சி ரசப் பொடி | 100 g 52/55 | -
+Aachi Curry Masala | ஆச்சி கறி மசாலா | 50 g 30/32 | -
+Sakthi Sambar Powder | சக்தி சாம்பார் பொடி | 100 g 46/48, 200 g 90/94 | -
+Sakthi Chilli Powder | சக்தி மிளகாய்த் தூள் | 100 g 49/51 | - | hsn=0904
+Sakthi Coriander Powder | சக்தி மல்லித் தூள் | 100 g 30/32, 200 g 58/60 | - | hsn=0909
+Sakthi Turmeric Powder | சக்தி மஞ்சள் தூள் | 100 g 34/36 | -
+Sakthi Chicken Masala | சக்தி சிக்கன் மசாலா | 50 g 30/32 | -
+Sakthi Chicken 65 Masala | சக்தி சிக்கன் 65 மசாலா | 50 g 30/32 | -
+Everest Garam Masala | எவரெஸ்ட் கரம் மசாலா | 50 g 46/48 | - | shape=box
+Aachi Idli Chilli Powder | ஆச்சி இட்லி மிளகாய்ப் பொடி | 100 g 50/52 | -
+Paruppu Podi | பருப்புப் பொடி | 100 g 45 | paruppu-podi
+Pepper Powder | மிளகுத் தூள் | 50 g 52 | pepper-powder | hsn=0904
+
+== Salt, Sugar & Jaggery | உப்பு, சர்க்கரை & வெல்லம் | Salt, sugar, jaggery and karupatti | உப்பு, சர்க்கரை, வெல்லம் மற்றும் கருப்பட்டி | 5 | 1701 | bag
+Sugar | சர்க்கரை | 1 kg 46, 500 g 24, 5 kg 225 | sugar | star
+Jaggery (Mandai Vellam) | மண்டை வெல்லம் | 500 g 38, 1 kg 72 | jaggery
+Achu Vellam | அச்சு வெல்லம் | 500 g 42, 1 kg 80 | achu-vellam
+Nattu Sakkarai (Country Sugar) | நாட்டுச் சர்க்கரை | 500 g 40, 1 kg 76 | nattu-sakkarai
+Karupatti (Palm Jaggery) | கருப்பட்டி | 500 g 160, 250 g 84 | karupatti
+Panang Kalkandu | பனங்கற்கண்டு | 100 g 85 | panang-kalkandu
+Kalkandu (Sugar Candy) | கற்கண்டு | 100 g 14 | kalkandu
+Tata Salt | டாடா உப்பு | 1 kg 29/30 | - | hsn=2501 gst=0 star
+Crystal Salt (Kal Uppu) | கல் உப்பு | 1 kg 16 | crystal-salt | hsn=2501 gst=0
+Rock Salt (Indhuppu) | இந்துப்பு | 500 g 45 | rock-salt | hsn=2501 gst=0
+Dabur Honey | டாபர் தேன் | 250 g 130/140, 500 g 235/250 | - | hsn=0409 shape=jar
+Baking Soda (Samayal Soda) | சமையல் சோடா | 100 g 12 | - | hsn=2836 gst=18 shape=box
+
+== Tea, Coffee & Health Drinks | டீ, காபி & சத்து பானங்கள் | Tea, filter coffee, Boost, Horlicks and more | டீ, ஃபில்டர் காபி, பூஸ்ட், ஹார்லிக்ஸ் மற்றும் பல | 5 | 0902 | pouch
+3 Roses Tea | 3 ரோசஸ் டீ | 250 g 165/175, 100 g 68/70, 500 g 325/345 | - | shape=box star
+Chakra Gold Tea | சக்ரா கோல்ட் டீ | 250 g 150/160, 100 g 62/65 | - | shape=box
+AVT Premium Tea | ஏ.வி.டி பிரீமியம் டீ | 250 g 140/148, 100 g 58/60 | - | shape=box
+Red Label Tea | ரெட் லேபிள் டீ | 250 g 145/155 | - | shape=box
+Loose Tea Dust | டீத்தூள் | 250 g 90, 100 g 38 | tea-dust
+Bru Instant Coffee | ப்ரூ இன்ஸ்டன்ட் காபி | 50 g 150/160, 100 g 290/310 | - | hsn=2101 shape=jar star
+Nescafe Classic | நெஸ்கஃபே கிளாசிக் | 50 g 195/205 | - | hsn=2101 shape=jar
+Narasus Filter Coffee Powder | நரசுஸ் ஃபில்டர் காபி தூள் | 200 g 150/158, 500 g 365/385 | - | hsn=0901
+Filter Coffee Powder | ஃபில்டர் காபி தூள் | 200 g 130, 500 g 315 | coffee-powder | hsn=0901
+Sukku Coffee Powder | சுக்கு காபி தூள் | 100 g 50 | sukku-coffee | hsn=2106
+Boost | பூஸ்ட் | 500 g 270/285, 200 g 125/130 | - | hsn=1901 shape=jar
+Horlicks | ஹார்லிக்ஸ் | 500 g 260/275, 200 g 120/125 | - | hsn=1901 shape=jar
+Bournvita | போர்ன்விட்டா | 500 g 235/250 | - | hsn=1806 shape=jar
+Manna Health Mix | மன்னா சத்து மாவு | 500 g 235/250, 250 g 125/130 | - | hsn=1901 shape=box
+
+== Milk, Eggs & Bread | பால், முட்டை & பிரெட் | Milk, curd, butter, paneer, eggs and bread | பால், தயிர், வெண்ணெய், பன்னீர், முட்டை மற்றும் பிரெட் | 0 | 0401 | pouch
+Aavin Green Magic Milk | ஆவின் கிரீன் மேஜிக் பால் | 500 ml 22, 1 L 44 | - | star
+Aavin Blue Milk (Toned) | ஆவின் நீல நிறப் பால் | 500 ml 20 | -
+Curd | தயிர் | 500 g 38 | curd | hsn=0403
+Aavin Butter | ஆவின் வெண்ணெய் | 100 g 58/60, 500 g 275/285 | - | hsn=0405 gst=5 shape=box
+Amul Butter | அமுல் வெண்ணெய் | 100 g 58/60, 500 g 280/290 | - | hsn=0405 gst=5 shape=box
+Paneer | பன்னீர் | 200 g 90/95 | paneer | hsn=0406
+Amul Cheese Slices | அமுல் சீஸ் ஸ்லைஸ் | 200 g 140/148 | - | hsn=0406 gst=5 shape=box
+Eggs | முட்டை | 6 pc 42, 12 pc 82, 30 pc 195 | eggs | hsn=0407 star
+Country Eggs (Nattu Kozhi) | நாட்டுக் கோழி முட்டை | 6 pc 90 | country-eggs | hsn=0407
+Milk Bread | மில்க் பிரெட் | 400 g 45 | bread | hsn=1905
+Britannia Whole Wheat Bread | பிரிட்டானியா கோதுமை பிரெட் | 400 g 55 | - | hsn=1905
+Bun | பன் | 4 pc 24 | bun | hsn=1905 gst=5
+Nestle Milkmaid | நெஸ்லே மில்க்மெய்டு | 380 g 145/150 | - | hsn=0402 gst=5 shape=tin
+Idli Dosa Batter | இட்லி தோசை மாவு | 1 kg 45 | idli-batter | hsn=2106 gst=5
+
+== Dry Fruits & Nuts | உலர் பழங்கள் & பருப்புகள் | Cashew, badam, raisins, dates and more | முந்திரி, பாதாம், திராட்சை, பேரீச்சை மற்றும் பல | 5 | 0801 | pouch
+Cashew Nuts (Whole) | முந்திரிப் பருப்பு | 100 g 110, 250 g 265, 500 g 520 | cashew | star
+Badam (Almonds) | பாதாம் | 100 g 95, 250 g 230, 500 g 450 | badam | hsn=0802
+Raisins (Dry Grapes) | உலர் திராட்சை | 100 g 45, 250 g 105 | raisins | hsn=0806
+Pista | பிஸ்தா | 100 g 150 | pista | hsn=0802
+Walnuts | வால்நட் | 100 g 120 | walnuts | hsn=0802
+Dates | பேரீச்சம்பழம் | 500 g 130, 250 g 68 | dates | hsn=0804
+Lion Dates | லயன் பேரீச்சம்பழம் | 500 g 165/175 | - | hsn=0804
+Dry Figs (Athipazham) | உலர் அத்திப்பழம் | 100 g 120 | dry-figs | hsn=0804
+Tutti Frutti | டூட்டி ஃப்ரூட்டி | 100 g 25 | tutti-frutti | hsn=2006
+
+== Noodles & Breakfast | நூடுல்ஸ் & காலை உணவு | Noodles, vermicelli, oats and corn flakes | நூடுல்ஸ், சேமியா, ஓட்ஸ் மற்றும் கார்ன் ஃப்ளேக்ஸ் | 5 | 1902 | pouch
+Maggi Masala Noodles | மேகி மசாலா நூடுல்ஸ் | 70 g 14, 280 g 56, 560 g 108/112 | - | star
+Yippee Magic Masala Noodles | இப்பீ மேஜிக் மசாலா நூடுல்ஸ் | 60 g 14, 240 g 54/56 | -
+Top Ramen Curry Noodles | டாப் ராமென் கறி நூடுல்ஸ் | 70 g 14 | -
+Anil Semiya (Vermicelli) | அணில் சேமியா | 180 g 24/25, 500 g 62/65 | - | star
+Roasted Vermicelli | வறுத்த சேமியா | 500 g 55 | vermicelli
+Anil Ragi Semiya | அணில் ராகி சேமியா | 180 g 32/34 | -
+Macaroni | மக்ரோனி | 500 g 60 | macaroni
+Kellogg's Corn Flakes | கெல்லாக்ஸ் கார்ன் ஃப்ளேக்ஸ் | 250 g 105/110, 475 g 195/205 | - | hsn=1904 shape=box
+Quaker Oats | குவேக்கர் ஓட்ஸ் | 400 g 85/92, 1 kg 190/205 | - | hsn=1104
+Oats | ஓட்ஸ் | 500 g 80 | oats | hsn=1104
+Sabudana (Javvarisi) | ஜவ்வரிசி | 500 g 48, 250 g 26 | sabudana | hsn=1903
+
+== Pickles, Appalam & Sauces | ஊறுகாய், அப்பளம் & சாஸ் | Pickles, appalam, vathal, sauces and pastes | ஊறுகாய், அப்பளம், வத்தல், சாஸ் மற்றும் பேஸ்ட் | 5 | 2001 | jar
+Mango Pickle | மாங்காய் ஊறுகாய் | 300 g 75/80 | mango-pickle
+Ruchi Lime Pickle | ருச்சி எலுமிச்சை ஊறுகாய் | 300 g 78/82 | -
+Aachi Tomato Pickle | ஆச்சி தக்காளித் தொக்கு | 200 g 68/72 | -
+Aachi Garlic Pickle | ஆச்சி பூண்டு ஊறுகாய் | 200 g 72/75 | -
+Appalam | அப்பளம் | 100 g 32, 200 g 60 | appalam | hsn=1905 gst=0 star
+Ambika Appalam | அம்பிகா அப்பளம் | 100 g 38/40 | - | hsn=1905 gst=0 shape=pouch
+Rice Vadam | அரிசி வடகம் | 200 g 50 | vadam | hsn=1905 gst=0
+Mor Milagai (Curd Chilli) | மோர் மிளகாய் | 100 g 48 | mor-milagai
+Sundakkai Vathal | சுண்டைக்காய் வத்தல் | 100 g 60 | sundakkai | hsn=0712
+Manathakkali Vathal | மணத்தக்காளி வத்தல் | 100 g 65 | manathakkali | hsn=0712
+Kissan Tomato Ketchup | கிசான் தக்காளி கெட்சப் | 500 g 130/140, 200 g 62/65 | - | hsn=2103 shape=bottle
+Kissan Mixed Fruit Jam | கிசான் ஜாம் | 200 g 82/85, 500 g 175/185 | - | hsn=2007
+Soya Sauce | சோயா சாஸ் | 200 ml 55 | soya-sauce | hsn=2103 shape=bottle
+Chilli Sauce | சில்லி சாஸ் | 200 ml 55 | - | hsn=2103 shape=bottle
+Vinegar | வினிகர் | 500 ml 45 | - | hsn=2209 gst=18 shape=bottle
+Ginger Garlic Paste | இஞ்சி பூண்டு விழுது | 200 g 48 | ginger-garlic-paste | hsn=2103
+
+== Biscuits & Cakes | பிஸ்கட் & கேக் | Marie, Good Day, Milk Bikis, rusk and cakes | மேரி, குட் டே, மில்க் பிக்கிஸ், ரஸ்க் மற்றும் கேக் | 5 | 1905 | pouch
+Marie Biscuits | மேரி பிஸ்கட் | 1 pkt 30 | marie-biscuits
+Britannia Marie Gold | பிரிட்டானியா மேரி கோல்ட் | 120 g 20, 250 g 38/40 | - | star
+Britannia Good Day Butter | பிரிட்டானியா குட் டே பட்டர் | 60 g 10, 200 g 38/40 | -
+Britannia Good Day Cashew | பிரிட்டானியா குட் டே முந்திரி | 200 g 43/45 | -
+Britannia Milk Bikis | பிரிட்டானியா மில்க் பிக்கிஸ் | 100 g 15, 200 g 30 | - | star
+Britannia 50-50 | பிரிட்டானியா 50-50 | 76 g 10 | -
+Britannia Bourbon | பிரிட்டானியா போர்பான் | 120 g 28/30 | -
+Britannia NutriChoice Digestive | பிரிட்டானியா நியூட்ரிசாய்ஸ் | 250 g 62/65 | -
+Parle-G | பார்லே-ஜி | 80 g 10, 250 g 28/30, 800 g 88/95 | - | star
+Parle Monaco | பார்லே மொனாக்கோ | 75 g 10 | -
+Parle KrackJack | பார்லே கிராக்ஜாக் | 75 g 10 | -
+Parle Hide & Seek | பார்லே ஹைட் & சீக் | 100 g 30 | -
+Sunfeast Dark Fantasy | சன்ஃபீஸ்ட் டார்க் ஃபேண்டஸி | 75 g 38/40 | - | shape=box
+Sunfeast Mom's Magic | சன்ஃபீஸ்ட் மாம்ஸ் மேஜிக் | 60 g 10 | -
+Oreo | ஓரியோ | 120 g 35 | -
+Coconut Biscuits | தேங்காய் பிஸ்கட் | 200 g 45 | coconut-biscuits
+Butter Biscuits | பட்டர் பிஸ்கட் | 200 g 60 | butter-biscuits
+Rusk | ரஸ்க் | 200 g 40 | rusk
+Varkey | வர்க்கி | 200 g 70 | varkey
+Britannia Fruit Cake | பிரிட்டானியா ஃப்ரூட் கேக் | 60 g 15 | -
+
+== Snacks | தின்பண்டங்கள் | Murukku, mixture, chips and more | முறுக்கு, மிக்சர், சிப்ஸ் மற்றும் பல | 5 | 2106 | pouch
+Murukku | முறுக்கு | 200 g 60 | murukku | star
+Thenkuzhal | தேன்குழல் | 200 g 65 | thenkuzhal
+Thattai | தட்டை | 200 g 62 | thattai
+Seedai | சீடை | 200 g 65 | seedai
+Ribbon Pakoda | ரிப்பன் பக்கோடா | 200 g 62 | ribbon-pakoda
+Mixture (Namkeen) | மிக்சர் | 200 g 50, 500 g 120 | mixture-namkeen
+Kara Boondi | காராபூந்தி | 200 g 48 | kara-boondi
+Omapodi | ஓமப்பொடி | 200 g 48 | omapodi
+Kara Sev | காராசேவ் | 200 g 52 | kara-sev
+Nendran Banana Chips | நேந்திரம் சிப்ஸ் | 200 g 90, 100 g 47 | banana-chips | hsn=2008 star
+Potato Chips | உருளைக்கிழங்கு சிப்ஸ் | 100 g 45 | potato-chips | hsn=2005
+Lays Magic Masala | லேஸ் மேஜிக் மசாலா | 50 g 20 | - | hsn=2005
+Kurkure Masala Munch | குர்குரே மசாலா மஞ்ச் | 75 g 20 | -
+Haldiram's Moong Dal | ஹால்டிராம்ஸ் பாசிப்பருப்பு | 200 g 58/60 | -
+Roasted Peanuts (Masala Kadalai) | மசாலா கடலை | 200 g 50 | masala-peanuts | hsn=2008
+Act II Popcorn | ஆக்ட் II பாப்கார்ன் | 40 g 10 | - | hsn=2008
+
+== Sweets & Chocolates | இனிப்பு & சாக்லேட் | Kadalai mittai, chocolates and candy | கடலை மிட்டாய், சாக்லேட் மற்றும் மிட்டாய் | 5 | 1704 | pouch
+Kadalai Mittai | கடலை மிட்டாய் | 200 g 50 | kadalai-mittai | star
+Ellu Urundai | எள்ளு உருண்டை | 200 g 60 | ellu-urundai
+Pori Urundai | பொரி உருண்டை | 10 pc 30 | pori-urundai
+Then Mittai | தேன் மிட்டாய் | 100 g 25 | then-mittai
+Cadbury Dairy Milk | கேட்பரி டெய்ரி மில்க் | 50 g 45, 12 g 10 | - | hsn=1806 shape=bar
+Nestle KitKat | நெஸ்லே கிட்கேட் | 37 g 30 | - | hsn=1806 shape=bar
+5 Star | 5 ஸ்டார் | 38 g 20 | - | hsn=1806 shape=bar
+Nestle Munch | நெஸ்லே மஞ்ச் | 20 g 10 | - | hsn=1806 shape=bar
+Cadbury Gems | கேட்பரி ஜெம்ஸ் | 20 g 20 | - | hsn=1806
+Alpenliebe Candy | அல்பென்லீபே மிட்டாய் | 100 g 48/50 | -
+Mentos | மென்டோஸ் | 1 pkt 10 | - | shape=bar
+
+== Cool Drinks & Juices | குளிர்பானங்கள் & ஜூஸ் | Soft drinks, juices, nannari and water | குளிர்பானங்கள், ஜூஸ், நன்னாரி மற்றும் தண்ணீர் | 5 | 2202 | bottle
+Coca-Cola | கோகோ கோலா | 750 ml 40, 250 ml 20 | - | gst=40
+Sprite | ஸ்ப்ரைட் | 750 ml 40, 250 ml 20 | - | gst=40
+Bovonto | பொவண்டோ | 600 ml 35, 200 ml 15 | - | gst=40 star
+Paneer Soda | பன்னீர் சோடா | 200 ml 15 | - | gst=40
+Maaza Mango Drink | மாசா மாம்பழ பானம் | 600 ml 38/40 | -
+Frooti | ஃப்ரூட்டி | 150 ml 10 | - | shape=box
+Real Mixed Fruit Juice | ரியல் மிக்ஸ்டு ஃப்ரூட் ஜூஸ் | 1 L 115/125 | - | hsn=2009 shape=box
+Nannari Sarbath Syrup | நன்னாரி சர்பத் | 700 ml 130 | nannari | hsn=2106
+Rose Milk Syrup | ரோஸ் மில்க் சிரப் | 700 ml 140 | - | hsn=2106
+Rasna Orange | ரஸ்னா ஆரஞ்சு | 1 pkt 35 | - | hsn=2106 shape=box
+Glucon-D | குளுக்கான்-டி | 200 g 62/65 | - | hsn=1702 shape=box
+Drinking Water | குடிநீர் | 1 L 20, 2 L 30 | - | hsn=2201
+
+== Pooja Items | பூஜை பொருட்கள் | Camphor, agarbathi, vibhuti, wicks and lamp oil | கற்பூரம், ஊதுபத்தி, விபூதி, திரி மற்றும் விளக்கு எண்ணெய் | 5 | 3307 | box
+Camphor (Karpooram) | கற்பூரம் | 50 g 75, 100 g 145 | camphor | hsn=2914 gst=18 star
+Cycle Pure Agarbathi Three in One | சைக்கிள் ஊதுபத்தி | 1 pkt 55/60 | - | star
+Agarbathi (Incense Sticks) | ஊதுபத்தி | 1 pkt 20 | agarbathi
+Computer Sambrani | கம்ப்யூட்டர் சாம்பிராணி | 1 pkt 40 | sambrani
+Vibhuti (Sacred Ash) | விபூதி | 100 g 20 | vibhuti | hsn=3304 gst=0 shape=pouch
+Kungumam | குங்குமம் | 50 g 18 | kungumam | hsn=3304 gst=0 shape=pouch
+Sandal Powder | சந்தனத் தூள் | 50 g 45 | sandal-powder | hsn=3304 shape=pouch
+Pooja Turmeric Powder | பூஜை மஞ்சள் தூள் | 100 g 25 | turmeric-powder | hsn=0910
+Cotton Wicks (Thiri) | விளக்குத் திரி | 1 pkt 15 | cotton-wicks | hsn=5601
+Deepam Oil | தீப எண்ணெய் | 500 ml 105, 1 L 205 | - | hsn=1518 shape=bottle
+Match Box | தீப்பெட்டி | 10 pc 20 | match-box | hsn=3605
+Betel Nut (Kottai Paakku) | கொட்டைப் பாக்கு | 100 g 80 | betel-nut | hsn=0802 shape=pouch
+Clay Lamp (Agal Vilakku) | அகல் விளக்கு | 12 pc 40 | agal-vilakku | hsn=6912
+
+== Soap & Personal Care | சோப்பு & தனிநபர் பராமரிப்பு | Bath soap, shampoo, toothpaste and hair oil | குளியல் சோப்பு, ஷாம்பு, பற்பசை மற்றும் தலைமுடி எண்ணெய் | 5 | 3401 | box
+Hamam Soap | ஹமாம் சோப்பு | 100 g 44/46, 400 g 165/175 | - | star
+Mysore Sandal Soap | மைசூர் சாண்டல் சோப்பு | 75 g 46/48, 125 g 78/82 | -
+Cinthol Soap | சிந்தால் சோப்பு | 100 g 42/44 | -
+Lifebuoy Soap | லைஃப்பாய் சோப்பு | 100 g 35/37 | -
+Lux Soap | லக்ஸ் சோப்பு | 100 g 38/40 | -
+Medimix Soap | மெடிமிக்ஸ் சோப்பு | 75 g 35/37, 125 g 56/58 | -
+Dettol Handwash | டெட்டால் ஹேண்ட்வாஷ் | 200 ml 95/99 | - | hsn=3401 shape=bottle
+Colgate Strong Teeth Toothpaste | கோல்கேட் பற்பசை | 100 g 62/65, 200 g 115/120 | - | hsn=3306 star
+Close Up Toothpaste | க்ளோஸ் அப் பற்பசை | 80 g 55/58 | - | hsn=3306
+Dabur Red Toothpaste | டாபர் ரெட் பற்பசை | 100 g 60/63 | - | hsn=3306
+Gopal Tooth Powder | கோபால் பல்பொடி | 50 g 20 | - | hsn=3306 shape=jar
+Toothbrush | பல் துலக்கி | 1 pc 25 | toothbrush | hsn=9603
+Clinic Plus Shampoo | கிளினிக் பிளஸ் ஷாம்பு | 175 ml 105/110, 340 ml 190/200 | - | hsn=3305 shape=bottle
+Meera Herbal Hairwash Powder | மீரா சீயக்காய் தூள் | 120 g 68/70 | - | hsn=3305
+Shikakai Powder | சீயக்காய்த் தூள் | 200 g 60 | shikakai | hsn=3305 shape=pouch
+Parachute Coconut Oil | பாராசூட் தேங்காய் எண்ணெய் | 200 ml 112/118, 500 ml 265/280 | - | hsn=1513 shape=bottle
+VVD Gold Coconut Oil | வி.வி.டி கோல்ட் தேங்காய் எண்ணெய் | 250 ml 130/138, 500 ml 255/270 | - | hsn=1513 shape=bottle
+Ponds Talcum Powder | பான்ட்ஸ் பவுடர் | 100 g 115/120 | - | hsn=3304 shape=bottle
+Gokul Santol Powder | கோகுல் சாண்டல் பவுடர் | 100 g 68/72 | - | hsn=3304 shape=tin
+Gillette Guard Razor | ஜில்லெட் கார்ட் ரேஸர் | 1 pc 25 | - | hsn=8212
+Stayfree Secure Pads | ஸ்டேஃப்ரீ நாப்கின் | 1 pkt 42/45 | - | hsn=9619 gst=0 shape=pouch
+
+== Baby Care | குழந்தை பராமரிப்பு | Baby food, diapers, soap and oil | குழந்தை உணவு, டயப்பர், சோப்பு மற்றும் எண்ணெய் | 5 | 3401 | box
+Johnson's Baby Soap | ஜான்சன்ஸ் பேபி சோப்பு | 75 g 60/64 | -
+Johnson's Baby Powder | ஜான்சன்ஸ் பேபி பவுடர் | 100 g 105/110 | - | hsn=3304 shape=bottle
+Johnson's Baby Oil | ஜான்சன்ஸ் பேபி ஆயில் | 100 ml 110/115 | - | hsn=3304 shape=bottle
+Cerelac Wheat Apple | செரிலாக் | 300 g 240/250 | - | hsn=1901
+MamyPoko Pants (M) | மாமி போக்கோ பேண்ட்ஸ் (M) | 1 pkt 115/120 | - | hsn=9619 shape=pouch
+Pampers Pants (L) | பாம்பர்ஸ் பேண்ட்ஸ் (L) | 1 pkt 125/130 | - | hsn=9619 shape=pouch
+
+== Household | வீட்டுப் பொருட்கள் | Detergent, dishwash, cleaners and mosquito care | சலவைத் தூள், பாத்திர சோப்பு, சுத்தப் பொருட்கள் மற்றும் கொசு விரட்டி | 18 | 3402 | pouch
+Detergent Powder | சலவைத் தூள் | 1 kg 120/130, 500 g 62 | detergent-powder
+Surf Excel Easy Wash | சர்ஃப் எக்செல் ஈஸி வாஷ் | 1 kg 145/152, 500 g 74/77 | - | star
+Rin Detergent Powder | ரின் சலவைத் தூள் | 1 kg 98/103 | -
+Arasan Soap | அரசன் சோப்பு | 250 g 28/30 | - | hsn=3401 shape=bar
+Rin Bar | ரின் சோப்பு | 250 g 24/25 | - | shape=bar
+Ujala Supreme | உஜாலா நீலம் | 75 ml 28/30 | - | hsn=3204 shape=bottle
+Comfort Fabric Conditioner | கம்ஃபர்ட் | 220 ml 58/60 | - | hsn=3809 shape=bottle
+Dishwash Bar | பாத்திரம் கழுவும் சோப் | 1 pc 20 | dishwash-bar
+Vim Bar | விம் பார் | 200 g 20, 500 g 48/50 | - | shape=bar star
+Vim Dishwash Liquid | விம் லிக்விட் | 250 ml 55/58, 500 ml 108/115 | - | shape=bottle
+Pril Dishwash Liquid | ப்ரில் லிக்விட் | 225 ml 52/55 | - | shape=bottle
+Steel Scrubber | ஸ்டீல் ஸ்கிரப்பர் | 1 pc 15 | steel-scrubber | hsn=7323 gst=5
+Coconut Fibre Scrubber | தேங்காய் நார் | 1 pc 10 | coir-scrubber | hsn=5305 gst=5
+Harpic Toilet Cleaner | ஹார்பிக் | 500 ml 95/99, 1 L 185/195 | - | shape=bottle
+Lizol Floor Cleaner | லைசால் | 500 ml 108/114 | - | hsn=3808 shape=bottle
+Phenyl | பினாயில் | 1 L 60 | - | hsn=3808 shape=bottle
+Bleaching Powder | பிளீச்சிங் பவுடர் | 500 g 30 | - | hsn=2828
+Good Knight Refill | குட் நைட் ரீஃபில் | 45 ml 82/85 | - | hsn=3808 shape=box star
+Mosquito Coil | கொசுவத்திச் சுருள் | 1 pkt 38/40 | mosquito-coil | hsn=3808 shape=box
+Hit Spray (Cockroach) | ஹிட் ஸ்ப்ரே | 200 ml 110/115 | - | hsn=3808 shape=tin
+Naphthalene Balls | அந்துருண்டை | 100 g 35 | naphthalene-balls | hsn=2902
+Broom (Poonthudaippam) | பூந்துடைப்பம் | 1 pc 90 | broom | hsn=9603 gst=5
+Coconut Broom (Eerkku) | ஈர்க்குமாறு | 1 pc 40 | coconut-broom | hsn=9603 gst=0
+Floor Mop | தரை துடைப்பான் | 1 pc 150 | mop | hsn=9603 gst=5
+
+== Home Needs & Stationery | வீட்டுத் தேவைகள் & எழுதுபொருட்கள் | Batteries, candles, foil, notebooks and pens | பேட்டரி, மெழுகுவர்த்தி, ஃபாயில், நோட்டு மற்றும் பேனா | 18 | 3926 | box
+AA Battery | ஏஏ பேட்டரி | 2 pc 30 | battery-aa | hsn=8506
+AAA Battery | ஏஏஏ பேட்டரி | 2 pc 30 | battery-aaa | hsn=8506
+LED Bulb 9 W | எல்.இ.டி பல்பு 9 W | 1 pc 90 | led-bulb | hsn=8539
+Candles | மெழுகுவர்த்தி | 6 pc 30 | candles | hsn=3406 gst=5
+Aluminium Foil | அலுமினியம் ஃபாயில் | 1 pc 70 | aluminium-foil | hsn=7607
+Garbage Bags | குப்பைப் பைகள் | 1 pkt 60 | - | hsn=3923
+Paper Cups | பேப்பர் கப் | 50 pc 45 | paper-cups | hsn=4823
+Tissue Paper | டிஷ்யூ பேப்பர் | 1 pkt 40 | tissue-paper | hsn=4818
+Gas Lighter | கேஸ் லைட்டர் | 1 pc 80 | - | hsn=9613
+Fevicol | ஃபெவிகால் | 50 g 25 | - | hsn=3506 shape=bottle
+Ruled Notebook (200 pages) | கோடு போட்ட நோட்டு (200 பக்கம்) | 1 pc 60 | notebook | hsn=4820 gst=0
+Ball Pen | பால் பாயிண்ட் பேனா | 1 pc 10, 5 pc 45 | ball-pen | hsn=9608
+Pencil | பென்சில் | 10 pc 50 | pencil | hsn=9609 gst=0
+Safety Pins | சேஃப்டி பின் | 1 pkt 10 | safety-pins | hsn=7319 gst=5
+Thread and Needle | ஊசி நூல் | 1 pkt 20 | thread-needle | hsn=5204 gst=5
+Jute Rope | சணல் கயிறு | 1 pc 30 | jute-rope | hsn=5607 gst=5

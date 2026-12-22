@@ -1,0 +1,11 @@
+{% load i18n shop %}
+<a href="{{ order.get_absolute_url }}" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04] transition hover:shadow-lift active:scale-[0.99]">
+  <span class="grid size-11 shrink-0 place-items-center rounded-xl {% if order.is_active %}bg-brand-50 text-brand-600{% else %}bg-stone-100 text-stone-500{% endif %}">
+    {% if order.fulfilment == "pickup" %}{% include "partials/icon.html" with name="store" %}{% else %}{% include "partials/icon.html" with name="truck" %}{% endif %}
+  </span>
+  <span class="min-w-0 flex-1">
+    <span class="flex flex-wrap items-center gap-2"><span class="text-sm font-bold text-ink">#{{ order.number }}</span>{% include "orders/_status_badge.html" %}</span>
+    <span class="mt-0.5 block truncate text-xs text-stone-500">{% blocktranslate trimmed count n=order.item_count %}{{ n }} item{% plural %}{{ n }} items{% endblocktranslate %} · {{ order.total|rupees }} · {{ order.get_fulfilment_display }} {{ order.scheduled_for|date:"j M, g:i A" }}</span>
+  </span>
+  {% include "partials/icon.html" with name="chevron-right" cls="size-4 text-stone-400" sw="2.2" %}
+</a>

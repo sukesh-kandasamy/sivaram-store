@@ -1,0 +1,91 @@
+{% load i18n shop %}
+{# Date + time picker. Needs: date_cards, boards, store_settings, form #}
+<section data-slot-picker class="rounded-2xl bg-white p-4 ring-1 ring-line sm:p-5">
+  <div class="flex items-start justify-between gap-3">
+    <h2 class="flex items-center text-base font-bold text-ink">
+      <span class="mr-2.5 inline-grid size-8 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">{% include "partials/icon.html" with name="calendar" cls="size-[18px]" %}</span>
+      <span class="group-has-[[value=pickup]:checked]:hidden">{% translate "When should we deliver?" %}</span><span class="hidden group-has-[[value=pickup]:checked]:inline">{% translate "When should we keep it ready?" %}</span>
+    </h2>
+    <span class="hidden shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-[11px] font-semibold text-stone-600 sm:inline">{% blocktranslate trimmed with start=store_settings.opening_time|time:"g A" end=store_settings.closing_time|time:"g A" %}Open {{ start }} – {{ end }}{% endblocktranslate %}</span>
+  </div>
+
+  {# ---------- Dates ---------- #}
+  <div class="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0" role="radiogroup" aria-label="{% translate "Date" %}">
+    {% for c in date_cards %}
+    {# Two or three days share the row equally; more days (if the shop allows them) scroll sideways #}
+    <label class="group/d relative flex {% if date_cards|length <= 3 %}min-w-0 flex-1 sm:max-w-40{% else %}w-[4.6rem] shrink-0{% endif %} cursor-pointer flex-col items-center rounded-2xl border border-line bg-white px-1 pt-2.5 pb-2 text-center transition select-none hover:border-stone-300 active:scale-[0.97]
+                  has-[:checked]:border-brand-600 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:checked]:shadow-[0_8px_18px_-8px] has-[:checked]:shadow-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-300">
+      <input type="radio" name="date" value="{{ c.value }}" data-long="{{ c.long }}" class="sr-only" {% if c.checked %}checked{% endif %}>
+      <span class="text-[11px] font-semibold tracking-wide text-muted uppercase group-has-[:checked]/d:text-white/80">{{ c.label }}</span>
+      <span class="text-[22px] leading-tight font-extrabold text-ink tnum group-has-[:checked]/d:text-white">{{ c.day }}</span>
+      <span class="text-[11px] text-muted group-has-[:checked]/d:text-white/80">{{ c.month }}</span>
+      {% with n=c.free_delivery %}<span class="mt-1.5 rounded-full px-1.5 text-[10px] leading-4 font-bold group-has-[[value=pickup]:checked]:hidden {% if n %}bg-brand-50 text-brand-700 group-has-[:checked]/d:bg-white/20 group-has-[:checked]/d:text-white{% else %}bg-red-50 text-red-600{% endif %}">{% if n %}{% blocktranslate trimmed count n=n %}{{ n }} free{% plural %}{{ n }} free{% endblocktranslate %}{% else %}{% translate "Full" %}{% endif %}</span>{% endwith %}
+      {% with n=c.free_pickup %}<span class="mt-1.5 hidden rounded-full px-1.5 text-[10px] leading-4 font-bold group-has-[[value=pickup]:checked]:inline {% if n %}bg-brand-50 text-brand-700 group-has-[:checked]/d:bg-white/20 group-has-[:checked]/d:text-white{% else %}bg-red-50 text-red-600{% endif %}">{% if n %}{% blocktranslate trimmed count n=n %}{{ n }} free{% plural %}{{ n }} free{% endblocktranslate %}{% else %}{% translate "Full" %}{% endif %}</span>{% endwith %}
+    </label>
+    {% endfor %}
+  </div>
+  {% for e in form.date.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+  {# ---------- Times (one panel per date, for delivery and for pickup) ---------- #}
+  <input type="hidden" name="time_mode" value="{% if form.time_mode_custom %}custom{% else %}slot{% endif %}" data-time-mode>
+  {% for b in boards %}
+  <div data-slot-panel data-mode="{{ b.mode }}" data-date="{{ b.date }}" class="mt-5 {% if not b.current %}hidden{% endif %}">
+    {% for part, items in b.parts %}
+    <div class="{% if not forloop.first %}mt-4{% endif %}">
+      <p class="flex items-center gap-1.5 text-xs font-bold tracking-wide text-muted uppercase">
+        {% if part == "Morning" %}{% include "partials/icon.html" with name="sunrise" cls="size-4 text-offer-500" %}{% elif part == "Afternoon" %}{% include "partials/icon.html" with name="sun" cls="size-4 text-offer-500" %}{% else %}{% include "partials/icon.html" with name="moon" cls="size-4 text-indigo-400" %}{% endif %}{% if part == "Morning" %}{% translate "Morning" %}{% elif part == "Afternoon" %}{% translate "Afternoon" %}{% else %}{% translate "Evening" %}{% endif %}
+      </p>
+      <div class="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
+        {% for s in items %}
+          {% if s.booked %}
+          <span class="relative grid h-11 place-items-center rounded-xl border border-dashed border-stone-200 bg-stone-50 text-[13px] font-semibold text-stone-300 line-through" title="{% translate "Another delivery is booked at this time" %}">{{ s.label }}</span>
+          {% else %}
+          <label class="relative grid h-11 cursor-pointer place-items-center rounded-xl border border-line bg-white text-[13px] font-bold text-ink transition select-none tnum hover:border-brand-300 hover:bg-brand-50/50 active:scale-[0.96]
+                        has-[:checked]:border-brand-600 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:checked]:shadow-[0_6px_14px_-6px] has-[:checked]:shadow-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-300">
+            <input type="radio" name="time" value="{{ s.value }}" data-label="{{ s.label }}" class="sr-only" {% if not b.current %}disabled{% endif %}
+                   {% if b.current %}{% if s.value == b.chosen %}checked{% endif %}{% endif %}>
+            {{ s.label }}
+            {% if s.earliest %}<span class="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-offer-500 px-1.5 text-[9px] leading-4 font-extrabold tracking-wide text-white uppercase">{% translate "Earliest" %}</span>{% endif %}
+          </label>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="flex items-center gap-3 rounded-2xl bg-stone-50 p-4 text-sm text-stone-600">
+      {% include "partials/icon.html" with name="calendar" cls="size-5 shrink-0 text-stone-400" %}
+      {% translate "Fully booked on this day. Please choose another date." %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  {% for e in form.time.errors %}<p class="field-error" data-time-error>{{ e }}</p>{% endfor %}
+
+  {# ---------- Other exact time ---------- #}
+  <details data-custom-time class="group/c mt-4 rounded-xl border border-line open:border-brand-200 open:bg-brand-50/40" {% if form.time_mode_custom %}open{% endif %}>
+    <summary class="flex cursor-pointer list-none items-center gap-2 px-3.5 py-3 text-sm font-semibold text-stone-700 [&::-webkit-details-marker]:hidden">
+      {% include "partials/icon.html" with name="clock" cls="size-[18px] text-brand-600" %}
+      <span class="flex-1">{% translate "Need a different exact time?" %}</span>
+      <span class="transition group-open/c:rotate-180">{% include "partials/icon.html" with name="chevron-down" cls="size-4" sw="2.4" %}</span>
+    </summary>
+    <div class="flex flex-wrap items-center gap-3 px-3.5 pb-3.5">
+      <input type="time" name="time_custom" step="300" value="{{ form.time_custom.value|default:''|stringformat:'s'|slice:':5' }}"
+             min="{{ store_settings.opening_time|time:'H:i' }}" max="{{ store_settings.closing_time|time:'H:i' }}"
+             class="field h-12 w-40 text-base font-bold tnum" aria-label="{% translate "Exact time" %}">
+      <p class="min-w-0 flex-1 text-xs leading-relaxed text-muted">{% blocktranslate trimmed with start=store_settings.opening_time|time:"g:i A" end=store_settings.closing_time|time:"g:i A" %}Any time between {{ start }} and {{ end }}.{% endblocktranslate %}<span class="group-has-[[value=pickup]:checked]:hidden"> {% blocktranslate trimmed with minutes=store_settings.delivery_gap_minutes %}Deliveries need {{ minutes }} minutes apart — we'll tell you if it's taken.{% endblocktranslate %}</span></p>
+    </div>
+  </details>
+  {% for e in form.time_custom.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+  {# ---------- Summary ---------- #}
+  <div class="mt-4 flex items-center gap-3 rounded-xl bg-ink px-4 py-3 text-white">
+    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white/10">
+      <span class="group-has-[[value=pickup]:checked]:hidden">{% include "partials/icon.html" with name="truck" cls="size-5" %}</span>
+      <span class="hidden group-has-[[value=pickup]:checked]:inline">{% include "partials/icon.html" with name="store" cls="size-5" %}</span>
+    </span>
+    <p class="min-w-0 text-sm leading-tight">
+      <span class="block text-[11px] font-semibold tracking-wide text-white/60 uppercase"><span class="group-has-[[value=pickup]:checked]:hidden">{% translate "Delivery at your door" %}</span><span class="hidden group-has-[[value=pickup]:checked]:inline">{% translate "Ready at the shop" %}</span></span>
+      <span class="font-bold" data-slot-summary>{% translate "Choose a time" %}</span>
+    </p>
+  </div>
+</section>

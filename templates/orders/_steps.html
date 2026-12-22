@@ -1,0 +1,16 @@
+{# Checkout progress: Cart → Details → Done. Needs: step (1, 2 or 3) #}
+{% load i18n shop %}
+<ol class="mt-3 flex items-center gap-2 text-xs font-semibold" aria-label="{% translate "Checkout progress" %}">
+  {% translate "Cart" as s1 %}{% translate "Delivery & payment" as s2 %}{% translate "Done" as s3 %}
+  {% for label in s1|add:"|"|add:s2|add:"|"|add:s3|split:"|" %}
+  {% with n=forloop.counter %}
+  <li class="flex items-center gap-2 {% if not forloop.last %}flex-1{% endif %}" {% if n == step %}aria-current="step"{% endif %}>
+    <span class="grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-extrabold {% if n < step %}bg-brand-600 text-white{% elif n == step %}bg-ink text-white{% else %}bg-white text-stone-400 ring-1 ring-line{% endif %}">
+      {% if n < step %}{% include "partials/icon.html" with name="check" cls="size-3.5" sw="3.2" %}{% else %}{{ n }}{% endif %}
+    </span>
+    <span class="whitespace-nowrap {% if n == step %}text-ink{% elif n < step %}text-brand-700{% else %}text-stone-400{% endif %} {% if n != step %}hidden sm:inline{% endif %}">{{ label }}</span>
+    {% if not forloop.last %}<span class="h-0.5 flex-1 rounded-full {% if n < step %}bg-brand-500{% else %}bg-line{% endif %}"></span>{% endif %}
+  </li>
+  {% endwith %}
+  {% endfor %}
+</ol>

@@ -1,0 +1,17 @@
+{% load i18n %}{# The shop's own "Are you sure?" sheet (static/js/store.js). Used instead of the browser's own grey pop-up. #}
+{# A form opts in with data-confirm="Question" and optional data-confirm-text, data-confirm-ok, data-confirm-cancel, data-confirm-icon. #}
+<dialog id="confirm-dialog" class="confirm-sheet" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <div class="mx-auto mb-4 h-1.5 w-10 rounded-full bg-stone-200 sm:hidden" aria-hidden="true"></div>
+  <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-red-50 text-red-600" data-confirm-icon-box>
+    <span data-confirm-icon>{% include "partials/icon.html" with name="trash" cls="size-7" %}</span>
+  </span>
+  <h2 id="confirm-title" class="mt-4 text-center text-lg font-extrabold tracking-tight text-ink"></h2>
+  <p id="confirm-text" class="mx-auto mt-1.5 max-w-xs text-center text-sm leading-relaxed text-stone-500"></p>
+  <div class="mt-6 grid grid-cols-2 gap-3">
+    <button type="button" value="cancel" class="btn-light py-3" data-confirm-cancel>{% translate "No, keep it" %}</button>
+    <button type="button" value="ok" class="btn bg-red-600 py-3 text-white hover:bg-red-700" data-confirm-ok>{% translate "Yes" %}</button>
+  </div>
+  {# Icons the forms can pick with data-confirm-icon #}
+  <template data-icon="trash">{% include "partials/icon.html" with name="trash" cls="size-7" %}</template>
+  <template data-icon="x">{% include "partials/icon.html" with name="x" cls="size-7" %}</template>
+</dialog>

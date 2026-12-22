@@ -1,0 +1,39 @@
+{% extends "admin/base.html" %}
+{% block title %}Stock | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="cm-dash">
+  <div>
+    <h1 class="cm-title">Stock</h1>
+    <p class="cm-sub">Every change saves by itself. Switch a product off to stop selling it, even when some is left.</p>
+  </div>
+  <form method="get" action="{{ base }}" class="cm-search" role="search">
+    <span class="material-symbols-outlined">search</span>
+    <input type="search" name="q" value="{{ q }}" placeholder="Search a product" aria-label="Search products">
+    {% if q %}<a href="{{ base }}" aria-label="Clear search"><span class="material-symbols-outlined">close</span></a>{% endif %}
+  </form>
+  {% include "admin/catalog/_chips.html" %}
+
+  <div class="cm-card">
+    {% csrf_token %}
+    <ul class="cm-lines">
+      {% for r in rows %}
+      <li class="cm-line" data-stock="{{ r.p.pk }}" data-url="{% url 'admin:catalog_product_stock_save' %}">
+        {% if r.p.image %}<img src="{{ r.p.image.url }}" alt="" loading="lazy">{% else %}<span class="cm-thumb material-symbols-outlined">image</span>{% endif %}
+        <div class="cm-line-name"><b>{{ r.p.name }}</b><small>{{ r.p.unit_label }} · {{ r.p.category.name }}</small></div>
+        <span class="cm-pill cm-pill-text cm-tone-{{ r.tone }}" data-stock-pill>{{ r.label }}</span>
+        <div class="cm-stepper">
+          <button type="button" class="cm-step-btn" data-stock-add="-1" aria-label="One less {{ r.p.name }}"><span class="material-symbols-outlined">remove</span></button>
+          <input type="text" inputmode="decimal" value="{{ r.stock }}" data-stock-n aria-label="Stock of {{ r.p.name }}" autocomplete="off">
+          <button type="button" class="cm-step-btn" data-stock-add="1" aria-label="One more {{ r.p.name }}"><span class="material-symbols-outlined">add</span></button>
+        </div>
+        <label class="cm-sw"><input type="checkbox" data-stock-on{% if r.p.is_available %} checked{% endif %}><span></span><em>On sale</em></label>
+      </li>
+      {% empty %}
+      <li class="cm-empty"><span class="material-symbols-outlined">search_off</span><p>No products here. <a class="cm-link" href="{{ base }}">Show all</a></p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

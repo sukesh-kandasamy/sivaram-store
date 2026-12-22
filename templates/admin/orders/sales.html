@@ -1,0 +1,64 @@
+{% extends "admin/base.html" %}
+{% load shop %}
+{% block title %}Sales report | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="cm-dash">
+  <div class="cm-head">
+    <div>
+      <p class="cm-eyebrow">Sales report</p>
+      <h1 class="cm-title">{{ d.title }}</h1>
+    </div>
+    <a href="{{ excel_href }}" class="cm-quick-btn cm-quick-primary"><span class="material-symbols-outlined">download</span>Download Excel</a>
+  </div>
+
+  <div class="cm-period">
+    <div class="cm-seg">{% for p in periods %}<a href="{{ p.href }}"{% if p.on %} class="is-on" aria-current="true"{% endif %}>{{ p.label }}</a>{% endfor %}</div>
+    <div class="cm-period-nav">
+      <a href="{{ prev_href }}" class="cm-quick-btn" aria-label="Earlier"><span class="material-symbols-outlined">chevron_left</span></a>
+      <form method="get"><input type="hidden" name="period" value="{{ d.period }}"><input type="date" name="date" value="{{ day|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}" aria-label="Choose a date" onchange="if (this.value) this.form.submit()"></form>
+      {% if next_href %}<a href="{{ next_href }}" class="cm-quick-btn" aria-label="Later"><span class="material-symbols-outlined">chevron_right</span></a>{% endif %}
+      {% if now_href %}<a href="{{ now_href }}" class="cm-link">Back to today</a>{% endif %}
+    </div>
+  </div>
+
+  <div class="cm-kpis">
+    {% for k in kpis %}
+    <div class="cm-card cm-kpi"><span class="cm-kpi-icon cm-tone-{{ k.tone }}"><span class="material-symbols-outlined">{{ k.icon }}</span></span>
+      <span class="cm-kpi-label">{{ k.label }}</span><span class="cm-kpi-value">{{ k.value }}</span><span class="cm-kpi-note">{{ k.note }}</span></div>
+    {% endfor %}
+  </div>
+
+  <div class="cm-grid">
+    <section class="cm-card cm-span-2">
+      <header class="cm-card-head"><span class="cm-card-icon cm-tone-green"><span class="material-symbols-outlined">bar_chart</span></span><div><h2>{{ chart_title }}</h2><p>By the time the order was placed</p></div></header>
+      <div class="cm-chart">{% include "unfold/components/chart/bar.html" with data=chart height=260 %}</div>
+    </section>
+
+    <section class="cm-card">
+      <header class="cm-card-head"><span class="cm-card-icon cm-tone-green"><span class="material-symbols-outlined">account_balance_wallet</span></span><div><h2>Money received</h2><p>By the day it was marked paid</p></div></header>
+      <ul class="cm-money-list">
+        {% for r in received %}
+        <li><span class="cm-card-icon cm-tone-{{ r.tone }}"><span class="material-symbols-outlined">{{ r.icon }}</span></span><span><b>{{ r.label }}</b><small>{{ r.n }} order{{ r.n|pluralize }}</small></span><b class="cm-amount">{{ r.total|rupees }}</b></li>
+        {% endfor %}
+        <li class="is-total"><span><b>Received in all</b></span><b class="cm-amount">{{ d.received_total|rupees }}</b></li>
+        {% if d.n_unpaid %}<li class="is-due"><span><b>Not paid yet</b><small>{{ d.n_unpaid }} of these orders</small></span><b class="cm-amount">{{ d.unpaid|rupees }}</b></li>{% endif %}
+      </ul>
+    </section>
+
+    <section class="cm-card cm-span-3">
+      <header class="cm-card-head"><span class="cm-card-icon cm-tone-amber"><span class="material-symbols-outlined">star</span></span><div><h2>Top products</h2><p>{% if d.products|length > 10 %}Best 10 of {{ d.products|length }}. The Excel file has them all.{% else %}By sales value{% endif %}</p></div></header>
+      {% if top %}
+      <ol class="cm-top">
+        {% for p in top %}
+        <li><span class="cm-top-n">{{ forloop.counter }}</span><span class="cm-top-name"><b>{{ p.name }}</b><small>{{ p.qty }} × {{ p.unit_label }}, in {{ p.n_orders }} order{{ p.n_orders|pluralize }}</small></span><span class="cm-top-bar"><i style="width:{{ p.pct }}%"></i></span><b class="cm-amount">{{ p.total|rupees }}</b></li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <div class="cm-empty"><span class="material-symbols-outlined">query_stats</span><p>No sales in this {{ d.period }}.</p></div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

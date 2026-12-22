@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load i18n shop %}
+{% block title %}{% blocktranslate trimmed with number=order.number %}Order #{{ number }}{% endblocktranslate %} · {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container-app max-w-2xl pt-2 sm:pt-8">
+  {% if just_placed %}
+  {% include "orders/_steps.html" with step=3 %}
+  <section class="relative isolate mt-4 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 to-brand-600 p-6 text-center text-white shadow-lift">
+    <span class="absolute -top-20 -left-16 -z-10 size-56 rounded-full bg-white/10"></span>
+    <span class="absolute -right-16 -bottom-24 -z-10 size-56 rounded-full bg-white/5"></span>
+    <span class="relative mx-auto grid size-16 place-items-center">
+      <span class="absolute inset-0 animate-ping rounded-full bg-white/30 [animation-iteration-count:2]"></span>
+      <span class="relative grid size-16 animate-pop place-items-center rounded-full bg-white text-brand-600 shadow-lg">{% include "partials/icon.html" with name="check" cls="size-9" sw="2.8" %}</span>
+    </span>
+    <h1 class="mt-4 text-2xl font-black tracking-tight">{% translate "Order placed!" %}</h1>
+    <p class="mt-1 text-sm text-white/85">{% blocktranslate trimmed with fulfilment=order.get_fulfilment_display|lower day=order.scheduled_for|date:"l, j M" time=order.scheduled_for|time:"g:i A" %}Thank you. We'll get your order ready for {{ fulfilment }} on<br><strong class="text-white">{{ day }} at {{ time }}</strong>.{% endblocktranslate %}</p>
+    <p class="mt-3 text-xs text-white/70">{% blocktranslate trimmed with number=order.number %}Order #{{ number }}{% endblocktranslate %}</p>
+  </section>
+  {% else %}
+  {% url 'orders:list' as back_url %}
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+    {% blocktranslate trimmed asvar page_title with number=order.number %}Order #{{ number }}{% endblocktranslate %}{% include "partials/page_header.html" with title=page_title back=back_url %}
+    {% include "orders/_status_badge.html" %}
+  </div>
+  <p class="mt-1 text-xs text-stone-500">{% blocktranslate trimmed with when=order.created_at|date:"j M Y, g:i A" %}Placed on {{ when }}{% endblocktranslate %}</p>
+  {% endif %}
+
+  {# Progress #}
+  {% if order.status == "cancelled" %}
+  <div class="mt-5 rounded-2xl bg-red-50 p-4 text-sm text-red-700 ring-1 ring-red-100">{% if order.cancelled_at %}{% blocktranslate trimmed with when=order.cancelled_at|date:"j M, g:i A" %}This order was cancelled on {{ when }}.{% endblocktranslate %}{% else %}{% translate "This order was cancelled." %}{% endif %}</div>
+  {% else %}
+  <section class="mt-5 overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-black/[0.04]">
+    {# Headline: what's happening now #}
+    {% for st in order.steps %}{% if st.state == "current" or st.state == "done" and forloop.last %}
+    <div class="flex items-center gap-3 bg-gradient-to-r from-brand-50 to-white p-4 sm:p-5">
+      <span class="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white shadow-lift">
+        {% include "partials/icon.html" with name=st.icon cls="size-6" %}
+        {% if st.state == "current" %}<span class="absolute -top-1 -right-1 flex size-3"><span class="absolute inline-flex size-full animate-ping rounded-full bg-brand-400 opacity-75"></span><span class="relative inline-flex size-3 rounded-full bg-brand-500 ring-2 ring-white"></span></span>{% endif %}
+      </span>
+      <div class="min-w-0">
+        <p class="text-base font-bold text-ink">{{ st.label }}</p>
+        <p class="text-sm text-stone-600">{{ st.hint }}</p>
+      </div>
+    </div>
+    {% endif %}{% endfor %}
+
+    <ol class="p-4 sm:p-5">
+      {% for st in order.steps %}
+      <li class="relative flex gap-3.5 pb-5 last:pb-0">
+        {% if not forloop.last %}<span class="absolute top-10 bottom-1 left-[19px] w-0.5 rounded-full {% if st.state == 'done' %}bg-brand-500{% else %}bg-stone-200{% endif %}"></span>{% endif %}
+        <span class="relative grid size-10 shrink-0 place-items-center rounded-xl transition
+          {% if st.state == 'done' %}bg-brand-500 text-white{% elif st.state == 'current' %}bg-white text-brand-600 ring-2 ring-brand-500 shadow-[0_0_0_5px] shadow-brand-100{% else %}bg-stone-100 text-stone-400{% endif %}">
+          {% include "partials/icon.html" with name=st.icon cls="size-5" %}
+        </span>
+        <span class="min-w-0 flex-1 pt-0.5">
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="text-sm {% if st.state == 'todo' %}font-medium text-stone-400{% else %}font-semibold text-ink{% endif %}">{{ st.label }}</span>
+            {% if st.at %}<span class="shrink-0 text-xs text-stone-500 tabular-nums">{{ st.at|date:"j M" }}, {{ st.at|time:"g:i A" }}</span>{% endif %}
+          </span>
+          <span class="block text-xs {% if st.state == 'todo' %}text-stone-400{% else %}text-stone-500{% endif %}">{{ st.hint }}</span>
+        </span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {# Details #}
+  <section class="mt-4 grid gap-3 sm:grid-cols-2">
+    <div class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04]">
+      <p class="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-stone-400 uppercase">{% if order.fulfilment == "pickup" %}{% include "partials/icon.html" with name="store" cls="size-4 text-brand-600" %}{% else %}{% include "partials/icon.html" with name="truck" cls="size-4 text-brand-600" %}{% endif %}{{ order.get_fulfilment_display }}</p>
+      <p class="mt-1 text-sm font-semibold text-ink">{{ order.scheduled_for|date:"D, j M" }} · {{ order.scheduled_for|time:"g:i A" }}</p>
+      {% if order.fulfilment == "delivery" %}
+        <p class="mt-1 text-sm leading-snug text-stone-600">{{ order.customer_name }} · {{ order.customer_phone }}<br>{{ order.address }}</p>
+      {% else %}
+        <p class="mt-1 text-sm leading-snug text-stone-600">{% blocktranslate trimmed with shop=store.name %}Collect from {{ shop }}{% endblocktranslate %}{% if store.address %}, {{ store.address }}{% endif %}</p>
+      {% endif %}
+    </div>
+    <div class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04]">
+      <p class="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-stone-400 uppercase">{% include "partials/icon.html" with name="card" cls="size-4 text-brand-600" %}{% translate "Payment" %}</p>
+      <p class="mt-1 text-sm font-semibold text-ink">{{ order.get_payment_method_display }}</p>
+      <p class="mt-1 text-sm text-stone-600">{{ order.get_payment_status_display }}</p>
+      {% if order.notes %}<p class="mt-2 text-xs text-stone-500">{% blocktranslate trimmed with note=order.notes %}Note: {{ note }}{% endblocktranslate %}</p>{% endif %}
+    </div>
+  </section>
+
+  <section class="mt-4 rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04] sm:p-5">
+    <h2 class="flex items-center gap-2 text-base font-bold text-ink">{% include "partials/icon.html" with name="bag" cls="size-5 text-brand-600" %}{% blocktranslate trimmed with count=order.item_count %}Items ({{ count }}){% endblocktranslate %}</h2>
+    <ul class="mt-3 divide-y divide-black/[0.05]">
+      {% for item in order.items.all %}
+      <li class="flex justify-between gap-3 py-2.5 text-sm">
+        <span class="min-w-0"><span class="font-medium text-ink">{{ item.local_name }}</span> <span class="text-stone-400">· {{ item.local_unit }}</span><br><span class="text-xs text-stone-500">{{ item.quantity }} × {{ item.price|rupees }}</span></span>
+        <span class="shrink-0 font-semibold tabular-nums">{{ item.line_total|rupees }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <dl class="mt-3 space-y-1.5 border-t border-black/[0.06] pt-3 text-sm">
+      <div class="flex justify-between"><dt class="text-stone-600">{% translate "Item total" %}</dt><dd class="tabular-nums">{{ order.subtotal|rupees }}</dd></div>
+      <div class="flex justify-between"><dt class="text-stone-600">{% translate "Delivery fee" %}</dt><dd class="tabular-nums">{% if order.delivery_fee %}{{ order.delivery_fee|rupees }}{% else %}<span class="text-brand-600">{% translate "FREE" %}</span>{% endif %}</dd></div>
+      <div class="flex justify-between pt-1 text-base"><dt class="font-bold">{% translate "Total" %}</dt><dd class="font-extrabold tabular-nums">{{ order.total|rupees }}</dd></div>
+    </dl>
+  </section>
+
+  {% if order.bill_ready %}
+  <a href="{% url 'orders:bill' order.number %}" class="btn-primary mt-4 w-full py-3">{% include "partials/icon.html" with name="receipt" cls="size-4" %}{% translate "Download bill (PDF)" %}</a>
+  {% elif order.status == "placed" %}
+  <p class="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-stone-500">{% include "partials/icon.html" with name="receipt" cls="size-4 shrink-0" %}{% translate "You can download the bill here once the shop confirms your order." %}</p>
+  {% endif %}
+
+  <div class="mt-4 grid grid-cols-2 gap-3">
+    <form method="post" action="{% url 'orders:reorder' order.number %}">{% csrf_token %}<button class="btn-light w-full py-3">{% include "partials/icon.html" with name="sparkles" cls="size-4" %}{% translate "Order again" %}</button></form>
+    {% if order.can_cancel %}
+    <form method="post" action="{% url 'orders:cancel' order.number %}"
+          data-confirm="{% translate "Cancel this order?" %}"
+          data-confirm-text="{% blocktranslate trimmed with number=order.number %}Order #{{ number }} will be cancelled and we won't prepare it. This can't be undone.{% endblocktranslate %}"
+          data-confirm-ok="{% translate "Yes, cancel" %}" data-confirm-busy="{% translate "Cancelling…" %}" data-confirm-icon="x">{% csrf_token %}<button class="btn w-full bg-white py-3 text-red-600 ring-1 ring-black/10 hover:bg-red-50">{% include "partials/icon.html" with name="x" cls="size-4" %}{% translate "Cancel order" %}</button></form>
+    {% elif store.phone %}
+    <a href="tel:{{ store.phone }}" class="btn-light w-full py-3">{% include "partials/icon.html" with name="phone" cls="size-4" %}{% translate "Call shop" %}</a>
+    {% endif %}
+  </div>
+  {% if just_placed %}<a href="{% url 'orders:list' %}" class="link-more mt-5 block text-center">{% translate "View all my orders" %}</a>{% endif %}
+</div>
+{% endblock %}

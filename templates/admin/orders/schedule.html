@@ -1,0 +1,108 @@
+{% extends "admin/base.html" %}
+{% load humanize %}
+{% block title %}Delivery schedule | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="cm-dash">
+  <div class="cm-head">
+    <div>
+      <p class="cm-eyebrow">{{ day|date:"l, j F Y" }}{% if is_today %} · Today{% endif %}</p>
+      <h1 class="cm-title">Delivery schedule</h1>
+      <p class="cm-sub">Orders in the order they need to go out.{% if gap %} Each home delivery takes about {{ gap }} minutes.{% endif %}</p>
+    </div>
+    <div class="cm-quick">
+      <a href="{{ list_url }}" class="cm-quick-btn"><span class="material-symbols-outlined">table_rows</span>Same day as a list</a>
+      <button type="button" onclick="window.print()" class="cm-quick-btn"><span class="material-symbols-outlined">print</span>Print</button>
+    </div>
+  </div>
+
+  <div data-cm-live="schedule" data-url="{{ here }}" data-auto>
+  {# Day picker #}
+  <div class="cm-card cm-days">
+    <a href="{{ prev_href }}" class="cm-day-arrow" aria-label="Previous day"><span class="material-symbols-outlined">chevron_left</span></a>
+    <div class="cm-day-list">
+      {% for d in days %}
+      <a href="{{ d.href }}" class="cm-day{% if d.on %} is-on{% endif %}"{% if d.on %} aria-current="date"{% endif %}>
+        <span class="cm-day-label">{{ d.label }}</span>
+        <span class="cm-day-num">{{ d.date|date:"j" }}</span>
+        <span class="cm-day-month">{{ d.date|date:"M" }}</span>
+        <span class="cm-day-count{% if not d.count %} is-zero{% endif %}">{{ d.count }} order{{ d.count|pluralize }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <a href="{{ next_href }}" class="cm-day-arrow" aria-label="Next day"><span class="material-symbols-outlined">chevron_right</span></a>
+  </div>
+
+  {# Day summary #}
+  <div class="cm-kpis cm-kpis-5">
+    {% for k in summary %}
+    <div class="cm-card cm-kpi">
+      <span class="cm-kpi-icon cm-tone-{{ k.tone }}"><span class="material-symbols-outlined">{{ k.icon }}</span></span>
+      <div><p class="cm-kpi-label">{{ k.label }}</p><p class="cm-kpi-value">{{ k.value }}</p></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {# Filters #}
+  <div class="cm-filters">
+    <div class="cm-seg">
+      {% for key, label, icon, href in type_links %}
+      <a href="{{ href }}" class="{% if kind == key %}is-on{% endif %}"><span class="material-symbols-outlined">{{ icon }}</span>{{ label }}</a>
+      {% endfor %}
+    </div>
+    <a href="{{ cancelled_href }}" class="cm-toggle{% if show_cancelled %} is-on{% endif %}">
+      <span class="material-symbols-outlined">{% if show_cancelled %}check_box{% else %}check_box_outline_blank{% endif %}</span>Show cancelled
+    </a>
+    <span class="cm-filters-count">{{ count }} order{{ count|pluralize }}</span>
+  </div>
+
+  {# Timeline #}
+  {% for part in parts %}
+  <section class="cm-card cm-slots">
+    <div class="cm-card-head">
+      <span class="cm-card-icon"><span class="material-symbols-outlined">{{ part.icon }}</span></span>
+      <div><h2>{{ part.name }}</h2><p>{{ part.rows|length }} order{{ part.rows|length|pluralize }}</p></div>
+    </div>
+    <ol class="cm-timeline">
+      {% for r in part.rows %}{% with o=r.o %}
+      <li class="cm-slot{% if r.late %} is-late{% elif r.soon %} is-soon{% endif %}{% if o.status == 'cancelled' %} is-cancelled{% endif %}">
+        <div class="cm-slot-time">
+          <span class="cm-slot-clock">{{ r.time }}<small>{{ r.ampm }}</small></span>
+          {% if r.until %}<span class="cm-slot-until">until {{ r.until }}</span>{% endif %}
+          {% if r.late %}<span class="cm-slot-flag cm-tone-red"><span class="material-symbols-outlined">schedule</span>Late</span>
+          {% elif r.soon %}<span class="cm-slot-flag cm-tone-amber"><span class="material-symbols-outlined">alarm</span>Within 1 hr</span>{% endif %}
+        </div>
+        <span class="cm-slot-dot cm-tone-{{ r.tone }}"></span>
+        <a href="{{ r.url }}" class="cm-slot-card">
+          <div class="cm-slot-top">
+            <span class="cm-strong">#{{ o.number }}</span>
+            <span class="cm-type"><span class="material-symbols-outlined">{% if o.fulfilment == "pickup" %}storefront{% else %}local_shipping{% endif %}</span>{% if o.fulfilment == "pickup" %}Pickup{% else %}Delivery{% endif %}</span>
+            <span class="cm-pill cm-tone-{{ r.tone }}"><span class="material-symbols-outlined">{{ r.icon }}</span>{{ o.get_status_display }}</span>
+            <span class="cm-slot-amount">₹{{ o.total|floatformat:"-2"|intcomma }}{% if o.payment_status == "paid" %}<em class="cm-paid">Paid</em>{% endif %}</span>
+          </div>
+          <div class="cm-slot-who">
+            <span><span class="material-symbols-outlined">person</span>{{ o.customer_name }}</span>
+            {% if o.customer_phone %}<span><span class="material-symbols-outlined">call</span>{{ o.customer_phone }}</span>{% endif %}
+            {% if o.fulfilment == "delivery" %}<span class="cm-slot-addr"><span class="material-symbols-outlined">location_on</span>{{ o.address }}</span>{% endif %}
+          </div>
+          <p class="cm-slot-items"><span class="material-symbols-outlined">shopping_basket</span>{{ r.n_items }} item{{ r.n_items|pluralize }}:
+            {% for it in r.items|slice:":5" %}{{ it.name }} ×{{ it.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if r.n_items > 5 %} +{{ r.n_items|add:"-5" }} more{% endif %}
+          </p>
+          {% if o.notes %}<p class="cm-slot-note"><span class="material-symbols-outlined">sticky_note_2</span>{{ o.notes }}</p>{% endif %}
+        </a>
+        <div class="cm-slot-acts">{% with c=r.c %}{% include "admin/orders/_next.html" %}{% include "admin/orders/_tools.html" %}{% endwith %}</div>
+      </li>
+      {% endwith %}{% endfor %}
+    </ol>
+  </section>
+  {% empty %}
+  <div class="cm-card cm-empty">
+    <span class="material-symbols-outlined">event_available</span>
+    <strong>No orders {% if kind %}for {{ kind }} {% endif %}on {{ day|date:"l, j M" }}.</strong>
+    <span>New orders will appear here at their chosen time.</span>
+  </div>
+  {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{# One order in a list (Orders page, dashboard). c = orders.steps.order_card(order) #}
+{% load humanize %}{% with o=c.o %}
+<li class="cm-ord{% if c.late %} is-late{% endif %}">
+  {% if selectable %}<label class="cm-ord-pick"><input type="checkbox" name="_selected_action" value="{{ o.pk }}" class="cm-check"><span class="sr-only">Select order {{ o.number }}</span></label>{% endif %}
+  <a href="{{ c.url }}" class="cm-ord-main">
+    <span class="cm-ord-id"><b>#{{ o.number }}</b><span class="cm-pill cm-tone-{{ c.tone }}"><span class="material-symbols-outlined">{{ c.icon }}</span>{{ o.get_status_display }}</span></span>
+    <span class="cm-ord-who"><b>{{ o.customer_name }}</b><small>{{ c.items }}</small></span>
+    <span class="cm-ord-when"><b>{{ c.when }}</b><small><span class="material-symbols-outlined">{% if c.pickup %}storefront{% else %}local_shipping{% endif %}</span>{% if c.pickup %}Pickup{% else %}Delivery{% endif %}{% if c.late %} · late{% endif %}</small></span>
+    <span class="cm-ord-sum"><b>₹{{ o.total|floatformat:"-2"|intcomma }}</b><small>{% if o.payment_status == "paid" %}<em class="cm-paid">Paid{% if o.paid_by %} · {{ o.get_paid_by_display }}{% endif %}</em>{% elif o.payment_status == "refunded" %}Refunded{% elif o.status == "cancelled" %}No payment{% else %}To collect{% endif %}</small></span>
+  </a>
+  <div class="cm-ord-acts">{% include "admin/orders/_next.html" %}{% include "admin/orders/_tools.html" %}</div>
+  {% if o.notes %}<p class="cm-ord-note"><span class="material-symbols-outlined">sticky_note_2</span>{{ o.notes }}</p>{% endif %}
+</li>
+{% endwith %}

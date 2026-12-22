@@ -1,0 +1,8 @@
+{% load i18n %}{# Page title with a back arrow (handy on phones). Usage: include with title="..." back=url #}
+<div class="flex items-center gap-1.5">
+  {% if back %}<a href="{{ back }}" class="icon-btn -ml-2" aria-label="{% translate "Back" %}">{% include "partials/icon.html" with name="arrow-left" cls="size-5" sw="2.2" %}</a>{% endif %}
+  <div class="min-w-0">
+    <h1 class="truncate text-xl font-black tracking-tight text-ink sm:text-[28px]">{{ title }}</h1>
+    {% if subtitle %}<p class="truncate text-[13px] text-muted">{{ subtitle }}</p>{% endif %}
+  </div>
+</div>

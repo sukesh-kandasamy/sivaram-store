@@ -1,0 +1,101 @@
+{% load i18n static shop %}
+  {% if lines %}
+  {% include "orders/_steps.html" with step=1 %}
+  <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start *:min-w-0">
+    <div class="space-y-4">
+      {# Free delivery progress #}
+      {% if savings %}
+      <div class="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-accent-700 to-accent-500 px-4 py-3 text-white shadow-[0_10px_24px_-12px] shadow-accent-700">
+        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-white/20">{% include "partials/icon.html" with name="tag" cls="size-5" sw="2" %}</span>
+        <p class="text-sm leading-tight"><span class="block font-extrabold">{% blocktranslate trimmed with amount=savings|rupees %}You're saving {{ amount }}{% endblocktranslate %}</span><span class="text-white/80">{% translate "on MRP with this order" %}</span></p>
+      </div>
+      {% endif %}
+      <div class="rounded-2xl bg-white p-4 ring-1 ring-line">
+        {% if bill.short_of_free_delivery %}
+          <p class="text-sm text-stone-700">{% blocktranslate trimmed with amount=bill.short_of_free_delivery|rupees %}Add <strong class="text-ink">{{ amount }}</strong> more for <strong class="text-brand-700">free delivery</strong>{% endblocktranslate %}</p>
+        {% else %}
+          <p class="flex items-center gap-2 text-sm font-semibold text-accent-700">{% include "partials/icon.html" with name="truck" cls="size-5" %}{% translate "Yay! You get free delivery" %}</p>
+        {% endif %}
+        <div class="mt-2.5 h-2 overflow-hidden rounded-full bg-stone-100"><div class="h-full rounded-full bg-accent-500 transition-all" style="width: {{ bill.free_delivery_progress }}%"></div></div>
+      </div>
+
+      <div class="rounded-2xl bg-white ring-1 ring-line">
+      <div class="flex items-center justify-between gap-3 border-b border-line py-2 pr-2 pl-4">
+        <h2 class="text-sm font-bold text-ink">{% translate "Items in your cart" %}</h2>
+        <form method="post" action="{% url 'orders:cart_clear' %}" data-confirm="{% translate "Clear your cart?" %}"
+              data-confirm-text="{% translate "All items will be removed from your cart." %}"
+              data-confirm-ok="{% translate "Clear cart" %}" data-confirm-cancel="{% translate "No, keep it" %}" data-confirm-icon="trash">
+          {% csrf_token %}
+          <button class="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-stone-500 transition hover:bg-red-50 hover:text-red-600">{% include "partials/icon.html" with name="trash" cls="size-4" sw="2" %}{% translate "Clear cart" %}</button>
+        </form>
+      </div>
+      <ul class="divide-y divide-line">
+        {% for line in lines %}{% with p=line.product %}
+        <li class="flex gap-3 p-3 sm:p-4">
+          <a href="{{ p.get_absolute_url }}" class="size-16 shrink-0 overflow-hidden rounded-xl bg-stone-100 sm:size-20">
+            {% if p.image %}<img src="{{ p.image.url }}" alt="" class="size-full object-cover">{% else %}<img src="{% static 'img/placeholder.svg' %}" alt="" class="size-full object-cover">{% endif %}
+          </a>
+          <div class="min-w-0 flex-1">
+            <a href="{{ p.get_absolute_url }}" class="line-clamp-2 text-sm font-semibold text-ink">{{ p.local_name }}</a>
+            <p class="text-xs text-stone-500">{{ p.unit_label }} · {{ p.price|rupees }}</p>
+            <p class="mt-1 text-sm font-bold text-ink tabular-nums">{{ line.total|rupees }}</p>
+          </div>
+          <div class="flex shrink-0 flex-col items-end justify-between gap-1">
+            <form method="post" action="{% url 'orders:cart_update' %}" data-cart-form class="-mt-1 -mr-1">
+              {% csrf_token %}
+              <input type="hidden" name="product" value="{{ p.pk }}"><input type="hidden" name="page" value="cart">
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button name="action" value="remove" class="grid size-9 place-items-center rounded-full text-stone-400 transition hover:bg-red-50 hover:text-red-600 active:scale-95"
+                      aria-label="{% blocktranslate trimmed with name=p.local_name %}Remove {{ name }} from cart{% endblocktranslate %}" title="{% translate "Remove" %}">{% include "partials/icon.html" with name="trash" cls="size-[18px]" sw="1.8" %}</button>
+            </form>
+            <div class="flex flex-col items-end gap-1">
+              {% include "orders/_cart_control.html" with qty=line.quantity page="cart" size="" %}
+              {% if line.quantity >= line.max_quantity %}<span class="text-[11px] text-amber-600">{% translate "Max available" %}</span>{% endif %}
+            </div>
+          </div>
+        </li>
+        {% endwith %}{% endfor %}
+      </ul>
+      </div>
+      <a href="{% url 'catalog:products' %}" class="link-more inline-flex items-center gap-1">+ {% translate "Add more items" %}</a>
+    </div>
+
+    {# Bill #}
+    <aside class="space-y-3 lg:sticky lg:top-below-header">
+      <div class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04] sm:p-5">
+        <h2 class="mb-3 text-base font-bold text-ink">{% translate "Bill details" %}</h2>
+        {% include "orders/_bill.html" %}
+        <p class="mt-3 text-xs text-stone-500">{% translate "No delivery fee for store pickup. Final amount is shown at checkout." %}</p>
+      </div>
+      {% if not store_settings.accepting_orders %}
+        <div class="rounded-2xl bg-amber-50 p-4 text-sm text-amber-800 ring-1 ring-amber-100">{{ store_settings.closed_message }}</div>
+      {% elif bill.below_minimum %}
+        <div class="rounded-2xl bg-amber-50 p-4 text-sm text-amber-800 ring-1 ring-amber-100">{% blocktranslate trimmed with minimum=bill.min_order|rupees amount=bill.short_of_minimum|rupees %}Minimum order is {{ minimum }}. Add {{ amount }} more to check out.{% endblocktranslate %}</div>
+      {% endif %}
+      <div class="hidden md:block">
+        {% if store_settings.accepting_orders and not bill.below_minimum %}
+        <a href="{% url 'orders:checkout' %}" class="btn-primary w-full py-3.5 text-base">{% if user.is_authenticated %}{% translate "Proceed to checkout" %}{% else %}{% translate "Sign in to checkout" %}{% endif %}</a>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+  {% else %}
+  {# Empty cart: one calm message, then things to add. Small gaps inside a group, big gaps between groups. #}
+  <section class="mt-4 rounded-3xl bg-white px-6 py-10 text-center ring-1 ring-line sm:mt-6 sm:py-12">
+    <span class="mx-auto grid size-24 place-items-center rounded-full bg-brand-50 text-brand-600">{% include "partials/icon.html" with name="bag" cls="size-10" %}</span>
+    <h2 class="mt-6 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{% translate "Your cart is empty" %}</h2>
+    <p class="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-balance text-muted">{% translate "Rice, dhal and daily groceries are just a tap away." %}</p>
+    <div class="mx-auto mt-8 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+      <a href="{% url 'catalog:home' %}" class="btn-primary h-12 px-3 text-[15px] sm:px-8">{% translate "Start shopping" %}</a>
+      <a href="{% url 'catalog:categories' %}" class="btn-light h-12 px-3 text-[15px] sm:px-8">{% translate "Browse categories" %}</a>
+    </div>
+    <p class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-muted">
+      {% if bill.free_delivery_above %}<span class="inline-flex items-center gap-2">{% include "partials/icon.html" with name="truck" cls="size-4 text-accent-600" sw="2" %}{% blocktranslate trimmed with amount=bill.free_delivery_above|rupees %}Free delivery above {{ amount }}{% endblocktranslate %}</span>{% endif %}
+      {% if bill.min_order %}<span class="inline-flex items-center gap-2">{% include "partials/icon.html" with name="bag" cls="size-4 text-brand-600" sw="2" %}{% blocktranslate trimmed with amount=bill.min_order|rupees %}Minimum order {{ amount }}{% endblocktranslate %}</span>{% endif %}
+    </p>
+  </section>
+  {% if suggested %}
+    {% if order_again %}{% translate "Order again" as t_title %}{% translate "Your usual picks, one tap away" as t_sub %}{% include "catalog/_rail.html" with rail_id="rail-cart" items=suggested title=t_title subtitle=t_sub icon="history" %}
+    {% else %}{% translate "Popular right now" as t_title %}{% translate "What the neighbourhood is buying" as t_sub %}{% include "catalog/_rail.html" with rail_id="rail-cart" items=suggested title=t_title subtitle=t_sub icon="trend" %}{% endif %}
+  {% endif %}
+  {% endif %}
