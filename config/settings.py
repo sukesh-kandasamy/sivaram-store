@@ -120,6 +120,12 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Product and category photos: on Cloudinary when CLOUDINARY_URL is set (live site, whose own
 # disk is wiped on every deploy), otherwise in the media/ folder on this PC.
 CLOUDINARY_URL = os.getenv("CLOUDINARY_URL", "").strip()
+
+# "Sign in with Google" for customers: the OAuth client ID from Google Cloud Console
+# (APIs & Services > Credentials). Leave empty to hide the Google button.
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+# Google's sign-in popup needs to talk back to this page.
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups"
 STORAGES = {
     "default": {"BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage"
                 if CLOUDINARY_URL else "django.core.files.storage.FileSystemStorage"},

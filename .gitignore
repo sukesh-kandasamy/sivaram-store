@@ -22,3 +22,4 @@ Thumbs.db
 
 # Data exports (hold customer details)
 dump*.json
+.env.deploy

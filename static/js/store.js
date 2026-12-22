@@ -525,3 +525,35 @@ document.addEventListener("click", async (e) => {
     if (dialog.open) dialog.close();
   });
 })();
+
+// ---------- Busy buttons: show a spinner while a form is being sent ----------
+// Any POST form (except the cart and confirm-sheet forms, which have their own) gets a spinner in the
+// button that sent it, so people can see the shop is working. Set data-busy="Signing in…" on the form
+// to change the button's words while it waits.
+document.addEventListener("submit", (e) => {
+  const form = e.target;
+  if (e.defaultPrevented || !form.matches?.("form") || form.method.toLowerCase() !== "post") return;
+  if (form.matches("[data-cart-form], [data-confirm], [data-no-busy]")) return;
+  const btn = e.submitter || form.querySelector("button[type=submit], button:not([type])");
+  if (!btn || btn.dataset.busyOn) return;
+  btn.dataset.busyOn = "1";
+  btn.dataset.idleHtml = btn.innerHTML;
+  btn.setAttribute("aria-busy", "true");
+  btn.classList.add("is-busy");
+  const spin = document.createElement("span");
+  spin.className = "btn-spinner";
+  spin.setAttribute("aria-hidden", "true");
+  btn.replaceChildren(spin, document.createTextNode(" " + (form.dataset.busy || btn.textContent.trim())));
+  // Disable after the browser has read the form, so the pressed button's value still gets sent.
+  setTimeout(() => { btn.disabled = true; }, 0);
+});
+// Back button brings the page from cache: put the buttons back as they were.
+window.addEventListener("pageshow", () => {
+  document.querySelectorAll("button[data-busy-on]").forEach((btn) => {
+    btn.innerHTML = btn.dataset.idleHtml;
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.classList.remove("is-busy");
+    delete btn.dataset.busyOn;
+  });
+});

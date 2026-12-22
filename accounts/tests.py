@@ -190,3 +190,80 @@ class AdminSignInPageTests(TestCase):
         r = self.client.post(f"{self.url}?next=/admin/catalog/product/", {"username": "owner-test", "password": PW,
                                                                           "next": "/admin/catalog/product/"})
         self.assertRedirects(r, "/admin/catalog/product/", fetch_redirect_response=False)
+
+
+from unittest import mock
+
+from django.test import override_settings
+
+GOOGLE = "accounts.views._verify_google_token"
+
+
+@override_settings(GOOGLE_CLIENT_ID="test-client.apps.googleusercontent.com")
+class GoogleSigninTests(TestCase):
+    def setUp(self):
+        StoreSettings.get()
+
+    def post(self, claims, **extra):
+        with mock.patch(GOOGLE, return_value=claims):
+            return self.client.post(reverse("accounts:google"), {"credential": "tok", **extra})
+
+    def test_button_shown_only_when_configured(self):
+        self.assertContains(self.client.get(reverse("accounts:login")), 'id="google-button"')
+        self.assertContains(self.client.get(reverse("accounts:signup")), 'id="google-button"')
+        with self.settings(GOOGLE_CLIENT_ID=""):
+            self.assertNotContains(self.client.get(reverse("accounts:login")), 'id="google-button"')
+
+    def test_bad_token_rejected(self):
+        res = self.post(None)
+        self.assertEqual(res.status_code, 400)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_existing_customer_signed_in_by_email(self):
+        user = make_customer(email="ravi@gmail.com")
+        res = self.post({"email": "Ravi@Gmail.com", "email_verified": True, "name": "Ravi"}, next="/cart/")
+        self.assertEqual(res.json(), {"redirect": "/cart/"})
+        self.assertEqual(int(self.client.session["_auth_user_id"]), user.pk)
+
+    def test_staff_cannot_use_google(self):
+        User.objects.create_user("boss", email="boss@gmail.com", password=PW, is_staff=True)
+        res = self.post({"email": "boss@gmail.com", "email_verified": True})
+        self.assertEqual(res.status_code, 403)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_new_customer_gives_mobile_then_gets_account(self):
+        res = self.post({"email": "new@gmail.com", "email_verified": True, "name": "Meena Devi"})
+        self.assertEqual(res.json(), {"redirect": reverse("accounts:google_finish")})
+        page = self.client.get(reverse("accounts:google_finish"))
+        self.assertContains(page, "new@gmail.com")
+        self.assertContains(page, "Meena Devi")
+        res = self.client.post(reverse("accounts:google_finish"), {"full_name": "Meena Devi", "phone": "98400 12345"})
+        self.assertRedirects(res, reverse("accounts:home"), fetch_redirect_response=False)
+        user = User.objects.get(email="new@gmail.com")
+        self.assertEqual((user.username, user.profile.phone, user.first_name), ("9840012345", "9840012345", "Meena"))
+        self.assertFalse(user.has_usable_password())
+        self.assertEqual(int(self.client.session["_auth_user_id"]), user.pk)
+
+    def test_finish_refuses_a_number_already_in_use(self):
+        make_customer(phone="9840012345", email="")
+        self.post({"email": "new@gmail.com", "email_verified": True, "name": "Meena"})
+        res = self.client.post(reverse("accounts:google_finish"), {"full_name": "Meena", "phone": "9840012345"})
+        self.assertContains(res, "already exists")
+        self.assertFalse(User.objects.filter(email="new@gmail.com").exists())
+
+    def test_finish_page_needs_a_google_sign_in_first(self):
+        self.assertRedirects(self.client.get(reverse("accounts:google_finish")), reverse("accounts:login"),
+                             fetch_redirect_response=False)
+
+    def test_google_customer_sets_first_password_and_changes_number_without_one(self):
+        self.post({"email": "new@gmail.com", "email_verified": True, "name": "Meena"})
+        self.client.post(reverse("accounts:google_finish"), {"full_name": "Meena", "phone": "9840012345"})
+        page = self.client.get(reverse("accounts:password"))
+        self.assertNotContains(page, 'name="old_password"')
+        res = self.client.post(reverse("accounts:profile"), {"full_name": "Meena", "phone": "9840099999",
+                                                             "email": "new@gmail.com"})
+        self.assertRedirects(res, reverse("accounts:home"), fetch_redirect_response=False)
+        self.assertEqual(User.objects.get(email="new@gmail.com").profile.phone, "9840099999")
+        res = self.client.post(reverse("accounts:password"), {"new_password1": "Kitchen-Mango-77", "new_password2": "Kitchen-Mango-77"})
+        self.assertRedirects(res, reverse("accounts:home"), fetch_redirect_response=False)
+        self.assertTrue(User.objects.get(email="new@gmail.com").check_password("Kitchen-Mango-77"))

@@ -1,8 +1,12 @@
+import logging
+
 from django.contrib import messages
 from django.contrib.auth import login, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -11,7 +15,8 @@ from django.views.decorators.http import require_POST
 
 from orders.models import StoreSettings
 
-from .forms import AddressForm, ProfileForm, SigninForm, SignupForm, StyledPasswordChangeForm
+from .forms import (AddressForm, GoogleFinishForm, ProfileForm, SigninForm, SignupForm, StyledPasswordChangeForm,
+                    StyledSetPasswordForm)
 from .models import Address, Profile
 
 
@@ -22,10 +27,79 @@ def _safe_next(request, default="accounts:home"):
     return default
 
 
+log = logging.getLogger(__name__)
+BACKEND = "accounts.backends.PhoneOrEmailBackend"
+GOOGLE_SESSION_KEY = "google_signup"
+
+
 class SigninView(LoginView):
     template_name = "accounts/signin.html"
     form_class = SigninForm
     redirect_authenticated_user = True
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(google_client_id=settings.GOOGLE_CLIENT_ID, **kwargs)
+
+
+# ---- Sign in with Google ----
+def _verify_google_token(credential):
+    """Return Google's checked claims for this sign-in, or None if the token isn't valid for this shop."""
+    from google.auth.transport import requests as google_requests
+    from google.oauth2 import id_token
+    try:
+        claims = id_token.verify_oauth2_token(credential, google_requests.Request(), settings.GOOGLE_CLIENT_ID,
+                                              clock_skew_in_seconds=10)
+    except ValueError as exc:
+        log.warning("Google sign-in token rejected: %s", exc)
+        return None
+    if not claims.get("email") or not claims.get("email_verified"):
+        return None
+    return claims
+
+
+@require_POST
+def google_signin(request):
+    """The Google button posts its sign-in token here (with the page's CSRF token)."""
+    if not settings.GOOGLE_CLIENT_ID:
+        return JsonResponse({"error": _("Google sign-in is not set up.")}, status=404)
+    claims = _verify_google_token(request.POST.get("credential", ""))
+    if claims is None:
+        return JsonResponse({"error": _("Google sign-in didn't work. Please try again.")}, status=400)
+    email = claims["email"].lower()
+    users = list(get_user_model().objects.filter(email__iexact=email)[:2])
+    if len(users) == 1:
+        user = users[0]
+        if user.is_staff or not user.is_active:
+            # the shop's admin logins stay password-only
+            return JsonResponse({"error": _("Please sign in to this account with your password.")}, status=403)
+        login(request, user, backend=BACKEND)
+        return JsonResponse({"redirect": _safe_next(request)})
+    if len(users) > 1:
+        return JsonResponse({"error": _("Please sign in with your mobile number and password.")}, status=409)
+    # New customer: keep Google's details for a moment and ask for their mobile number.
+    request.session[GOOGLE_SESSION_KEY] = {"email": email, "name": claims.get("name", ""),
+                                           "next": _safe_next(request, "")}
+    return JsonResponse({"redirect": reverse("accounts:google_finish")})
+
+
+def google_finish(request):
+    pending = request.session.get(GOOGLE_SESSION_KEY)
+    if request.user.is_authenticated or not pending:
+        return redirect("accounts:login")
+    form = GoogleFinishForm(request.POST or None, initial={"full_name": pending["name"]})
+    if request.method == "POST" and form.is_valid():
+        if get_user_model().objects.filter(email__iexact=pending["email"]).exists():
+            del request.session[GOOGLE_SESSION_KEY]  # someone made this account meanwhile; just sign in again
+            return redirect("accounts:login")
+        user = form.save(email=pending["email"])
+        nxt = pending.get("next") or "accounts:home"
+        login(request, user, backend=BACKEND)  # starts a fresh session, which also drops the pending details
+        messages.success(request, _("Welcome, %(name)s! Your account is ready.") % {"name": user.first_name})
+        return redirect(nxt)
+    return render(request, "accounts/form_page.html", {
+        "form": form, "title": _("One last step"), "submit": _("Create my account"), "back": "accounts:login",
+        "busy": _("Creating your account…"),
+        "note": _("Signed in with Google as %(email)s.") % {"email": pending["email"]}})
 
 
 def signup(request):
@@ -34,10 +108,11 @@ def signup(request):
     form = SignupForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.save()
-        login(request, user, backend="accounts.backends.PhoneOrEmailBackend")
+        login(request, user, backend=BACKEND)
         messages.success(request, _("Welcome, %(name)s! Your account is ready.") % {"name": user.first_name})
         return redirect(_safe_next(request))
-    return render(request, "accounts/signup.html", {"form": form, "next": _safe_next(request, "")})
+    return render(request, "accounts/signup.html", {"form": form, "next": _safe_next(request, ""),
+                                                    "google_client_id": settings.GOOGLE_CLIENT_ID})
 
 
 def _profile(user):
@@ -85,7 +160,8 @@ def profile_edit(request):
 
 @login_required
 def password_change(request):
-    form = StyledPasswordChangeForm(request.user, request.POST or None)
+    form_class = StyledPasswordChangeForm if request.user.has_usable_password() else StyledSetPasswordForm
+    form = form_class(request.user, request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.save()
         update_session_auth_hash(request, user)

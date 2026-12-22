@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
-from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, SetPasswordForm
 from django.utils.translation import gettext as _, gettext_lazy
 
 from .models import Address, Profile, normalize_phone
@@ -105,6 +105,8 @@ class ProfileForm(StyledFormMixin, forms.Form):
         profile = getattr(user, "profile", None)
         self.old_phone = profile.phone if profile else ""
         super().__init__(*args, **kwargs)
+        if user is not None and not user.has_usable_password():
+            del self.fields["current_password"]  # signed up with Google, so there is no password to check
 
     def clean_phone(self):
         phone = clean_phone_value(self.cleaned_data["phone"])
@@ -120,7 +122,7 @@ class ProfileForm(StyledFormMixin, forms.Form):
 
     def clean(self):
         data = super().clean()
-        if self.phone_changed:
+        if self.phone_changed and self.user.has_usable_password():
             if not data.get("current_password"):
                 self.add_error("current_password", _("Enter your current password to change your mobile number."))
             elif not self.user.check_password(data["current_password"]):
@@ -163,6 +165,42 @@ class StyledPasswordChangeForm(StyledFormMixin, PasswordChangeForm):
         profile = getattr(user, "profile", None)
         personal = [user.first_name, user.last_name, user.username, user.email, profile.phone if profile else ""]
         self.fields["new_password1"].widget.attrs["data-personal"] = "|".join(p for p in personal if p)
+
+
+class StyledSetPasswordForm(StyledFormMixin, SetPasswordForm):
+    """For customers who joined with Google: set a first password without an old one."""
+
+    error_messages = {**SetPasswordForm.error_messages,
+                      "password_mismatch": gettext_lazy("The two password fields didn’t match.")}
+
+    def __init__(self, user, *args, **kwargs):
+        super().__init__(user, *args, **kwargs)
+        self.fields["new_password1"].label = gettext_lazy("New password")
+        self.fields["new_password2"].label = gettext_lazy("New password confirmation")
+
+
+class GoogleFinishForm(StyledFormMixin, forms.Form):
+    """After a first Google sign-in: the mobile number the shop needs for deliveries."""
+
+    full_name = forms.CharField(label=gettext_lazy("Full name"), max_length=100,
+                                widget=forms.TextInput(attrs={"autocomplete": "name"}))
+    phone = forms.CharField(label=gettext_lazy("Mobile number"), widget=forms.TextInput(attrs={**PHONE_ATTRS, "autofocus": True}),
+                            help_text=gettext_lazy("We call this number about your deliveries."))
+
+    def clean_phone(self):
+        phone = clean_phone_value(self.cleaned_data["phone"])
+        if Profile.objects.filter(phone=phone).exists() or User.objects.filter(username=phone).exists():
+            raise forms.ValidationError(_("An account with this mobile number already exists. "
+                                          "Please sign in with your mobile number and password."))
+        return phone
+
+    def save(self, email):
+        d = self.cleaned_data
+        first, __, last = d["full_name"].strip().partition(" ")
+        user = User.objects.create_user(username=d["phone"], email=email, password=None,
+                                        first_name=first, last_name=last)  # no password: signs in with Google
+        Profile.objects.create(user=user, phone=d["phone"])
+        return user
 
 
 class AddressForm(StyledFormMixin, forms.ModelForm):
