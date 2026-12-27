@@ -6,12 +6,19 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from django.apps import apps
 from django.templatetags.static import static
-from django.urls import reverse_lazy
+from django.urls import reverse
+from django.utils.functional import lazy
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
+
+
+# Admin menu links, worked out when a page is shown. Vercel's build prints all settings before Django
+# has loaded, when addresses can't be looked up yet: it gets the plain name instead of an error.
+admin_link = lazy(lambda name: reverse(name) if apps.ready else name, str)
 
 
 def env_bool(name, default=False):
@@ -227,40 +234,40 @@ UNFOLD = {
             {
                 "title": "Daily work",
                 "items": [
-                    {"title": "Dashboard", "icon": "dashboard", "link": reverse_lazy("admin:index")},
-                    {"title": "Orders", "icon": "receipt_long", "link": reverse_lazy("admin:orders_order_changelist"),
+                    {"title": "Dashboard", "icon": "dashboard", "link": admin_link("admin:index")},
+                    {"title": "Orders", "icon": "receipt_long", "link": admin_link("admin:orders_order_changelist"),
                      "badge": "orders.admin.new_orders_badge", "permission": "orders.roles.orders_menu",
                      "active": lambda request: request.path.startswith("/admin/orders/order/")
                      and not request.path.endswith(("/schedule/", "/sales/"))},
-                    {"title": "Delivery schedule", "icon": "calendar_month", "link": reverse_lazy("admin:orders_order_schedule"),
+                    {"title": "Delivery schedule", "icon": "calendar_month", "link": admin_link("admin:orders_order_schedule"),
                      "permission": "orders.roles.orders_menu"},
-                    {"title": "Stock", "icon": "inventory", "link": reverse_lazy("admin:catalog_product_stock"),
+                    {"title": "Stock", "icon": "inventory", "link": admin_link("admin:catalog_product_stock"),
                      "permission": "orders.roles.stock_menu"},
-                    {"title": "Today's prices", "icon": "sell", "link": reverse_lazy("admin:catalog_product_prices"),
+                    {"title": "Today's prices", "icon": "sell", "link": admin_link("admin:catalog_product_prices"),
                      "permission": "orders.roles.products_menu"},
                 ],
             },
             {
                 "title": "Shop",
                 "items": [
-                    {"title": "Products", "icon": "inventory_2", "link": reverse_lazy("admin:catalog_product_changelist"),
+                    {"title": "Products", "icon": "inventory_2", "link": admin_link("admin:catalog_product_changelist"),
                      "permission": "orders.roles.products_menu",
                      "active": lambda request: request.path.startswith("/admin/catalog/product/")
                      and not request.path.endswith(("/stock/", "/prices/"))},
-                    {"title": "Categories", "icon": "category", "link": reverse_lazy("admin:catalog_category_changelist"),
+                    {"title": "Categories", "icon": "category", "link": admin_link("admin:catalog_category_changelist"),
                      "permission": "orders.roles.categories_menu"},
-                    {"title": "Customers", "icon": "group", "link": reverse_lazy("admin:accounts_profile_changelist"),
+                    {"title": "Customers", "icon": "group", "link": admin_link("admin:accounts_profile_changelist"),
                      "permission": "orders.roles.customers_menu"},
                 ],
             },
             {
                 "title": "Owner",
                 "items": [
-                    {"title": "Sales report", "icon": "bar_chart", "link": reverse_lazy("admin:orders_order_sales"),
+                    {"title": "Sales report", "icon": "bar_chart", "link": admin_link("admin:orders_order_sales"),
                      "permission": "orders.roles.can_see_sales"},
-                    {"title": "Store settings", "icon": "tune", "link": reverse_lazy("admin:orders_storesettings_changelist"),
+                    {"title": "Store settings", "icon": "tune", "link": admin_link("admin:orders_storesettings_changelist"),
                      "permission": "orders.roles.settings_menu"},
-                    {"title": "Staff logins", "icon": "badge", "link": reverse_lazy("admin:auth_user_changelist"),
+                    {"title": "Staff logins", "icon": "badge", "link": admin_link("admin:auth_user_changelist"),
                      "permission": "orders.roles.owner_menu"},
                 ],
             },
