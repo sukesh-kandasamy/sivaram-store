@@ -8,7 +8,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404, redirect, render, resolve_url
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
@@ -74,7 +74,7 @@ def google_signin(request):
             # the shop's admin logins stay password-only
             return JsonResponse({"error": _("Please sign in to this account with your password.")}, status=403)
         login(request, user, backend=BACKEND)
-        return JsonResponse({"redirect": _safe_next(request)})
+        return JsonResponse({"redirect": resolve_url(_safe_next(request))})  # an address, not a view name
     if len(users) > 1:
         return JsonResponse({"error": _("Please sign in with your mobile number and password.")}, status=409)
     # New customer: keep Google's details for a moment and ask for their mobile number.

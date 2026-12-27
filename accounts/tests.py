@@ -225,6 +225,13 @@ class GoogleSigninTests(TestCase):
         self.assertEqual(res.json(), {"redirect": "/cart/"})
         self.assertEqual(int(self.client.session["_auth_user_id"]), user.pk)
 
+    def test_sends_the_browser_to_a_real_address(self):
+        # The page's script goes straight to this value, so it must be an address, not a view name
+        make_customer(email="ravi@gmail.com")
+        for extra in ({}, {"next": ""}, {"next": "https://evil.example/"}):
+            res = self.post({"email": "ravi@gmail.com", "email_verified": True}, **extra)
+            self.assertEqual(res.json(), {"redirect": "/account/"})
+
     def test_staff_cannot_use_google(self):
         User.objects.create_user("boss", email="boss@gmail.com", password=PW, is_staff=True)
         res = self.post({"email": "boss@gmail.com", "email_verified": True})
