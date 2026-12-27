@@ -386,6 +386,7 @@ The site runs on Render, the database on Neon (PostgreSQL) and product photos on
 ### Also on Vercel
 
 The same code runs on Vercel (`vercel.json`, `.python-version`, `.vercelignore`), sharing Neon and Cloudinary with Render.
+The project is linked to GitHub, so every `git push` to `main` deploys there too.
 Set the same environment variables there, with Neon's **pooled** address (`-pooler` in the host) as `DATABASE_URL`.
 
 - Database migrations run only on Render (`build.sh`), so let Render finish first when a change adds one.
