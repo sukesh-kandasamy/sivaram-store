@@ -759,8 +759,10 @@ class PushAlertTests(TestCase):
         run_now = mock.patch("orders.push._run_later", side_effect=lambda fn, *args: fn(*args))
         run_now.start()
         self.addCleanup(run_now.stop)
-        self.webpush = mock.patch("pywebpush.webpush").start()
-        self.addCleanup(mock.patch.stopall)
+        self.run_now = run_now
+        webpush = mock.patch("pywebpush.webpush")
+        self.webpush = webpush.start()
+        self.addCleanup(webpush.stop)
 
     def subscribe(self, device=DEVICE, **extra):
         return self.client.post(reverse("orders:push_subscribe"), json.dumps(device),
@@ -870,6 +872,19 @@ class PushAlertTests(TestCase):
         self.assertContains(page, 'data-key="BPublicKeyForTests"')
         self.move_order("cancelled")
         self.assertNotContains(self.client.get(self.order.get_absolute_url()), "data-push-quiet")
+
+    def test_vercel_sends_before_the_page_finishes(self, _now):
+        from orders import push
+        self.run_now.stop()  # use the real _run_later
+        for on_vercel, threads in ((True, 0), (False, 1)):
+            job = mock.Mock(side_effect=OSError("network down"))
+            with self.settings(ON_VERCEL=on_vercel), mock.patch("orders.push.threading.Thread") as thread:
+                if on_vercel:
+                    with self.assertLogs("orders.push", "ERROR"):  # a failed alert never breaks the save
+                        push._run_later(job, 1)
+                else:
+                    push._run_later(job, 1)
+            self.assertEqual((job.call_count, thread.call_count), (1 - threads, threads))
 
     def test_background_script_and_manifest(self, _now):
         sw = self.client.get("/sw.js")

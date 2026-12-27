@@ -33,7 +33,16 @@ def notify_event(event):
 
 
 def _run_later(fn, *args):
-    """Send in the background so the shop's Save button doesn't wait on push services."""
+    """Send in the background so the shop's Save button doesn't wait on push services.
+
+    Vercel may freeze the app as soon as the page is sent, so there the alert goes out first."""
+    if settings.ON_VERCEL:
+        try:
+            fn(*args)
+        except Exception:
+            log.exception("Push alert failed")
+        return
+
     def run():
         try:
             fn(*args)

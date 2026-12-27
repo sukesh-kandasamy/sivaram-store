@@ -383,6 +383,15 @@ The site runs on Render, the database on Neon (PostgreSQL) and product photos on
 5. Every `git push` to `main` redeploys. The free site sleeps after 15 minutes idle and takes about a
    minute to wake.
 
+### Also on Vercel
+
+The same code runs on Vercel (`vercel.json`, `.python-version`, `.vercelignore`), sharing Neon and Cloudinary with Render.
+Set the same environment variables there, with Neon's **pooled** address (`-pooler` in the host) as `DATABASE_URL`.
+
+- Database migrations run only on Render (`build.sh`), so let Render finish first when a change adds one.
+- Photo uploads in the admin are limited to 4.5 MB per request on Vercel.
+- Vercel's free plan is for non-commercial use only.
+
 ## Going live (Phase 4 preview — PythonAnywhere)
 
 1. Upload the code, create the virtualenv and install `requirements.txt`.

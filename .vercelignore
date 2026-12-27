@@ -1,0 +1,14 @@
+# Never upload secrets, local data or customer exports with "vercel deploy"
+.env
+.env.*
+.venv
+.pgdata
+.claude
+node_modules
+media
+staticfiles
+docs
+*.sqlite3
+dump*.json
+*.log
+*.tmp

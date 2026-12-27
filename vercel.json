@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "regions": ["sin1"],
+  "functions": {
+    "config/wsgi.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{node_modules/**,docs/**,tailwind/**,**/tests.py,**/tests_*.py,catalog/sample_images/**/*.jpg,catalog/pack_images/**}"
+    }
+  }
+}

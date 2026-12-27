@@ -23,3 +23,6 @@ Thumbs.db
 # Data exports (hold customer details)
 dump*.json
 .env.deploy
+
+# Vercel CLI link
+.vercel/
