@@ -187,6 +187,9 @@ STORE_TAGLINE = os.getenv("STORE_TAGLINE", "Rice, dhal and daily groceries, deli
 STORE_PHONE = os.getenv("STORE_PHONE", "")
 STORE_EMAIL = os.getenv("STORE_EMAIL", "")
 STORE_ADDRESS = os.getenv("STORE_ADDRESS", "")
+# Map pin as "latitude,longitude" (Google Maps: right-click the shop, click the numbers to copy them).
+# Default: Sri Bala Vinayagar Temple, Vilathikulam, opposite the shop. Set it empty to hide the map.
+STORE_LOCATION = os.getenv("STORE_LOCATION", "9.1327732,78.1668264").replace(" ", "")
 
 # Admin panel theme (django-unfold) - green to match the storefront
 def environment_badge(request):

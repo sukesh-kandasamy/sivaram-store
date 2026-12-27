@@ -2403,3 +2403,12 @@ msgid ""
 msgstr ""
 "இந்தத் தளத்திற்கு அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. அவற்றைப் பெற, உங்கள் "
 "பிரவுசர் அமைப்புகளில் இந்தத் தளத்திற்கு அறிவிப்புகளை அனுமதியுங்கள்."
+
+#: templates/catalog/home.html
+msgid "Get directions"
+msgstr "வழியைக் காட்டு"
+
+#: templates/catalog/home.html
+#, python-format
+msgid "Map showing %(name)s"
+msgstr "%(name)s இருக்கும் இடத்தின் வரைபடம்"

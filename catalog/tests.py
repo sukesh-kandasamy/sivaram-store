@@ -123,6 +123,18 @@ class StorefrontTests(TestCase):
         self.assertEqual(self.client.get(self.in_hidden.get_absolute_url()).status_code, 404)
 
 
+class ShopMapTests(TestCase):
+    def test_map_and_directions_on_home(self):
+        with self.settings(STORE_LOCATION="9.1327732,78.1668264"):
+            page = self.client.get(reverse("catalog:home"))
+        self.assertContains(page, 'src="https://www.google.com/maps?q=9.1327732%2C78.1668264&amp;z=17&amp;hl=en&amp;output=embed"')
+        self.assertContains(page, "maps/dir/?api=1&amp;destination=9.1327732%2C78.1668264")
+
+    def test_no_map_without_a_location(self):
+        with self.settings(STORE_LOCATION=""):
+            self.assertNotContains(self.client.get(reverse("catalog:home")), "google.com/maps")
+
+
 class AdminTests(TestCase):
     def setUp(self):
         self.admin = User.objects.create_superuser("owner", "owner@example.test", "x-Test-pass-123")

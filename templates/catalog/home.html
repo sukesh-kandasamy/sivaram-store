@@ -107,7 +107,8 @@
   {% endfor %}
 
   {# ---------- Visit / call ---------- #}
-  <section id="contact" class="mt-12 grid scroll-mt-24 gap-5 overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-line sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
+  <section id="contact" class="mt-12 grid scroll-mt-24 overflow-hidden rounded-3xl bg-white ring-1 ring-line{% if store.location %} md:grid-cols-2{% endif %}">
+    <div class="flex flex-col justify-center gap-5 p-6 sm:p-8">
     <div class="flex items-start gap-4">
       <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white">{% include "partials/icon.html" with name="store" cls="size-6" %}</span>
       <div>
@@ -115,7 +116,16 @@
         {% translate "Prefer to order by phone or pick up in person? We're happy to help." as t_help %}<p class="mt-1 text-sm text-muted">{{ store.address|default:t_help }}</p>
       </div>
     </div>
-    {% if store.phone %}<a href="tel:{{ store.phone }}" class="btn-primary h-12 px-6">{% include "partials/icon.html" with name="phone" cls="size-5" %}{% blocktranslate with phone=store.phone %}Call {{ phone }}{% endblocktranslate %}</a>{% endif %}
+    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      {% if store.phone %}<a href="tel:{{ store.phone }}" class="btn-primary h-12 px-6">{% include "partials/icon.html" with name="phone" cls="size-5" %}{% blocktranslate with phone=store.phone %}Call {{ phone }}{% endblocktranslate %}</a>{% endif %}
+      {% if store.location %}<a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ store.location|urlencode }}" target="_blank" rel="noopener" class="btn-light h-12 px-6">{% include "partials/icon.html" with name="pin" cls="size-5" %}{% translate "Get directions" %}</a>{% endif %}
+    </div>
+    </div>
+    {% if store.location %}{% get_current_language as LANG %}
+    <iframe class="h-64 w-full border-0 bg-stone-100 md:h-full md:min-h-72" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+            title="{% blocktranslate with name=store.name %}Map showing {{ name }}{% endblocktranslate %}"
+            src="https://www.google.com/maps?q={{ store.location|urlencode }}&amp;z=17&amp;hl={{ LANG }}&amp;output=embed"></iframe>
+    {% endif %}
   </section>
 </div>
 {% endblock %}

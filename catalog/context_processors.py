@@ -106,6 +106,7 @@ def store(request):
             "phone": settings.STORE_PHONE,
             "email": settings.STORE_EMAIL,
             "address": settings.STORE_ADDRESS,
+            "location": settings.STORE_LOCATION,  # "latitude,longitude" for the map
         },
         "nav_categories": Category.objects.filter(is_active=True),
         # (view names that highlight the tab, label, icon, link) for the phone bottom bar

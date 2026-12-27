@@ -76,6 +76,7 @@
         <p class="mt-1 text-sm leading-snug text-stone-600">{{ order.customer_name }} · {{ order.customer_phone }}<br>{{ order.address }}</p>
       {% else %}
         <p class="mt-1 text-sm leading-snug text-stone-600">{% blocktranslate trimmed with shop=store.name %}Collect from {{ shop }}{% endblocktranslate %}{% if store.address %}, {{ store.address }}{% endif %}</p>
+        {% if store.location %}<a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ store.location|urlencode }}" target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">{% include "partials/icon.html" with name="pin" cls="size-4" %}{% translate "Get directions" %}</a>{% endif %}
       {% endif %}
     </div>
     <div class="rounded-2xl bg-white p-4 shadow-card ring-1 ring-black/[0.04]">
