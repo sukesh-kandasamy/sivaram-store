@@ -11,17 +11,17 @@
 # (make new ones with: python manage.py draw_packs).
 
 == Rice | அரிசி | Jeera, nei kitchadi, idly and basmati rice in 5, 10 and 26 kg | சீரக, நெய் கிச்சடி, இட்லி மற்றும் பாஸ்மதி அரிசி 5, 10, 26 கிலோ | 5 | 1006 | sack
-Vel Mark Rice | வேல் மார்க் அரிசி | 5 kg 320/345, 10 kg 630/680, 26 kg 1590/1700 | ponni-boiled-rice | star
+Vel Mark Rice | வேல் மார்க் அரிசி | 5 kg 320/345, 10 kg 630/680, 26 kg 1590/1700 | rice-grains-white | star
 Chavi Jeera Black Rice | சாவி சீரக பிளாக் அரிசி | 5 kg 345/370, 10 kg 680/730, 26 kg 1720/1840 | seeraga-samba-rice
 Chavi Nei Kitchadi Rice | சாவி நெய் கிச்சடி அரிசி | 5 kg 335/360, 10 kg 660/710, 26 kg 1670/1790 | ponni-raw-rice
 R-Gold Rice | ஆர்-கோல்டு அரிசி | 5 kg 315/340, 10 kg 620/670, 26 kg 1560/1680 | sona-masoori-rice
 Apple Nei Kitchadi Rice | ஆப்பிள் நெய் கிச்சடி அரிசி | 5 kg 335/360, 10 kg 660/710, 26 kg 1670/1790 | rice-grains-white
 Orange Rice | ஆரஞ்சு அரிசி | 5 kg 310/335, 10 kg 610/660, 26 kg 1540/1660 | rice-grains-boiled
-Express Rice | எக்ஸ்பிரஸ் அரிசி | 5 kg 305/330, 10 kg 600/650, 26 kg 1510/1630 | ponni-boiled-rice
+Express Rice | எக்ஸ்பிரஸ் அரிசி | 5 kg 305/330, 10 kg 600/650, 26 kg 1510/1630 | rice-grains-white
 Singam Nei Kitchadi Rice | சிங்கம் நெய் கிச்சடி அரிசி | 5 kg 330/355, 10 kg 650/700, 26 kg 1650/1770 | ponni-raw-rice
 SS Brand Rice | எஸ்.எஸ் பிராண்ட் அரிசி | 5 kg 315/340, 10 kg 620/670, 26 kg 1560/1680 | sona-masoori-rice | star
 S Brand Rice | எஸ் பிராண்ட் அரிசி | 5 kg 305/330, 10 kg 600/650, 26 kg 1510/1630 | rice-grains-white
-VVV Gold Rice | வி.வி.வி கோல்டு அரிசி | 5 kg 320/345, 10 kg 630/680, 26 kg 1590/1700 | ponni-boiled-rice
+VVV Gold Rice | வி.வி.வி கோல்டு அரிசி | 5 kg 320/345, 10 kg 630/680, 26 kg 1590/1700 | rice-grains-white
 Maharaja Bullet Rice | மகாராஜா புல்லட் அரிசி | 5 kg 325/350, 10 kg 640/690, 26 kg 1620/1740 | rice-grains-boiled
 Tip Top Rice | டிப் டாப் அரிசி | 5 kg 310/335, 10 kg 610/660, 26 kg 1540/1660 | sona-masoori-rice
 KKK Nei Kitchadi Rice | கே.கே.கே நெய் கிச்சடி அரிசி | 5 kg 330/355, 10 kg 650/700, 26 kg 1650/1770 | ponni-raw-rice
