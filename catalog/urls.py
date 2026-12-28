@@ -10,6 +10,7 @@ urlpatterns = [
     path("categories/", views.categories, name="categories"),
     path("category/<slug:slug>/", views.category_detail, name="category"),
     path("product/<slug:slug>/", views.product_detail, name="product"),
+    path("policies/<slug:slug>/", views.policy, name="policy"),
     path("photo-credits/", views.credits, name="credits"),
     path("search/suggest/", views.suggest, name="suggest"),
     path("language/<str:code>/", views.set_language, name="set_language"),

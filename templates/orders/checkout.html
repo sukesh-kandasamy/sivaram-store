@@ -115,6 +115,7 @@
       </div>
       <button class="btn-primary hidden w-full py-3.5 text-base lg:flex">{% translate "Place order" %}</button>
       <p class="hidden items-center justify-center gap-1.5 text-center text-xs text-stone-500 lg:flex">{% include "partials/icon.html" with name="shield" cls="size-4 text-brand-600" %}{% translate "Pay only when you receive your order" %}</p>
+      {% url 'catalog:policy' 'terms' as terms %}{% url 'catalog:policy' 'refunds' as refunds %}<p class="mt-3 text-center text-xs leading-relaxed text-stone-500">{% blocktranslate trimmed %}By placing this order you agree to our <a class="underline" href="{{ terms }}">terms of use</a> and <a class="underline" href="{{ refunds }}">cancellation and refund policy</a>.{% endblocktranslate %}</p>
     </aside>
   </div>
 </form>

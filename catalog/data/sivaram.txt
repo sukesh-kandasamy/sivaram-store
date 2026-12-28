@@ -57,7 +57,7 @@ Fortune Sunlite Sunflower Oil | ஃபார்ச்சூன் சூரி�
 Idhayam Sesame Oil | இதயம் நல்லெண்ணெய் | 500 ml 205/215, 200 ml 88/92, 1 L 400/425 | - | hsn=1515 star
 Coconut Oil | தேங்காய் எண்ணெய் | 500 ml 190/200, 1 L 375/395, 200 ml 78 | coconut-oil | hsn=1513
 
-== Masala | மசாலா | Chilli, turmeric, coriander, pepper and cumin | மிளகாய், மஞ்சள், மல்லி, மிளகு மற்றும் சீரகம் | 5 | 0910 | pouch
+== Masala | மசாலா | Chilli, turmeric, coriander, biryani, meat and fish masalas | மிளகாய், மஞ்சள், மல்லி, பிரியாணி, இறைச்சி மற்றும் மீன் மசாலா | 5 | 0910 | pouch
 Aachi Chilli Powder | ஆச்சி மிளகாய்த் தூள் | 100 g 50/52, 50 g 26, 200 g 98/102 | - | hsn=0904 star
 Sakthi Chilli Powder | சக்தி மிளகாய்த் தூள் | 100 g 49/51, 200 g 96/100 | - | hsn=0904
 Aachi Turmeric Powder | ஆச்சி மஞ்சள் தூள் | 100 g 35/37, 200 g 68/72 | - | hsn=0910
@@ -68,6 +68,25 @@ Black Pepper | மிளகு | 50 g 48, 100 g 92, 250 g 225 | black-pepper | h
 Aachi Pepper Powder | ஆச்சி மிளகுத் தூள் | 50 g 55/58, 100 g 105/110 | - | hsn=0904
 Cumin Seeds (Jeera) | சீரகம் | 100 g 42, 50 g 22, 250 g 100 | cumin-seeds | hsn=0909 star
 Aachi Cumin Powder | ஆச்சி சீரகத் தூள் | 50 g 38/40, 100 g 72/76 | - | hsn=0909
+# Mouli's masala list (27 Dec 2026). Only the 20 g packs had a size; 50 g and all prices are estimates.
+Sakthi Garlic Powder | சக்தி பூண்டுத் தூள் | 50 g 45/48 | - | hsn=0712
+Sakthi Curry Powder | சக்தி கறி மசாலா தூள் | 50 g 30/32 | -
+Sakthi Biryani Masala | சக்தி பிரியாணி மசாலா | 50 g 43/45, 20 g 18/20 | - | star
+Sakthi Fish Masala | சக்தி மீன் மசாலா | 50 g 28/30 | -
+Sakthi Fish Curry Masala | சக்தி மீன் கறி மசாலா | 50 g 28/30 | -
+Sakthi Garam Masala | சக்தி கரம் மசாலா | 50 g 40/45 | -
+Sakthi Egg Curry Masala | சக்தி முட்டை கறி மசாலா | 50 g 30/32 | -
+Sakthi Chicken 65 Masala | சக்தி சிக்கன் 65 மசாலா | 50 g 30/32, 20 g 13/14 | -
+Sakthi Nattu Kozhi Masala | சக்தி நாட்டுக்கோழி மசாலா | 50 g 33/35, 20 g 14/15 | -
+Sakthi Mutton Masala | சக்தி மட்டன் மசாலா | 50 g 38/41 | -
+Sakthi Mutton Sukka Masala | சக்தி மட்டன் சுக்கா மசாலா | 50 g 38/41 | -
+Sakthi Channa Masala | சக்தி சன்னா மசாலா | 50 g 32/34 | -
+Sakthi Chat Masala | சக்தி சாட் மசாலா | 50 g 35/37 | -
+Sakthi North Indian Masala | சக்தி வட இந்திய மசாலா | 50 g 38/40 | -
+Sakthi Sesame Powder | சக்தி எள்ளுப் பொடி | 50 g 30/32 | - | hsn=2103
+Sakthi Tamarind Rice Powder | சக்தி புளியோதரைப் பொடி | 50 g 27/28 | - | hsn=2103
+Sakthi Asafoetida Powder | சக்தி பெருங்காயத் தூள் | 50 g 70/75 | - | hsn=1301 shape=jar
+Sakthi Fish Kulambu Masala | சக்தி மீன் குழம்பு மசாலா | 20 g 12/13 | -
 
 == Flour, Rava & Salt | மாவு, ரவை & உப்பு | Salt, rava, atta, maida, besan, corn flour and appalam | உப்பு, ரவை, கோதுமை மாவு, மைதா, கடலை மாவு, சோள மாவு மற்றும் அப்பளம் | 5 | 1101 | bag
 Tata Salt | டாடா உப்பு | 1 kg 29/30 | - | hsn=2501 gst=0 star
@@ -82,13 +101,20 @@ Corn Flour | சோள மாவு | 100 g 18, 500 g 75 | corn-flour | hsn=1108
 Besan (Gram Flour) | கடலை மாவு | 500 g 58, 250 g 30, 1 kg 112 | besan | hsn=1106
 Appalam | அப்பளம் | 100 g 32, 200 g 60 | appalam | hsn=1905 gst=0 star
 
-== Tea & Health Drinks | டீ & சத்து பானங்கள் | Tea powder, Boost, Horlicks and badam mix | டீத்தூள், பூஸ்ட், ஹார்லிக்ஸ் மற்றும் பாதாம் மிக்ஸ் | 5 | 0902 | box
+== Tea & Health Drinks | டீ & சத்து பானங்கள் | Tea, coffee, Boost, Horlicks and badam mix | டீத்தூள், காபி, பூஸ்ட், ஹார்லிக்ஸ் மற்றும் பாதாம் மிக்ஸ் | 5 | 0902 | box
 3 Roses Tea | 3 ரோசஸ் டீ | 250 g 165/175, 100 g 68/70, 500 g 325/345 | - | shape=box star
 Chakra Gold Tea | சக்ரா கோல்ட் டீ | 250 g 150/160, 100 g 62/65, 500 g 295/315 | - | shape=box
 Red Label Tea | ரெட் லேபிள் டீ | 250 g 145/155, 500 g 285/305 | - | shape=box
 Horlicks | ஹார்லிக்ஸ் | 500 g 260/275, 200 g 120/125 | - | hsn=1901 shape=jar star
 Boost | பூஸ்ட் | 500 g 270/285, 200 g 125/130 | - | hsn=1901 shape=jar star
 MTR Badam Drink Mix | எம்.டி.ஆர் பாதாம் மிக்ஸ் | 200 g 130/140, 500 g 300/320 | - | hsn=1901 shape=jar
+Nescafe Sunrise Sachet | நெஸ்கஃபே சன்ரைஸ் சாஷே | 7 g 10 | - | hsn=2101 shape=pouch
+Nescafe Sunrise Coffee | நெஸ்கஃபே சன்ரைஸ் காபி | 50 g 112/115 | - | hsn=2101 shape=pouch star
+Nescafe Sunrise Extra | நெஸ்கஃபே சன்ரைஸ் எக்ஸ்ட்ரா | 50 g 105/110 | - | hsn=2101 shape=pouch
+
+== Noodles & Milk Products | நூடுல்ஸ் & பால் பொருட்கள் | Maggi noodles and Milkmaid | மேகி நூடுல்ஸ் மற்றும் மில்க்மெய்டு | 5 | 1902 | pouch
+Maggi 2-Minute Noodles | மேகி 2 நிமிட நூடுல்ஸ் | 70 g 14 | - | star
+Nestle Milkmaid | நெஸ்லே மில்க்மெய்டு | 380 g 145/150 | - | hsn=0402 shape=tin
 
 == Soap & Personal Care | சோப்பு & தனிநபர் பராமரிப்பு | Bath soap, toothpaste, toothbrush, shampoo and hair oil | குளியல் சோப்பு, பற்பசை, பல் துலக்கி, ஷாம்பு மற்றும் தலைமுடி எண்ணெய் | 18 | 3401 | box
 Hamam Soap | ஹமாம் சோப்பு | 100 g 44/46, 400 g 165/175 | - | star

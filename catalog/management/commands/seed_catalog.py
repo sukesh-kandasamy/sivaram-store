@@ -38,11 +38,13 @@ ICONS = {
     "Biscuits & Cakes": "🍪", "Snacks": "🥨", "Sweets & Chocolates": "🍬", "Cool Drinks & Juices": "🥤", "Pooja Items": "🪔",
     "Soap & Personal Care": "🧴", "Baby Care": "🍼", "Household": "🧼", "Home Needs & Stationery": "🔋",
     "Rice": "🍚", "Dhal & Pulses": "🫘", "Oil": "🛢️", "Masala": "🌶️", "Flour, Rava & Salt": "🧂", "Tea & Health Drinks": "☕",
+    "Noodles & Milk Products": "🍜",
 }
 # The first version of the shop had 8 wide categories; these products and texts moved when the list grew.
 RENAMED = {"Spices & Masala": "Spices"}
 OLD_TEXTS = {"Rice, wheat, rava and more", "Toor dal, moong dal, chana and more", "Cooking oils and ghee",
-             "Whole spices and masala powders", "Biscuits, namkeen and chips", "Cleaning and daily-use items"}
+             "Whole spices and masala powders", "Biscuits, namkeen and chips", "Cleaning and daily-use items",
+             "Chilli, turmeric, coriander, pepper and cumin", "Tea powder, Boost, Horlicks and badam mix"}
 MOVED = {"Wheat Rava": "Rice & Grains", "Turmeric Powder": "Spices", "Sambar Powder": "Spices", "Marie Biscuits": "Snacks"}
 
 BRANDS = ["3 Roses", "5 Star", "AVT", "Aachi", "Aashirvaad", "Aavin", "Act II", "Alpenliebe", "Ambika", "Amul", "Anil", "Arasan",

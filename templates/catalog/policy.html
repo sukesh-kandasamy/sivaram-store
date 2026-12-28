@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }} · {{ store.name }}{% endblock %}
+{% block description %}{{ summary }}{% endblock %}
+{% block content %}
+<div class="container-app max-w-3xl pt-5 sm:pt-10">
+  <nav class="flex flex-wrap gap-2" aria-label="{% translate "Policies" %}">
+    {% for s, icon, name in policies %}
+    <a href="{% url 'catalog:policy' s %}"{% if s == slug %} aria-current="page"{% endif %} class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold ring-1 transition {% if s == slug %}bg-brand-600 text-white ring-brand-600{% else %}bg-white text-stone-700 ring-line hover:bg-stone-50{% endif %}">{% include "partials/icon.html" with name=icon cls="size-4 shrink-0" %}{{ name }}</a>
+    {% endfor %}
+  </nav>
+  <h1 class="mt-6 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+  <p class="mt-1.5 text-stone-600">{{ summary }}</p>
+  <p class="mt-1 text-xs text-stone-500">{% blocktranslate trimmed with date=updated|date:"j F Y" %}Last updated: {{ date }}{% endblocktranslate %}</p>
+  <div class="mt-6 divide-y divide-line rounded-3xl bg-white px-5 ring-1 ring-line sm:px-8">
+    {% for heading, lines in sections %}
+    <section class="py-5 sm:py-6">
+      <h2 class="text-base font-extrabold text-ink">{{ heading }}</h2>
+      <div class="mt-2 space-y-2 text-sm leading-relaxed text-stone-700">
+        {% for bullet, line in lines %}
+        {% if bullet %}<p class="relative pl-5 before:absolute before:top-[0.6em] before:left-1 before:size-1.5 before:rounded-full before:bg-brand-600">{{ line }}</p>{% else %}<p>{{ line }}</p>{% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+  <section class="mt-4 rounded-3xl bg-brand-50 p-5 text-sm text-stone-700 ring-1 ring-brand-100 sm:px-8">
+    <h2 class="font-extrabold text-ink">{% translate "Questions or complaints?" %}</h2>
+    <p class="mt-1">{% translate "Contact the shop and we'll help you." %}</p>
+    <p class="mt-2 font-semibold text-ink">{{ store.name }}</p>
+    {% if store.address %}<p>{{ store.address }}</p>{% endif %}
+    {% if store.phone %}<p class="mt-1"><a class="inline-flex items-center gap-1.5 py-1 font-semibold text-brand-700 hover:underline" href="tel:{{ store.phone }}">{% include "partials/icon.html" with name="phone" cls="size-4" %}{{ store.phone }}</a></p>{% endif %}
+    {% if store.email %}<p><a class="font-semibold text-brand-700 hover:underline" href="mailto:{{ store.email }}">{{ store.email }}</a></p>{% endif %}
+  </section>
+</div>
+{% endblock %}

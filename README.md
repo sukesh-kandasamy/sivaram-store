@@ -59,8 +59,9 @@ Brand colours and shared button styles live in `tailwind/input.css`.
 ## Products: Sivaram Store's list
 
 The shop sells the products from its own sheet (SS.xlsx), kept as the text file `catalog/data/sivaram.txt`:
-7 categories (Rice, Dhal & Pulses, Oil, Masala, Flour, Rava & Salt, Tea & Health Drinks, Soap & Personal Care),
-83 products in 200 sizes, with Tamil names. Every rice comes in 5, 10 and 26 kg (26 kg is set to 0% GST, as
+8 categories (Rice, Dhal & Pulses, Oil, Masala, Flour, Rava & Salt, Tea & Health Drinks, Noodles & Milk Products,
+Soap & Personal Care),
+106 products in 226 sizes, with Tamil names. Every rice comes in 5, 10 and 26 kg (26 kg is set to 0% GST, as
 packs above 25 kg are not taxed). Where the sheet named only a kind of product (soap, toothpaste, shampoo, hair
 oil, tea powder, salt, chilli, turmeric, coriander, pepper, cumin), common Tamil Nadu brands were added.
 Load it with:

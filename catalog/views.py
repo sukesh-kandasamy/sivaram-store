@@ -5,15 +5,17 @@ from pathlib import Path
 from django.contrib.staticfiles import finders
 from django.core.paginator import Paginator
 from django.db.models import F, Q
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.conf import settings
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
+from django.utils.formats import date_format
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _, gettext_lazy
 
 from .models import Category, Product
 from .packs import item_count, one_per_item, with_packs
+from .policies import POLICIES, UPDATED
 from .templatetags.shop import rupees
 
 PAGE_SIZE = 24
@@ -202,6 +204,25 @@ def product_detail(request, slug):
                                       .exclude(Q(pk=product.item_id) | Q(pack_of=product.item_id)))[:RAIL_SIZE])
     return render(request, "catalog/product_detail.html",
                   {"product": product, "related": related, "highlights": HIGHLIGHTS})
+
+
+def policy(request, slug):
+    """Privacy, terms, refunds and delivery pages. The words are in policies.py."""
+    from orders.models import StoreSettings
+    if slug not in POLICIES:
+        raise Http404
+    store = StoreSettings.get()
+    values = {"charge": rupees(store.delivery_charge), "free": rupees(store.free_delivery_above),
+              "minimum": rupees(store.min_order_value), "opens": date_format(store.opening_time, "g:i A"),
+              "closes": date_format(store.closing_time, "g:i A")}
+    icon, title, summary, sections = POLICIES[slug]
+    shown = []
+    for heading, lines in sections:
+        lines = [str(line) % values if "%(" in str(line) else str(line) for line in lines]
+        shown.append((heading, [(line.startswith("- "), line.removeprefix("- ")) for line in lines]))
+    return render(request, "catalog/policy.html", {
+        "slug": slug, "title": title, "summary": summary, "sections": shown, "updated": UPDATED,
+        "policies": [(s, p[0], p[1]) for s, p in POLICIES.items()]})
 
 
 def credits(request):

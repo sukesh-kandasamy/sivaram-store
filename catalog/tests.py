@@ -135,6 +135,38 @@ class ShopMapTests(TestCase):
             self.assertNotContains(self.client.get(reverse("catalog:home")), "google.com/maps")
 
 
+class PolicyTests(TestCase):
+    def test_every_policy_opens_in_both_languages_and_is_linked(self):
+        from .policies import POLICIES
+        home = self.client.get(reverse("catalog:home"))
+        for lang in ("en", "ta"):
+            self.client.cookies["lang"] = lang
+            for slug in POLICIES:
+                url = reverse("catalog:policy", args=[slug])
+                self.assertContains(home, f'href="{url}"')
+                page = self.client.get(url)
+                self.assertContains(page, 'aria-current="page"')
+                self.assertNotContains(page, "%(")  # every value was filled in
+        self.assertEqual(self.client.get("/policies/nope/").status_code, 404)
+
+    def test_all_policy_text_has_tamil(self):
+        from django.utils import translation
+        from .policies import POLICIES
+        for icon, title, summary, sections in POLICIES.values():
+            for text in [title, summary, *(t for h, lines in sections for t in (h, *lines))]:
+                with translation.override("en"):
+                    english = str(text)
+                with translation.override("ta"):
+                    self.assertNotEqual(str(text), english)
+
+    def test_delivery_page_follows_store_settings(self):
+        from orders.models import StoreSettings
+        store = StoreSettings.get()
+        store.delivery_charge = 45
+        store.save()
+        self.assertContains(self.client.get(reverse("catalog:policy", args=["delivery"])), "Delivery charge: ₹45")
+
+
 class AdminTests(TestCase):
     def setUp(self):
         self.admin = User.objects.create_superuser("owner", "owner@example.test", "x-Test-pass-123")

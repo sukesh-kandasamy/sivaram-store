@@ -177,7 +177,7 @@ class ProductListTests(TestCase):
                 self.assertEqual(rajma.__class__.objects.get(pk=rajma.pk).category.name, "Dhal & Pulses")
                 self.assertEqual(set(Category.objects.filter(is_active=True).values_list("name", flat=True)),
                                  {"Rice", "Dhal & Pulses", "Oil", "Masala", "Flour, Rava & Salt", "Tea & Health Drinks",
-                                  "Soap & Personal Care"})
+                                  "Soap & Personal Care", "Noodles & Milk Products"})
                 self.assertEqual(self.client.get("/").status_code, 200)
         finally:
             shutil.rmtree(media, ignore_errors=True)

@@ -2412,3 +2412,368 @@ msgstr "வழியைக் காட்டு"
 #, python-format
 msgid "Map showing %(name)s"
 msgstr "%(name)s இருக்கும் இடத்தின் வரைபடம்"
+
+#: catalog/policies.py
+msgid "Policies"
+msgstr "கொள்கைகள்"
+
+#: catalog/policies.py
+#, python-format
+msgid "Last updated: %(date)s"
+msgstr "கடைசியாகப் புதுப்பித்தது: %(date)s"
+
+#: catalog/policies.py
+msgid "Questions or complaints?"
+msgstr "கேள்விகள் அல்லது புகார்கள்?"
+
+#: catalog/policies.py
+msgid "Contact the shop and we'll help you."
+msgstr "கடையைத் தொடர்புகொள்ளுங்கள், உதவுகிறோம்."
+
+#: catalog/policies.py
+#, python-format
+msgid ""
+"By creating an account you agree to our <a class=\"underline\" "
+"href=\"%(terms)s\">terms of use</a> and <a class=\"underline\" "
+"href=\"%(privacy)s\">privacy policy</a>."
+msgstr ""
+"கணக்கை உருவாக்குவதன் மூலம் எங்கள் <a class=\"underline\" "
+"href=\"%(terms)s\">பயன்பாட்டு விதிமுறைகள்</a> மற்றும் <a class=\"underline\""
+" href=\"%(privacy)s\">தனியுரிமைக் கொள்கை</a>யை ஏற்கிறீர்கள்."
+
+#: catalog/policies.py
+#, python-format
+msgid ""
+"By placing this order you agree to our <a class=\"underline\" "
+"href=\"%(terms)s\">terms of use</a> and <a class=\"underline\" "
+"href=\"%(refunds)s\">cancellation and refund policy</a>."
+msgstr ""
+"இந்த ஆர்டரைச் செய்வதன் மூலம் எங்கள் <a class=\"underline\" "
+"href=\"%(terms)s\">பயன்பாட்டு விதிமுறைகள்</a> மற்றும் <a class=\"underline\""
+" href=\"%(refunds)s\">ரத்து மற்றும் பணம் திரும்பப் பெறும் கொள்கை</a>யை "
+"ஏற்கிறீர்கள்."
+
+#: catalog/policies.py
+msgid "Privacy policy"
+msgstr "தனியுரிமைக் கொள்கை"
+
+#: catalog/policies.py
+msgid "What we keep about you, why, and how to remove it."
+msgstr "உங்களைப் பற்றி எதை வைத்திருக்கிறோம், ஏன், அதை எப்படி நீக்குவது."
+
+#: catalog/policies.py
+msgid "What we collect"
+msgstr "நாங்கள் சேகரிப்பவை"
+
+#: catalog/policies.py
+msgid "- Your name, mobile number and, if you give it, your email."
+msgstr "- உங்கள் பெயர், மொபைல் எண், நீங்கள் கொடுத்தால் மின்னஞ்சல்."
+
+#: catalog/policies.py
+msgid ""
+"- Delivery addresses you save, with the receiver's name and mobile number."
+msgstr ""
+"- நீங்கள் சேமிக்கும் டெலிவரி முகவரிகள், பெறுபவரின் பெயர் மற்றும் மொபைல் எண்."
+
+#: catalog/policies.py
+msgid ""
+"- Your orders: items, prices, time, notes to the shop and whether they are "
+"paid."
+msgstr ""
+"- உங்கள் ஆர்டர்கள்: பொருட்கள், விலை, நேரம், கடைக்கான குறிப்புகள், பணம் "
+"செலுத்தப்பட்டதா என்ற விவரம்."
+
+#: catalog/policies.py
+msgid ""
+"- If you use Google sign-in: your name and email from Google. We never see "
+"your Google password."
+msgstr ""
+"- Google மூலம் உள்நுழைந்தால்: Google தரும் உங்கள் பெயர் மற்றும் மின்னஞ்சல். "
+"உங்கள் Google கடவுச்சொல்லை நாங்கள் பார்ப்பதில்லை."
+
+#: catalog/policies.py
+msgid ""
+"- If you turn on order alerts: an alert address for that phone or computer."
+msgstr ""
+"- ஆர்டர் அறிவிப்புகளை இயக்கினால்: அந்த போன் அல்லது கணினிக்கான அறிவிப்பு "
+"முகவரி."
+
+#: catalog/policies.py
+msgid ""
+"Your password is stored in scrambled form, so nobody at the shop can read "
+"it."
+msgstr ""
+"உங்கள் கடவுச்சொல் மறைகுறியாக்கப்பட்டு சேமிக்கப்படுகிறது; கடையில் யாரும் "
+"அதைப் படிக்க முடியாது."
+
+#: catalog/policies.py
+msgid "How we use it"
+msgstr "எப்படிப் பயன்படுத்துகிறோம்"
+
+#: catalog/policies.py
+msgid ""
+"Only to run your account, prepare and deliver your orders, make bills, and "
+"call or message you about an order. We don't sell your details or use them "
+"for advertising."
+msgstr ""
+"உங்கள் கணக்கை நடத்த, ஆர்டர்களைத் தயார் செய்து டெலிவரி செய்ய, பில் தர, ஆர்டர்"
+" பற்றி உங்களை அழைக்க அல்லது செய்தி அனுப்ப மட்டுமே. உங்கள் விவரங்களை "
+"விற்பதில்லை, விளம்பரத்திற்கும் பயன்படுத்துவதில்லை."
+
+#: catalog/policies.py
+msgid "Who else handles it"
+msgstr "வேறு யார் கையாளுகிறார்கள்"
+
+#: catalog/policies.py
+msgid ""
+"- The companies that host this website and its database. They store it for "
+"us, on servers that may be outside India."
+msgstr ""
+"- இந்த இணையதளத்தையும் அதன் தரவுத்தளத்தையும் இயக்கும் நிறுவனங்கள். "
+"இந்தியாவிற்கு வெளியே உள்ள சர்வர்களிலும் அவை சேமிக்கலாம்."
+
+#: catalog/policies.py
+msgid "- Google, if you use Google sign-in or view the map on our home page."
+msgstr ""
+"- Google: நீங்கள் Google மூலம் உள்நுழைந்தால் அல்லது முகப்புப் பக்கத்தில் "
+"வரைபடத்தைப் பார்த்தால்."
+
+#: catalog/policies.py
+msgid "- Your browser's alert service, if you turn on order alerts."
+msgstr "- உங்கள் பிரவுசரின் அறிவிப்புச் சேவை: ஆர்டர் அறிவிப்புகளை இயக்கினால்."
+
+#: catalog/policies.py
+msgid "We also share details when the law requires it."
+msgstr "சட்டம் கேட்கும்போதும் விவரங்களைப் பகிர்வோம்."
+
+#: catalog/policies.py
+msgid "Cookies"
+msgstr "குக்கீகள்"
+
+#: catalog/policies.py
+msgid ""
+"We use only the cookies the shop needs: to keep you signed in, remember your"
+" cart and language, and protect forms. There are no advertising or tracking "
+"cookies of ours."
+msgstr ""
+"கடைக்குத் தேவையான குக்கீகளை மட்டுமே பயன்படுத்துகிறோம்: உள்நுழைந்த நிலையை "
+"வைத்திருக்க, கார்ட் மற்றும் மொழியை நினைவில் வைக்க, படிவங்களைப் பாதுகாக்க. "
+"எங்கள் விளம்பர அல்லது கண்காணிப்பு குக்கீகள் இல்லை."
+
+#: catalog/policies.py
+msgid "Your choices"
+msgstr "உங்கள் விருப்பங்கள்"
+
+#: catalog/policies.py
+msgid "- See and correct your details any time in My account."
+msgstr ""
+"- உங்கள் விவரங்களை எப்போது வேண்டுமானாலும் என் கணக்கில் பார்த்துத் "
+"திருத்தலாம்."
+
+#: catalog/policies.py
+msgid ""
+"- Delete your account in My account, once you have no open orders. This "
+"erases your login, addresses and order history. We may keep bills that tax "
+"law requires."
+msgstr ""
+"- நடப்பு ஆர்டர்கள் இல்லாதபோது என் கணக்கில் உங்கள் கணக்கை நீக்கலாம். "
+"உள்நுழைவு, முகவரிகள், ஆர்டர் வரலாறு அழிக்கப்படும். வரிச் சட்டம் கேட்கும் "
+"பில்களை மட்டும் வைத்திருக்கலாம்."
+
+#: catalog/policies.py
+msgid "- Turn off order alerts from the bell, or by signing out."
+msgstr ""
+"- மணி ஐகானிலிருந்து அல்லது வெளியேறுவதன் மூலம் ஆர்டர் அறிவிப்புகளை "
+"நிறுத்தலாம்."
+
+#: catalog/policies.py
+msgid "Terms of use"
+msgstr "பயன்பாட்டு விதிமுறைகள்"
+
+#: catalog/policies.py
+msgid "The simple rules for ordering from us."
+msgstr "எங்களிடம் ஆர்டர் செய்வதற்கான எளிய விதிகள்."
+
+#: catalog/policies.py
+msgid ""
+"Give a correct name, mobile number and address, and keep your password to "
+"yourself. If you are under 18, please order with a parent or guardian."
+msgstr ""
+"சரியான பெயர், மொபைல் எண், முகவரி கொடுங்கள்; கடவுச்சொல்லை யாரிடமும் "
+"பகிராதீர்கள். 18 வயதுக்குக் குறைவானவர்கள் பெற்றோர் அல்லது பாதுகாவலருடன் "
+"ஆர்டர் செய்யுங்கள்."
+
+#: catalog/policies.py
+msgid ""
+"An order is accepted when the shop confirms it. We may cancel an order if an"
+" item is out of stock, the address is too far, or we can't reach you. You "
+"pay nothing for a cancelled order."
+msgstr ""
+"கடை உறுதி செய்யும்போது ஆர்டர் ஏற்கப்படுகிறது. பொருள் இருப்பில் "
+"இல்லாவிட்டால், முகவரி தொலைவில் இருந்தால் அல்லது உங்களைத் தொடர்புகொள்ள "
+"முடியாவிட்டால் ஆர்டரை ரத்து செய்யலாம். ரத்தான ஆர்டருக்கு நீங்கள் எதுவும் "
+"செலுத்த வேண்டாம்."
+
+#: catalog/policies.py
+msgid "Prices and payment"
+msgstr "விலை மற்றும் கட்டணம்"
+
+#: catalog/policies.py
+msgid ""
+"Prices are in rupees and include GST where it applies. Prices can change, "
+"but an order you have placed keeps its price."
+msgstr ""
+"விலைகள் ரூபாயில்; பொருந்தும் இடங்களில் GST உட்பட. விலைகள் மாறலாம்; ஆனால் "
+"நீங்கள் செய்த ஆர்டரின் விலை மாறாது."
+
+#: catalog/policies.py
+msgid "You pay when you receive your order, at your door or at the shop."
+msgstr "ஆர்டரைப் பெறும்போது வீட்டு வாசலில் அல்லது கடையில் பணம் செலுத்தலாம்."
+
+#: catalog/policies.py
+msgid "Product photos"
+msgstr "பொருள் படங்கள்"
+
+#: catalog/policies.py
+msgid ""
+"Photos are for guidance. The real pack, colour or size may look a little "
+"different."
+msgstr ""
+"படங்கள் ஒரு வழிகாட்டுதலுக்கே. உண்மையான பாக்கெட், நிறம் அல்லது அளவு சற்று "
+"மாறுபடலாம்."
+
+#: catalog/policies.py
+msgid "The law that applies"
+msgstr "பொருந்தும் சட்டம்"
+
+#: catalog/policies.py
+msgid ""
+"Indian law applies to these terms. Nothing here takes away your rights as a "
+"consumer."
+msgstr ""
+"இந்த விதிமுறைகளுக்கு இந்தியச் சட்டம் பொருந்தும். நுகர்வோராக உங்களுக்குள்ள "
+"உரிமைகளை இவை குறைக்காது."
+
+#: catalog/policies.py
+msgid "Cancellation and refunds"
+msgstr "ரத்து மற்றும் பணம் திரும்பப் பெறுதல்"
+
+#: catalog/policies.py
+msgid "How to cancel, and what we do if something is wrong."
+msgstr "எப்படி ரத்து செய்வது, ஏதேனும் தவறு இருந்தால் என்ன செய்வோம்."
+
+#: catalog/policies.py
+msgid "Cancelling an order"
+msgstr "ஆர்டரை ரத்து செய்தல்"
+
+#: catalog/policies.py
+msgid ""
+"You can cancel free of charge from My orders until the shop packs your "
+"order. After that, please call us."
+msgstr ""
+"கடை உங்கள் ஆர்டரை பேக் செய்யும் வரை என் ஆர்டர்கள் பக்கத்தில் கட்டணமின்றி "
+"ரத்து செய்யலாம். அதன் பிறகு எங்களை அழையுங்கள்."
+
+#: catalog/policies.py
+msgid "Damaged, expired, wrong or missing items"
+msgstr "சேதமான, காலாவதியான, தவறான அல்லது விடுபட்ட பொருட்கள்"
+
+#: catalog/policies.py
+msgid ""
+"Tell us within 24 hours of receiving your order. Keep the item and its pack "
+"so we can check it. Please check vegetables, fruits and other fresh items "
+"when you receive them."
+msgstr ""
+"ஆர்டரைப் பெற்ற 24 மணி நேரத்திற்குள் தெரிவியுங்கள். நாங்கள் சரிபார்க்க "
+"பொருளையும் அதன் பாக்கெட்டையும் வைத்திருங்கள். காய்கறி, பழங்கள் போன்றவற்றைப் "
+"பெறும்போதே சரிபாருங்கள்."
+
+#: catalog/policies.py
+msgid "You choose: a replacement, or your money back."
+msgstr "உங்கள் விருப்பம்: மாற்றுப் பொருள் அல்லது பணம் திரும்ப."
+
+#: catalog/policies.py
+msgid "When you get your money"
+msgstr "பணம் எப்போது கிடைக்கும்"
+
+#: catalog/policies.py
+msgid "We pay an agreed refund on the same day, in cash or by UPI."
+msgstr "ஒப்புக்கொண்ட தொகையை அதே நாளில் ரொக்கமாக அல்லது UPI மூலம் தருகிறோம்."
+
+#: catalog/policies.py
+msgid ""
+"If you have already paid for an order that is cancelled, we return the full "
+"amount the same way."
+msgstr ""
+"ஏற்கெனவே பணம் செலுத்திய ஆர்டர் ரத்தானால், முழுத் தொகையையும் இதேபோல் "
+"திருப்பித் தருவோம்."
+
+#: catalog/policies.py
+msgid "Delivery and pickup"
+msgstr "டெலிவரி மற்றும் பிக்அப்"
+
+#: catalog/policies.py
+msgid "Where we deliver, what it costs, and when."
+msgstr "எங்கே டெலிவரி செய்கிறோம், எவ்வளவு கட்டணம், எப்போது."
+
+#: catalog/policies.py
+msgid "Where we deliver"
+msgstr "டெலிவரி செய்யும் இடங்கள்"
+
+#: catalog/policies.py
+msgid ""
+"We deliver within about 5 km of the shop. If your address is too far, we'll "
+"call you or cancel the order at no cost."
+msgstr ""
+"கடையிலிருந்து சுமார் 5 கி.மீ. வரை டெலிவரி செய்கிறோம். முகவரி தொலைவில் "
+"இருந்தால் உங்களை அழைப்போம் அல்லது கட்டணமின்றி ஆர்டரை ரத்து செய்வோம்."
+
+#: catalog/policies.py
+msgid "Charges"
+msgstr "கட்டணங்கள்"
+
+#: catalog/policies.py
+#, python-format
+msgid "- Delivery charge: %(charge)s"
+msgstr "- டெலிவரி கட்டணம்: %(charge)s"
+
+#: catalog/policies.py
+#, python-format
+msgid "- Free delivery from: %(free)s"
+msgstr "- இலவச டெலிவரி: %(free)s முதல்"
+
+#: catalog/policies.py
+#, python-format
+msgid "- Minimum order: %(minimum)s"
+msgstr "- குறைந்தபட்ச ஆர்டர்: %(minimum)s"
+
+#: catalog/policies.py
+msgid "- Pickup from the shop is free."
+msgstr "- கடையில் வந்து பெறுவது இலவசம்."
+
+#: catalog/policies.py
+msgid "Timing"
+msgstr "நேரம்"
+
+#: catalog/policies.py
+#, python-format
+msgid ""
+"Choose a time between %(opens)s and %(closes)s when you order. We aim to "
+"arrive at that time; rain, traffic or a busy day can cause a delay, and "
+"we'll call you if so."
+msgstr ""
+"ஆர்டர் செய்யும்போது %(opens)s முதல் %(closes)s வரை ஒரு நேரத்தைத் "
+"தேர்ந்தெடுங்கள். அந்த நேரத்தில் வர முயற்சிப்போம்; மழை, போக்குவரத்து அல்லது "
+"அதிக வேலையால் தாமதமானால் உங்களை அழைப்போம்."
+
+#: catalog/policies.py
+msgid "When we arrive"
+msgstr "நாங்கள் வரும்போது"
+
+#: catalog/policies.py
+msgid ""
+"Please have someone at home to receive and pay for the order. If nobody is "
+"there and we can't reach you by phone, we may cancel it."
+msgstr ""
+"ஆர்டரைப் பெற்று பணம் செலுத்த வீட்டில் ஒருவர் இருக்கட்டும். யாரும் இல்லாமல், "
+"போனிலும் தொடர்புகொள்ள முடியாவிட்டால் ஆர்டரை ரத்து செய்யலாம்."

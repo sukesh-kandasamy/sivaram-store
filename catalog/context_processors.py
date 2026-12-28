@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _, gettext_lazy, pgettext_lazy
 
 from .models import Category
+from .policies import POLICIES
 
 ACCOUNT_VIEWS = ["accounts:home", "accounts:profile", "accounts:password", "accounts:addresses",
                  "accounts:address_add", "accounts:address_edit", "accounts:login", "accounts:signup",
@@ -116,6 +117,7 @@ def store(request):
             (["orders:cart", "orders:checkout"], _("Cart"), "bag", reverse("orders:cart")),
             (ACCOUNT_VIEWS, _("Account"), "user", reverse("accounts:home")),
         ],
+        "policy_links": [(slug, p[1]) for slug, p in POLICIES.items()],  # footer
         "js_text": JS_TEXT,
         # Public key for phone/desktop order alerts; empty when they're switched off (orders/push.py)
         "push_key": settings.VAPID_PUBLIC_KEY if settings.VAPID_PRIVATE_KEY else "",
