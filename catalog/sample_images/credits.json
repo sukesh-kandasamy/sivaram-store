@@ -1734,5 +1734,437 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "landing": "https://www.flickr.com/photos/98302443@N00/32761528496",
   "source": "flickr"
+ },
+ "nescafe-sunrise-coffee": {
+  "title": "Nescafe Sunrise",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901058013016",
+  "source": "openfoodfacts"
+ },
+ "nestle-milkmaid": {
+  "title": "Milkmaid",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901058903959",
+  "source": "openfoodfacts"
+ },
+ "sakthi-garam-masala": {
+  "title": "Sakthi garam masala",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8906002081820",
+  "source": "openfoodfacts"
+ },
+ "sakthi-fish-curry-masala": {
+  "title": "Sakthi fish curry masala",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8906002081783",
+  "source": "openfoodfacts"
+ },
+ "sakthi-fish-masala": {
+  "title": "Sakthi fish fry masala",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8906002081745",
+  "source": "openfoodfacts"
+ },
+ "sakthi-mutton-masala": {
+  "title": "Sakthi mutton masala",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8906002081431",
+  "source": "openfoodfacts"
+ },
+ "sakthi-tamarind-rice-powder": {
+  "title": "Sakthi tamarind rice powder",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8906002081059",
+  "source": "openfoodfacts"
+ },
+ "india-gate-basmati-rice": {
+  "title": "India Gate Basmati Rice",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/0690225303903",
+  "source": "openfoodfacts"
+ },
+ "unity-basmati-rice": {
+  "title": "Unity Basmati Rice",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/0690225106801",
+  "source": "openfoodfacts"
+ },
+ "dubar-basmati-rice": {
+  "title": "Dubar Basmati Rice",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/0690225101134",
+  "source": "openfoodfacts"
+ },
+ "idhayam-sesame-oil": {
+  "title": "Idhayam Sesame Oil",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8904001800237",
+  "source": "openfoodfacts"
+ },
+ "sakthi-turmeric-powder": {
+  "title": "Sakthi Turmeric Powder",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8906002080038",
+  "source": "openfoodfacts"
+ },
+ "aachi-coriander-powder": {
+  "title": "Aachi Coriander Powder",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8906021120678",
+  "source": "openfoodfacts"
+ },
+ "aachi-pepper-powder": {
+  "title": "Aachi Pepper Powder",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8906021122450",
+  "source": "openfoodfacts"
+ },
+ "tata-salt": {
+  "title": "Tata Salt",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8904043901015",
+  "source": "openfoodfacts"
+ },
+ "aashirvaad-salt": {
+  "title": "Aashirvaad Salt",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8909081005558",
+  "source": "openfoodfacts"
+ },
+ "aashirvaad-whole-wheat-atta": {
+  "title": "Aashirvaad Whole Wheat Atta",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901725121143",
+  "source": "openfoodfacts"
+ },
+ "3-roses-tea": {
+  "title": "3 Roses Tea",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901030985812",
+  "source": "openfoodfacts"
+ },
+ "chakra-gold-tea": {
+  "title": "Chakra Gold Tea",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901052005680",
+  "source": "openfoodfacts"
+ },
+ "red-label-tea": {
+  "title": "Red Label Tea",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901030877179",
+  "source": "openfoodfacts"
+ },
+ "horlicks": {
+  "title": "Horlicks",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901030976063",
+  "source": "openfoodfacts"
+ },
+ "nescafe-sunrise-sachet": {
+  "title": "Nescafe Sunrise Sachet",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901058015942",
+  "source": "openfoodfacts"
+ },
+ "maggi-2-minute-noodles": {
+  "title": "Maggi 2-Minute Noodles",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901058851311",
+  "source": "openfoodfacts"
+ },
+ "hamam-soap": {
+  "title": "Hamam Soap",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8909106059160",
+  "source": "openbeautyfacts"
+ },
+ "lux-soap": {
+  "title": "Lux Soap",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8901030539749",
+  "source": "openbeautyfacts"
+ },
+ "lifebuoy-soap": {
+  "title": "Lifebuoy Soap",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8906189773341",
+  "source": "openbeautyfacts"
+ },
+ "medimix-soap": {
+  "title": "Medimix Soap",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8904018302878",
+  "source": "openbeautyfacts"
+ },
+ "mysore-sandal-soap": {
+  "title": "Mysore Sandal Soap",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8901287100211",
+  "source": "openbeautyfacts"
+ },
+ "colgate-strong-teeth-toothpaste": {
+  "title": "Colgate Strong Teeth Toothpaste",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8901314765352",
+  "source": "openbeautyfacts"
+ },
+ "close-up-toothpaste": {
+  "title": "Close Up Toothpaste",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8909106071612",
+  "source": "openbeautyfacts"
+ },
+ "dabur-red-toothpaste": {
+  "title": "Dabur Red Toothpaste",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8901207027253",
+  "source": "openbeautyfacts"
+ },
+ "clinic-plus-shampoo": {
+  "title": "Clinic Plus Shampoo",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8901030937163",
+  "source": "openbeautyfacts"
+ },
+ "chik-shampoo": {
+  "title": "Chik Shampoo",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8902979025867",
+  "source": "openbeautyfacts"
+ },
+ "sunsilk-shampoo": {
+  "title": "Sunsilk Shampoo",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8909106023772",
+  "source": "openbeautyfacts"
+ },
+ "parachute-coconut-oil": {
+  "title": "Parachute Coconut Oil",
+  "creator": "Open Food Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openfoodfacts.org/product/8901088167956",
+  "source": "openfoodfacts"
+ },
+ "vvd-gold-coconut-oil": {
+  "title": "VVD Gold Coconut Oil",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/8906009512112",
+  "source": "openbeautyfacts"
+ },
+ "dabur-amla-hair-oil": {
+  "title": "Dabur Amla Hair Oil",
+  "creator": "Open Beauty Facts contributors",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://world.openbeautyfacts.org/product/5022496103411",
+  "source": "openbeautyfacts"
+ },
+ "sakthi-garlic-powder": {
+  "title": "Ground-Garlic 31534-480x360 (4904476773)",
+  "creator": "Emilian Robert Vicol from Com. Balanesti, Romania",
+  "license": "by",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Ground-Garlic_31534-480x360_(4904476773).jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-curry-powder": {
+  "title": "Garam Masala 1",
+  "creator": "Gaurav Dhwaj Khadka",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Garam_Masala_1.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-biryani-masala": {
+  "title": "Biryani Home",
+  "creator": "Shyamveer.singh1982",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Biryani_Home.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-egg-curry-masala": {
+  "title": "Spicy Anda Curry",
+  "creator": "https://onlybestrecipes.com/egg-curry-recipeegg-curry-recipe/",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Spicy_Anda_Curry.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-chicken-65-masala": {
+  "title": "Chicken 65 (Dish)",
+  "creator": "Amiyashrivastava",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Chicken_65_(Dish).jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-nattu-kozhi-masala": {
+  "title": "Parotta and chicken gravy - Chennai - Tamil Nadu - Parotta and chicken gravy1",
+  "creator": "Dhanish Ram 1756",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Parotta_and_chicken_gravy_-_Chennai_-_Tamil_Nadu_-_Parotta_and_chicken_gravy1.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-mutton-sukka-masala": {
+  "title": "Delicious Masala Mutton Chop",
+  "creator": "Fatimahope",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Delicious_Masala_Mutton_Chop.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-channa-masala": {
+  "title": "Chana Masala - Mohammed - Spice Of Life 2024-05-27",
+  "creator": "Andy Li",
+  "license": "cc0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "landing": "https://commons.wikimedia.org/wiki/File:Chana_Masala_-_Mohammed_-_Spice_Of_Life_2024-05-27.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-chat-masala": {
+  "title": "Chaatmasala",
+  "creator": "Khurram Shehzad / Flickr user: Lekum's ( https://www.flickr.com/photos/29072273@",
+  "license": "by",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Chaatmasala.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-north-indian-masala": {
+  "title": "Butter paneer",
+  "creator": "Patelaahil",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Butter_paneer.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-asafoetida-powder": {
+  "title": "Asafoetida",
+  "creator": "",
+  "license": "by-sa",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://commons.wikimedia.org/wiki/File:Asafoetida.jpg",
+  "source": "wikimedia"
+ },
+ "sakthi-fish-kulambu-masala": {
+  "title": "Meen curry 2",
+  "creator": "Kalakki at Malayalam Wikipedia",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "landing": "https://commons.wikimedia.org/wiki/File:Meen_curry_2.JPG",
+  "source": "wikimedia"
+ },
+ "corn-flour": {
+  "title": "Cornstarch mixed with water",
+  "creator": "Picasa author kalaya",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Cornstarch_mixed_with_water.jpg",
+  "source": "wikimedia"
+ },
+ "boost": {
+  "title": "Cocoa powder",
+  "creator": "blair",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Cocoa_powder.jpg",
+  "source": "wikimedia"
+ },
+ "nescafe-sunrise-extra": {
+  "title": "Close-up view of instant coffee",
+  "creator": "Chris RubberDragon",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Close-up_view_of_instant_coffee.jpg",
+  "source": "wikimedia"
+ },
+ "rice-grains-white": {
+  "title": "Rice Grains at Bakin Dogo Market Kaduna North",
+  "creator": "JoabJacob",
+  "license": "by-sa",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "landing": "https://commons.wikimedia.org/wiki/File:Rice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg",
+  "source": "wikimedia"
+ },
+ "rice-grains-boiled": {
+  "title": "Riso parboiled",
+  "creator": "Luigi Chiesa",
+  "license": "by-sa",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "landing": "https://commons.wikimedia.org/wiki/File:Riso_parboiled.jpg",
+  "source": "wikimedia"
  }
 }

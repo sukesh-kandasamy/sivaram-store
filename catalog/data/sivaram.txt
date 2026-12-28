@@ -11,29 +11,29 @@
 # (make new ones with: python manage.py draw_packs).
 
 == Rice | அரிசி | Jeera, nei kitchadi, idly and basmati rice in 5, 10 and 26 kg | சீரக, நெய் கிச்சடி, இட்லி மற்றும் பாஸ்மதி அரிசி 5, 10, 26 கிலோ | 5 | 1006 | sack
-Vel Mark Rice | வேல் மார்க் அரிசி | 5 kg 320/345, 10 kg 630/680, 26 kg 1590/1700 | - | star
-Chavi Jeera Black Rice | சாவி சீரக பிளாக் அரிசி | 5 kg 345/370, 10 kg 680/730, 26 kg 1720/1840 | -
-Chavi Nei Kitchadi Rice | சாவி நெய் கிச்சடி அரிசி | 5 kg 335/360, 10 kg 660/710, 26 kg 1670/1790 | -
-R-Gold Rice | ஆர்-கோல்டு அரிசி | 5 kg 315/340, 10 kg 620/670, 26 kg 1560/1680 | -
-Apple Nei Kitchadi Rice | ஆப்பிள் நெய் கிச்சடி அரிசி | 5 kg 335/360, 10 kg 660/710, 26 kg 1670/1790 | -
-Orange Rice | ஆரஞ்சு அரிசி | 5 kg 310/335, 10 kg 610/660, 26 kg 1540/1660 | -
-Express Rice | எக்ஸ்பிரஸ் அரிசி | 5 kg 305/330, 10 kg 600/650, 26 kg 1510/1630 | -
-Singam Nei Kitchadi Rice | சிங்கம் நெய் கிச்சடி அரிசி | 5 kg 330/355, 10 kg 650/700, 26 kg 1650/1770 | -
-SS Brand Rice | எஸ்.எஸ் பிராண்ட் அரிசி | 5 kg 315/340, 10 kg 620/670, 26 kg 1560/1680 | - | star
-S Brand Rice | எஸ் பிராண்ட் அரிசி | 5 kg 305/330, 10 kg 600/650, 26 kg 1510/1630 | -
-VVV Gold Rice | வி.வி.வி கோல்டு அரிசி | 5 kg 320/345, 10 kg 630/680, 26 kg 1590/1700 | -
-Maharaja Bullet Rice | மகாராஜா புல்லட் அரிசி | 5 kg 325/350, 10 kg 640/690, 26 kg 1620/1740 | -
-Tip Top Rice | டிப் டாப் அரிசி | 5 kg 310/335, 10 kg 610/660, 26 kg 1540/1660 | -
-KKK Nei Kitchadi Rice | கே.கே.கே நெய் கிச்சடி அரிசி | 5 kg 330/355, 10 kg 650/700, 26 kg 1650/1770 | -
-Manchukonda Jeera Rice | மஞ்சுகொண்டா சீரக அரிசி | 5 kg 350/375, 10 kg 690/740, 26 kg 1750/1870 | -
-Arasan Rice | அரசன் அரிசி | 5 kg 315/340, 10 kg 620/670, 26 kg 1560/1680 | -
+Vel Mark Rice | வேல் மார்க் அரிசி | 5 kg 320/345, 10 kg 630/680, 26 kg 1590/1700 | ponni-boiled-rice | star
+Chavi Jeera Black Rice | சாவி சீரக பிளாக் அரிசி | 5 kg 345/370, 10 kg 680/730, 26 kg 1720/1840 | seeraga-samba-rice
+Chavi Nei Kitchadi Rice | சாவி நெய் கிச்சடி அரிசி | 5 kg 335/360, 10 kg 660/710, 26 kg 1670/1790 | ponni-raw-rice
+R-Gold Rice | ஆர்-கோல்டு அரிசி | 5 kg 315/340, 10 kg 620/670, 26 kg 1560/1680 | sona-masoori-rice
+Apple Nei Kitchadi Rice | ஆப்பிள் நெய் கிச்சடி அரிசி | 5 kg 335/360, 10 kg 660/710, 26 kg 1670/1790 | rice-grains-white
+Orange Rice | ஆரஞ்சு அரிசி | 5 kg 310/335, 10 kg 610/660, 26 kg 1540/1660 | rice-grains-boiled
+Express Rice | எக்ஸ்பிரஸ் அரிசி | 5 kg 305/330, 10 kg 600/650, 26 kg 1510/1630 | ponni-boiled-rice
+Singam Nei Kitchadi Rice | சிங்கம் நெய் கிச்சடி அரிசி | 5 kg 330/355, 10 kg 650/700, 26 kg 1650/1770 | ponni-raw-rice
+SS Brand Rice | எஸ்.எஸ் பிராண்ட் அரிசி | 5 kg 315/340, 10 kg 620/670, 26 kg 1560/1680 | sona-masoori-rice | star
+S Brand Rice | எஸ் பிராண்ட் அரிசி | 5 kg 305/330, 10 kg 600/650, 26 kg 1510/1630 | rice-grains-white
+VVV Gold Rice | வி.வி.வி கோல்டு அரிசி | 5 kg 320/345, 10 kg 630/680, 26 kg 1590/1700 | ponni-boiled-rice
+Maharaja Bullet Rice | மகாராஜா புல்லட் அரிசி | 5 kg 325/350, 10 kg 640/690, 26 kg 1620/1740 | rice-grains-boiled
+Tip Top Rice | டிப் டாப் அரிசி | 5 kg 310/335, 10 kg 610/660, 26 kg 1540/1660 | sona-masoori-rice
+KKK Nei Kitchadi Rice | கே.கே.கே நெய் கிச்சடி அரிசி | 5 kg 330/355, 10 kg 650/700, 26 kg 1650/1770 | ponni-raw-rice
+Manchukonda Jeera Rice | மஞ்சுகொண்டா சீரக அரிசி | 5 kg 350/375, 10 kg 690/740, 26 kg 1750/1870 | seeraga-samba-rice
+Arasan Rice | அரசன் அரிசி | 5 kg 315/340, 10 kg 620/670, 26 kg 1560/1680 | rice-grains-white
 Idly Rice | இட்லி அரிசி | 5 kg 260/280, 10 kg 510/550, 26 kg 1290/1380 | idli-rice | star
-Vel Mark Idly Rice | வேல் மார்க் இட்லி அரிசி | 5 kg 270/290, 10 kg 530/570, 26 kg 1340/1430 | -
-Surya Idly Rice | சூர்யா இட்லி அரிசி | 5 kg 265/285, 10 kg 520/560, 26 kg 1310/1400 | -
+Vel Mark Idly Rice | வேல் மார்க் இட்லி அரிசி | 5 kg 270/290, 10 kg 530/570, 26 kg 1340/1430 | idli-rice
+Surya Idly Rice | சூர்யா இட்லி அரிசி | 5 kg 265/285, 10 kg 520/560, 26 kg 1310/1400 | idli-rice
 Biryani Rice | பிரியாணி அரிசி | 5 kg 450/490, 10 kg 880/960, 26 kg 2240/2420 | basmati-rice
-India Gate Basmati Rice | இந்தியா கேட் பாஸ்மதி அரிசி | 5 kg 850/925, 10 kg 1660/1810, 26 kg 4250/4600 | -
-Unity Basmati Rice | யூனிட்டி பாஸ்மதி அரிசி | 5 kg 620/680, 10 kg 1220/1340, 26 kg 3100/3380 | -
-Dubar Basmati Rice | துபார் பாஸ்மதி அரிசி | 5 kg 650/710, 10 kg 1280/1400, 26 kg 3250/3540 | -
+India Gate Basmati Rice | இந்தியா கேட் பாஸ்மதி அரிசி | 5 kg 850/925, 10 kg 1660/1810, 26 kg 4250/4600 | india-gate-basmati-rice
+Unity Basmati Rice | யூனிட்டி பாஸ்மதி அரிசி | 5 kg 620/680, 10 kg 1220/1340, 26 kg 3100/3380 | unity-basmati-rice
+Dubar Basmati Rice | துபார் பாஸ்மதி அரிசி | 5 kg 650/710, 10 kg 1280/1400, 26 kg 3250/3540 | dubar-basmati-rice
 Seeraga Biryani Rice | சீரக சம்பா பிரியாணி அரிசி | 5 kg 650/700, 10 kg 1280/1380, 26 kg 3250/3500 | seeraga-samba-rice | star
 
 == Dhal & Pulses | பருப்பு வகைகள் | Toor dhal, urad dhal, moong dhal, gram and chana | துவரம் பருப்பு, உளுத்தம் பருப்பு, பாசிப் பருப்பு, பயறு மற்றும் கொண்டைக்கடலை | 5 | 0713 | bag
@@ -51,50 +51,50 @@ Rajma | ராஜ்மா | 500 g 80, 1 kg 155 | rajma
 Indian Brown Gram | நாட்டுக் கொண்டைக்கடலை | 1 kg 90, 500 g 48 | bengal-gram-chana
 
 == Oil | எண்ணெய் | Sunflower, gingelly and coconut oil | சூரியகாந்தி, நல்லெண்ணெய் மற்றும் தேங்காய் எண்ணெய் | 5 | 1512 | bottle
-Gold Winner Sunflower Oil | கோல்ட் வின்னர் சூரியகாந்தி எண்ணெய் | 1 L 155/168, 5 L 765/830, 500 ml 80/86 | - | hsn=1512 shape=pouch star
-Sunland Sunflower Oil | சன்லேண்ட் சூரியகாந்தி எண்ணெய் | 1 L 150/165, 500 ml 78/84, 5 L 740/810 | - | hsn=1512 shape=pouch
-Fortune Sunlite Sunflower Oil | ஃபார்ச்சூன் சூரியகாந்தி எண்ணெய் | 1 L 158/172, 500 ml 82/88, 5 L 780/850 | - | hsn=1512 shape=pouch
-Idhayam Sesame Oil | இதயம் நல்லெண்ணெய் | 500 ml 205/215, 200 ml 88/92, 1 L 400/425 | - | hsn=1515 star
+Gold Winner Sunflower Oil | கோல்ட் வின்னர் சூரியகாந்தி எண்ணெய் | 1 L 155/168, 5 L 765/830, 500 ml 80/86 | sunflower-oil | hsn=1512 shape=pouch star
+Sunland Sunflower Oil | சன்லேண்ட் சூரியகாந்தி எண்ணெய் | 1 L 150/165, 500 ml 78/84, 5 L 740/810 | sunflower-oil | hsn=1512 shape=pouch
+Fortune Sunlite Sunflower Oil | ஃபார்ச்சூன் சூரியகாந்தி எண்ணெய் | 1 L 158/172, 500 ml 82/88, 5 L 780/850 | sunflower-oil | hsn=1512 shape=pouch
+Idhayam Sesame Oil | இதயம் நல்லெண்ணெய் | 500 ml 205/215, 200 ml 88/92, 1 L 400/425 | idhayam-sesame-oil | hsn=1515 star
 Coconut Oil | தேங்காய் எண்ணெய் | 500 ml 190/200, 1 L 375/395, 200 ml 78 | coconut-oil | hsn=1513
 
 == Masala | மசாலா | Chilli, turmeric, coriander, biryani, meat and fish masalas | மிளகாய், மஞ்சள், மல்லி, பிரியாணி, இறைச்சி மற்றும் மீன் மசாலா | 5 | 0910 | pouch
-Aachi Chilli Powder | ஆச்சி மிளகாய்த் தூள் | 100 g 50/52, 50 g 26, 200 g 98/102 | - | hsn=0904 star
-Sakthi Chilli Powder | சக்தி மிளகாய்த் தூள் | 100 g 49/51, 200 g 96/100 | - | hsn=0904
-Aachi Turmeric Powder | ஆச்சி மஞ்சள் தூள் | 100 g 35/37, 200 g 68/72 | - | hsn=0910
-Sakthi Turmeric Powder | சக்தி மஞ்சள் தூள் | 100 g 34/36, 200 g 66/70 | - | hsn=0910
-Aachi Coriander Powder | ஆச்சி மல்லித் தூள் | 100 g 31/33, 200 g 60/62 | - | hsn=0909
-Sakthi Coriander Powder | சக்தி மல்லித் தூள் | 100 g 30/32, 200 g 58/60 | - | hsn=0909
+Aachi Chilli Powder | ஆச்சி மிளகாய்த் தூள் | 100 g 50/52, 50 g 26, 200 g 98/102 | chilli-powder | hsn=0904 star
+Sakthi Chilli Powder | சக்தி மிளகாய்த் தூள் | 100 g 49/51, 200 g 96/100 | chilli-powder | hsn=0904
+Aachi Turmeric Powder | ஆச்சி மஞ்சள் தூள் | 100 g 35/37, 200 g 68/72 | turmeric-powder | hsn=0910
+Sakthi Turmeric Powder | சக்தி மஞ்சள் தூள் | 100 g 34/36, 200 g 66/70 | sakthi-turmeric-powder | hsn=0910
+Aachi Coriander Powder | ஆச்சி மல்லித் தூள் | 100 g 31/33, 200 g 60/62 | aachi-coriander-powder | hsn=0909
+Sakthi Coriander Powder | சக்தி மல்லித் தூள் | 100 g 30/32, 200 g 58/60 | coriander-powder | hsn=0909
 Black Pepper | மிளகு | 50 g 48, 100 g 92, 250 g 225 | black-pepper | hsn=0904
-Aachi Pepper Powder | ஆச்சி மிளகுத் தூள் | 50 g 55/58, 100 g 105/110 | - | hsn=0904
+Aachi Pepper Powder | ஆச்சி மிளகுத் தூள் | 50 g 55/58, 100 g 105/110 | aachi-pepper-powder | hsn=0904
 Cumin Seeds (Jeera) | சீரகம் | 100 g 42, 50 g 22, 250 g 100 | cumin-seeds | hsn=0909 star
-Aachi Cumin Powder | ஆச்சி சீரகத் தூள் | 50 g 38/40, 100 g 72/76 | - | hsn=0909
+Aachi Cumin Powder | ஆச்சி சீரகத் தூள் | 50 g 38/40, 100 g 72/76 | cumin-seeds | hsn=0909
 # Mouli's masala list (27 Dec 2026). Only the 20 g packs had a size; 50 g and all prices are estimates.
-Sakthi Garlic Powder | சக்தி பூண்டுத் தூள் | 50 g 45/48 | - | hsn=0712
-Sakthi Curry Powder | சக்தி கறி மசாலா தூள் | 50 g 30/32 | -
-Sakthi Biryani Masala | சக்தி பிரியாணி மசாலா | 50 g 43/45, 20 g 18/20 | - | star
-Sakthi Fish Masala | சக்தி மீன் மசாலா | 50 g 28/30 | -
-Sakthi Fish Curry Masala | சக்தி மீன் கறி மசாலா | 50 g 28/30 | -
-Sakthi Garam Masala | சக்தி கரம் மசாலா | 50 g 40/45 | -
-Sakthi Egg Curry Masala | சக்தி முட்டை கறி மசாலா | 50 g 30/32 | -
-Sakthi Chicken 65 Masala | சக்தி சிக்கன் 65 மசாலா | 50 g 30/32, 20 g 13/14 | -
-Sakthi Nattu Kozhi Masala | சக்தி நாட்டுக்கோழி மசாலா | 50 g 33/35, 20 g 14/15 | -
-Sakthi Mutton Masala | சக்தி மட்டன் மசாலா | 50 g 38/41 | -
-Sakthi Mutton Sukka Masala | சக்தி மட்டன் சுக்கா மசாலா | 50 g 38/41 | -
-Sakthi Channa Masala | சக்தி சன்னா மசாலா | 50 g 32/34 | -
-Sakthi Chat Masala | சக்தி சாட் மசாலா | 50 g 35/37 | -
-Sakthi North Indian Masala | சக்தி வட இந்திய மசாலா | 50 g 38/40 | -
-Sakthi Sesame Powder | சக்தி எள்ளுப் பொடி | 50 g 30/32 | - | hsn=2103
-Sakthi Tamarind Rice Powder | சக்தி புளியோதரைப் பொடி | 50 g 27/28 | - | hsn=2103
-Sakthi Asafoetida Powder | சக்தி பெருங்காயத் தூள் | 50 g 70/75 | - | hsn=1301 shape=jar
-Sakthi Fish Kulambu Masala | சக்தி மீன் குழம்பு மசாலா | 20 g 12/13 | -
+Sakthi Garlic Powder | சக்தி பூண்டுத் தூள் | 50 g 45/48 | sakthi-garlic-powder | hsn=0712
+Sakthi Curry Powder | சக்தி கறி மசாலா தூள் | 50 g 30/32 | sakthi-curry-powder
+Sakthi Biryani Masala | சக்தி பிரியாணி மசாலா | 50 g 43/45, 20 g 18/20 | sakthi-biryani-masala | star
+Sakthi Fish Masala | சக்தி மீன் மசாலா | 50 g 28/30 | sakthi-fish-masala
+Sakthi Fish Curry Masala | சக்தி மீன் கறி மசாலா | 50 g 28/30 | sakthi-fish-curry-masala
+Sakthi Garam Masala | சக்தி கரம் மசாலா | 50 g 40/45 | sakthi-garam-masala
+Sakthi Egg Curry Masala | சக்தி முட்டை கறி மசாலா | 50 g 30/32 | sakthi-egg-curry-masala
+Sakthi Chicken 65 Masala | சக்தி சிக்கன் 65 மசாலா | 50 g 30/32, 20 g 13/14 | sakthi-chicken-65-masala
+Sakthi Nattu Kozhi Masala | சக்தி நாட்டுக்கோழி மசாலா | 50 g 33/35, 20 g 14/15 | sakthi-nattu-kozhi-masala
+Sakthi Mutton Masala | சக்தி மட்டன் மசாலா | 50 g 38/41 | sakthi-mutton-masala
+Sakthi Mutton Sukka Masala | சக்தி மட்டன் சுக்கா மசாலா | 50 g 38/41 | sakthi-mutton-sukka-masala
+Sakthi Channa Masala | சக்தி சன்னா மசாலா | 50 g 32/34 | sakthi-channa-masala
+Sakthi Chat Masala | சக்தி சாட் மசாலா | 50 g 35/37 | sakthi-chat-masala
+Sakthi North Indian Masala | சக்தி வட இந்திய மசாலா | 50 g 38/40 | sakthi-north-indian-masala
+Sakthi Sesame Powder | சக்தி எள்ளுப் பொடி | 50 g 30/32 | white-sesame | hsn=2103
+Sakthi Tamarind Rice Powder | சக்தி புளியோதரைப் பொடி | 50 g 27/28 | sakthi-tamarind-rice-powder | hsn=2103
+Sakthi Asafoetida Powder | சக்தி பெருங்காயத் தூள் | 50 g 70/75 | sakthi-asafoetida-powder | hsn=1301 shape=jar
+Sakthi Fish Kulambu Masala | சக்தி மீன் குழம்பு மசாலா | 20 g 12/13 | sakthi-fish-kulambu-masala
 
 == Flour, Rava & Salt | மாவு, ரவை & உப்பு | Salt, rava, atta, maida, besan, corn flour and appalam | உப்பு, ரவை, கோதுமை மாவு, மைதா, கடலை மாவு, சோள மாவு மற்றும் அப்பளம் | 5 | 1101 | bag
-Tata Salt | டாடா உப்பு | 1 kg 29/30 | - | hsn=2501 gst=0 star
-Aashirvaad Salt | ஆசீர்வாத் உப்பு | 1 kg 28/30 | - | hsn=2501 gst=0
-Crystal Salt (Kal Uppu) | கல் உப்பு | 1 kg 16 | crystal-salt | hsn=2501 gst=0
+Tata Salt | டாடா உப்பு | 1 kg 29/30 | tata-salt | hsn=2501 gst=0 star
+Aashirvaad Salt | ஆசீர்வாத் உப்பு | 1 kg 28/30 | aashirvaad-salt | hsn=2501 gst=0
+Crystal Salt (Kal Uppu) | கல் உப்பு | 1 kg 16 | rock-salt | hsn=2501 gst=0
 White Rava (Sooji) | வெள்ளை ரவை | 500 g 28, 1 kg 54 | white-rava | hsn=1103 star
-Naga Roasted Rava | நாகா வறுத்த ரவை | 500 g 36/38, 1 kg 70/74 | - | hsn=1103
-Aashirvaad Whole Wheat Atta | ஆசீர்வாத் கோதுமை மாவு | 1 kg 62/66, 5 kg 285/305, 10 kg 550/590 | - | star
+Naga Roasted Rava | நாகா வறுத்த ரவை | 500 g 36/38, 1 kg 70/74 | white-rava | hsn=1103
+Aashirvaad Whole Wheat Atta | ஆசீர்வாத் கோதுமை மாவு | 1 kg 62/66, 5 kg 285/305, 10 kg 550/590 | aashirvaad-whole-wheat-atta | star
 Wheat Flour | கோதுமை மாவு | 1 kg 50, 500 g 27 | wheat-flour
 Maida | மைதா மாவு | 500 g 25, 1 kg 48 | maida
 Corn Flour | சோள மாவு | 100 g 18, 500 g 75 | corn-flour | hsn=1108
@@ -102,33 +102,33 @@ Besan (Gram Flour) | கடலை மாவு | 500 g 58, 250 g 30, 1 kg 112 | 
 Appalam | அப்பளம் | 100 g 32, 200 g 60 | appalam | hsn=1905 gst=0 star
 
 == Tea & Health Drinks | டீ & சத்து பானங்கள் | Tea, coffee, Boost, Horlicks and badam mix | டீத்தூள், காபி, பூஸ்ட், ஹார்லிக்ஸ் மற்றும் பாதாம் மிக்ஸ் | 5 | 0902 | box
-3 Roses Tea | 3 ரோசஸ் டீ | 250 g 165/175, 100 g 68/70, 500 g 325/345 | - | shape=box star
-Chakra Gold Tea | சக்ரா கோல்ட் டீ | 250 g 150/160, 100 g 62/65, 500 g 295/315 | - | shape=box
-Red Label Tea | ரெட் லேபிள் டீ | 250 g 145/155, 500 g 285/305 | - | shape=box
-Horlicks | ஹார்லிக்ஸ் | 500 g 260/275, 200 g 120/125 | - | hsn=1901 shape=jar star
-Boost | பூஸ்ட் | 500 g 270/285, 200 g 125/130 | - | hsn=1901 shape=jar star
-MTR Badam Drink Mix | எம்.டி.ஆர் பாதாம் மிக்ஸ் | 200 g 130/140, 500 g 300/320 | - | hsn=1901 shape=jar
-Nescafe Sunrise Sachet | நெஸ்கஃபே சன்ரைஸ் சாஷே | 7 g 10 | - | hsn=2101 shape=pouch
-Nescafe Sunrise Coffee | நெஸ்கஃபே சன்ரைஸ் காபி | 50 g 112/115 | - | hsn=2101 shape=pouch star
-Nescafe Sunrise Extra | நெஸ்கஃபே சன்ரைஸ் எக்ஸ்ட்ரா | 50 g 105/110 | - | hsn=2101 shape=pouch
+3 Roses Tea | 3 ரோசஸ் டீ | 250 g 165/175, 100 g 68/70, 500 g 325/345 | 3-roses-tea | shape=box star
+Chakra Gold Tea | சக்ரா கோல்ட் டீ | 250 g 150/160, 100 g 62/65, 500 g 295/315 | chakra-gold-tea | shape=box
+Red Label Tea | ரெட் லேபிள் டீ | 250 g 145/155, 500 g 285/305 | red-label-tea | shape=box
+Horlicks | ஹார்லிக்ஸ் | 500 g 260/275, 200 g 120/125 | horlicks | hsn=1901 shape=jar star
+Boost | பூஸ்ட் | 500 g 270/285, 200 g 125/130 | boost | hsn=1901 shape=jar star
+MTR Badam Drink Mix | எம்.டி.ஆர் பாதாம் மிக்ஸ் | 200 g 130/140, 500 g 300/320 | badam | hsn=1901 shape=jar
+Nescafe Sunrise Sachet | நெஸ்கஃபே சன்ரைஸ் சாஷே | 7 g 10 | nescafe-sunrise-sachet | hsn=2101 shape=pouch
+Nescafe Sunrise Coffee | நெஸ்கஃபே சன்ரைஸ் காபி | 50 g 112/115 | nescafe-sunrise-coffee | hsn=2101 shape=pouch star
+Nescafe Sunrise Extra | நெஸ்கஃபே சன்ரைஸ் எக்ஸ்ட்ரா | 50 g 105/110 | nescafe-sunrise-extra | hsn=2101 shape=pouch
 
 == Noodles & Milk Products | நூடுல்ஸ் & பால் பொருட்கள் | Maggi noodles and Milkmaid | மேகி நூடுல்ஸ் மற்றும் மில்க்மெய்டு | 5 | 1902 | pouch
-Maggi 2-Minute Noodles | மேகி 2 நிமிட நூடுல்ஸ் | 70 g 14 | - | star
-Nestle Milkmaid | நெஸ்லே மில்க்மெய்டு | 380 g 145/150 | - | hsn=0402 shape=tin
+Maggi 2-Minute Noodles | மேகி 2 நிமிட நூடுல்ஸ் | 70 g 14 | maggi-2-minute-noodles | star
+Nestle Milkmaid | நெஸ்லே மில்க்மெய்டு | 380 g 145/150 | nestle-milkmaid | hsn=0402 shape=tin
 
 == Soap & Personal Care | சோப்பு & தனிநபர் பராமரிப்பு | Bath soap, toothpaste, toothbrush, shampoo and hair oil | குளியல் சோப்பு, பற்பசை, பல் துலக்கி, ஷாம்பு மற்றும் தலைமுடி எண்ணெய் | 18 | 3401 | box
-Hamam Soap | ஹமாம் சோப்பு | 100 g 44/46, 400 g 165/175 | - | star
-Lux Soap | லக்ஸ் சோப்பு | 100 g 38/40 | -
-Lifebuoy Soap | லைஃப்பாய் சோப்பு | 100 g 35/37 | -
-Medimix Soap | மெடிமிக்ஸ் சோப்பு | 75 g 35/37, 125 g 56/58 | -
-Mysore Sandal Soap | மைசூர் சாண்டல் சோப்பு | 75 g 46/48, 125 g 78/82 | -
-Colgate Strong Teeth Toothpaste | கோல்கேட் பற்பசை | 100 g 62/65, 200 g 115/120 | - | hsn=3306 star
-Close Up Toothpaste | க்ளோஸ் அப் பற்பசை | 80 g 55/58, 150 g 98/105 | - | hsn=3306
-Dabur Red Toothpaste | டாபர் ரெட் பற்பசை | 100 g 60/63, 200 g 115/120 | - | hsn=3306
+Hamam Soap | ஹமாம் சோப்பு | 100 g 44/46, 400 g 165/175 | hamam-soap | star
+Lux Soap | லக்ஸ் சோப்பு | 100 g 38/40 | lux-soap
+Lifebuoy Soap | லைஃப்பாய் சோப்பு | 100 g 35/37 | lifebuoy-soap
+Medimix Soap | மெடிமிக்ஸ் சோப்பு | 75 g 35/37, 125 g 56/58 | medimix-soap
+Mysore Sandal Soap | மைசூர் சாண்டல் சோப்பு | 75 g 46/48, 125 g 78/82 | mysore-sandal-soap
+Colgate Strong Teeth Toothpaste | கோல்கேட் பற்பசை | 100 g 62/65, 200 g 115/120 | colgate-strong-teeth-toothpaste | hsn=3306 star
+Close Up Toothpaste | க்ளோஸ் அப் பற்பசை | 80 g 55/58, 150 g 98/105 | close-up-toothpaste | hsn=3306
+Dabur Red Toothpaste | டாபர் ரெட் பற்பசை | 100 g 60/63, 200 g 115/120 | dabur-red-toothpaste | hsn=3306
 Toothbrush | பல் துலக்கி | 1 pc 25 | toothbrush | hsn=9603
-Clinic Plus Shampoo | கிளினிக் பிளஸ் ஷாம்பு | 175 ml 105/110, 340 ml 190/200 | - | hsn=3305 shape=bottle
-Chik Shampoo | சிக் ஷாம்பு | 80 ml 55/58, 180 ml 115/120 | - | hsn=3305 shape=bottle
-Sunsilk Shampoo | சன்சில்க் ஷாம்பு | 180 ml 140/150, 340 ml 250/265 | - | hsn=3305 shape=bottle
-Parachute Coconut Oil | பாராசூட் தேங்காய் எண்ணெய் | 200 ml 112/118, 500 ml 265/280 | - | hsn=1513 gst=5 shape=bottle
-VVD Gold Coconut Oil | வி.வி.டி கோல்ட் தேங்காய் எண்ணெய் | 250 ml 130/138, 500 ml 255/270 | - | hsn=1513 gst=5 shape=bottle
-Dabur Amla Hair Oil | டாபர் ஆம்லா தலைமுடி எண்ணெய் | 100 ml 62/65, 275 ml 160/170 | - | hsn=3305 shape=bottle
+Clinic Plus Shampoo | கிளினிக் பிளஸ் ஷாம்பு | 175 ml 105/110, 340 ml 190/200 | clinic-plus-shampoo | hsn=3305 shape=bottle
+Chik Shampoo | சிக் ஷாம்பு | 80 ml 55/58, 180 ml 115/120 | chik-shampoo | hsn=3305 shape=bottle
+Sunsilk Shampoo | சன்சில்க் ஷாம்பு | 180 ml 140/150, 340 ml 250/265 | sunsilk-shampoo | hsn=3305 shape=bottle
+Parachute Coconut Oil | பாராசூட் தேங்காய் எண்ணெய் | 200 ml 112/118, 500 ml 265/280 | parachute-coconut-oil | hsn=1513 gst=5 shape=bottle
+VVD Gold Coconut Oil | வி.வி.டி கோல்ட் தேங்காய் எண்ணெய் | 250 ml 130/138, 500 ml 255/270 | vvd-gold-coconut-oil | hsn=1513 gst=5 shape=bottle
+Dabur Amla Hair Oil | டாபர் ஆம்லா தலைமுடி எண்ணெய் | 100 ml 62/65, 275 ml 160/170 | dabur-amla-hair-oil | hsn=3305 shape=bottle
